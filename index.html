@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Mascotitas: productos, alimentos, juguetes y premios para consentir a tus mascotas."
+    >
+
+    <meta name="theme-color" content="#F6F0E7">
+
+    <title>Mascotitas:  Todo para tu mascota</title>
+<!-- falta FAVICON -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">  <!-- llama las fuentes que usamos en google.api -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- la fuente usada de google  -->
+    <!-- llama el CSS para dar efecto a la pagina-->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"  
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/styles.css">
+<!-- llama al Javascript que tiene las listas de productos -->
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="#inicio" class="brand" aria-label="Mascotitas Pet Shop">
+                <span class="brand-icon">🐾</span>
+
+                <span class="brand-text">
+                    <strong>Mascotitas</strong>
+                    <small>PET SHOP</small>
+                </span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰ 
+            </button>
+<!-- menu nav -->
+            <nav class="main-nav" id="main-nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#productos">Productos</a>
+                <a href="#productos" data-nav-category="perros">Perros</a>
+                <a href="#productos" data-nav-category="gatos">Gatos</a>
+                <a href="#nosotros">Nosotros</a>
+            </nav>
+
+            <div class="header-actions">
+<!-- Login -->
+                <button
+                    class="icon-button"
+                    id="account-button"
+                    type="button"
+                    aria-label="Mi cuenta"
+                    title="Mi cuenta"
+                >
+                    <span id="account-icon">👤</span>
+                </button>
+<!-- Carrito -->
+                <button
+                    class="cart-button"
+                    id="open-cart"
+                    type="button"
+                    aria-label="Abrir carrito"
+                >
+                    <span>🛒</span>
+                    <span class="cart-button-text">Mi carrito</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Barra Superior -->
+        <section class="hero-section" id="inicio">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">🐶 🐱 Amor en cada detalle</span>
+
+                <h1>
+                    Todo lo que aman,
+                    <span>en un solo lugar.</span>
+                </h1>
+
+                <p>
+                    Alimentos, juguetes, accesorios y premios para que tus
+                    compañeros de cuatro patas reciban todo el cariño que merecen.
+                </p>
+<!-- Botones Superiores -->
+                <div class="hero-actions">
+
+                    <a href="#productos" class="btn btn-primary">
+                        Explorar productos
+                    </a>
+
+                    <a href="#nosotros" class="btn btn-outline">
+                        Conócenos
+                    </a>
+
+                </div>
+<!-- grupo de iconos -->
+                <div class="hero-features">
+
+                    <div>
+                        <span>🐾</span>
+                        <p>Para perros y gatos</p>
+                    </div>
+
+                    <div>
+                        <span>💛</span>
+                        <p>Atención cercana</p>
+                    </div>
+
+                    <div>
+                        <span>🏡</span>
+                        <p>Compra local</p>
+                    </div>
+
+                </div>
+
+            </div>
+<!-- grupo de iconos del perrito grande -->
+            <div class="hero-visual">
+
+                <div class="hero-circle"></div>
+
+                <div class="hero-pet-card">
+                    <span class="hero-pet-emoji">🐕</span>
+
+                    <div class="hero-pet-label">
+                        <strong>Su felicidad</strong>
+                        <span>Es nuestra prioridad</span>
+                    </div>
+                </div>
+
+                <div class="floating-badge badge-top">
+                    🦴 Premios
+                </div>
+
+                <div class="floating-badge badge-bottom">
+                    🧸 Juguetes
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- categorias --> 
+        <section class="categories-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">Encuentra lo que necesitas</span>
+                <h2>Explora nuestras categorías</h2>
+                <p>Todo para cuidar, alimentar y consentir a tus mascotas.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card" data-category="perros" type="button">
+                    <span class="category-emoji">🐕</span>
+                    <strong>Perros</strong>
+                    <small>Productos para consentirlos</small>
+                </button>
+
+                <button class="category-card" data-category="gatos" type="button">
+                    <span class="category-emoji">🐈</span>
+                    <strong>Gatos</strong>
+                    <small>Todo para sus aventuras</small>
+                </button>
+
+                <button class="category-card" data-category="jugueteria" type="button">
+                    <span class="category-emoji">🧸</span>
+                    <strong>Juguetería</strong>
+                    <small>Diversión todos los días</small>
+                </button>
+
+                <button class="category-card" data-category="comida" type="button">
+                    <span class="category-emoji">🥣</span>
+                    <strong>Alimentación</strong>
+                    <small>Nutrición para tus amigos</small>
+                </button>
+
+                <button class="category-card" data-category="especial" type="button">
+                    <span class="category-emoji">🌿</span>
+                    <strong>Comida especial</strong>
+                    <small>Opciones según sus necesidades</small>
+                </button>
+
+                <button class="category-card" data-category="premios" type="button">
+                    <span class="category-emoji">🦴</span>
+                    <strong>Premios</strong>
+                    <small>Pequeños gustos y recompensas</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- productos -->
+        <section class="products-section" id="productos">
+
+            <div class="section-heading">
+                <span class="eyebrow">Nuestra selección</span>
+                <h2>Productos para sus grandes momentos</h2>
+                <p>Encuentra algo especial para tu compañero favorito.</p>
+            </div>
+            
+
+            <div class="catalog-toolbar">
+
+                <div class="search-box">
+                    <span aria-hidden="true">🔎</span>
+
+                    <input
+                        type="search"
+                        id="product-search"
+                        placeholder="Buscar productos..."
+                        aria-label="Buscar productos"
+                    >
+                </div>
+
+                <select id="category-filter" aria-label="Filtrar por categoría">
+                    <option value="todos">Todas las categorías</option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="jugueteria">Juguetería</option>
+                    <option value="comida">Comida</option>
+                    <option value="especial">Comida especial</option>
+                    <option value="premios">Premios</option>
+                </select>
+
+            </div>
+
+            <div
+                class="product-grid"
+                id="product-grid"
+                aria-live="polite"
+            >
+                <!-- Los productos se agregan desde Js -->
+            </div>
+
+            <div class="empty-state hidden" id="empty-products">
+                <span>🐾</span>
+                <h3>No encontramos productos</h3>
+                <p>Prueba con otro nombre o selecciona una categoría diferente.</p>
+
+                <button
+                    class="btn btn-primary"
+                    id="reset-filters"
+                    type="button"
+                >
+                    Ver todos los productos
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- INFORMACIÓN -->
+        <section class="about-section" id="nosotros">
+
+            <div class="about-illustration">
+                <span>🐶</span>
+                <span>💛</span>
+                <span>🐱</span>
+            </div>
+
+            <div class="about-content">
+
+                <span class="eyebrow">Una tienda con cariño</span>
+
+                <h2>Ellos son parte de la familia.</h2>
+
+                <p>
+                    En Mascotitas Pet Shop queremos ayudarte a encontrar
+                    productos para el bienestar, la alimentación y la diversión
+                    de tus compañeros peludos.
+                </p>
+
+                <p>
+                    Somos un negocio local en Bogotá y queremos brindarte
+                    una atención cercana para que encuentres lo que necesitas.
+                </p>
+
+                <a href="#productos" class="btn btn-primary">
+                    Descubrir productos
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- beneficios / antes del footer -->
+        <section class="benefits-section">
+
+            <div class="benefit-item">
+                <span>🏠</span>
+                <h3>Compra en tienda</h3>
+                <p>Apoya un negocio de tu comunidad.</p>
+            </div>
+
+            <div class="benefit-item">
+                <span>🐾</span>
+                <h3>Para cada mascota</h3>
+                <p>Productos para diferentes necesidades.</p>
+            </div>
+
+            <div class="benefit-item">
+                <span>💬</span>
+                <h3>Atención cercana</h3>
+                <p>Estamos disponibles para orientarte.</p>
+            </div>
+
+            <div class="benefit-item">
+                <span>💛</span>
+                <h3>Hecho con cariño</h3>
+                <p>Pensamos en quienes hacen parte de tu familia.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- el final -->
+    <footer class="site-footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="brand footer-logo">
+                    <span class="brand-icon">🐾</span>
+
+                    <span class="brand-text">
+                        <strong>Mascotitas</strong>
+                        <small>PET SHOP</small>
+                    </span>
+                </a>
+
+                <p>
+                    Todo para consentir a quienes llenan tu hogar de alegría.
+                </p>
+
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <a href="#productos">Todos los productos</a>
+                <a href="#productos" data-nav-category="perros">Perros</a>
+                <a href="#productos" data-nav-category="gatos">Gatos</a>
+                <a href="#nosotros">Nosotros</a>
+            </div>
+
+            <div>
+                <h3>Contactanos</h3>
+
+                <p>📍 Cl. 33 Sur #50a-12, Bogotá</p>
+
+                <a href="tel:+573185241071">📞 318 524 1071</a>
+                <a href="tel:+573219528457">📞 321 952 8457</a>
+
+                <!-- Completar cuando se disponga de los datos -->
+                <p class="editable-info">Correo: por definir</p>
+                <p class="editable-info">Horario: por definir</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+
+                <a href="#entregas" id="delivery-info-link">
+                    Información de entregas
+                </a>
+
+                <p class="editable-info">NIT: por definir</p>
+
+                <p class="footer-note">
+                    Los pedidos están sujetos a disponibilidad y confirmación.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="current-year"></span> Mascotitas Pet Shop.
+                Todos los derechos reservados.
+            </p>
+
+            <p>Hecho con 💛 para tus mascotas.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- CARRITO -->
+    <dialog class="app-dialog cart-dialog" id="cart-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Tu selección</span>
+                <h2>Mi carrito</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="cart-dialog"
+                type="button"
+                aria-label="Cerrar carrito"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="cart-content">
+
+            <div id="cart-items">
+                <!-- Elementos del carrito generados con JavaScript -->
+            </div>
+
+            <div class="empty-state hidden" id="empty-cart">
+                <span>🛒</span>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para continuar con tu compra.</p>
+            </div>
+
+            <div class="cart-summary" id="cart-summary">
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cart-subtotal">$0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Envío estimado</span>
+                    <strong id="cart-shipping">$0</strong>
+                </div>
+
+                <p class="shipping-note">
+                    El valor del envío se confirma según la distancia y la
+                    dirección de entrega.
+                </p>
+
+                <div class="summary-row summary-total">
+                    <span>Total estimado</span>
+                    <strong id="cart-total">$0</strong>
+                </div>
+
+                <button
+                    class="btn btn-primary btn-full"
+                    id="checkout-button"
+                    type="button"
+                >
+                    Continuar compra
+                </button>
+
+                <button
+                    class="btn btn-outline btn-full"
+                    data-close-dialog="cart-dialog"
+                    type="button"
+                >
+                    Seguir comprando
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- autenticar -->
+    <dialog class="app-dialog form-dialog" id="auth-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Tu espacio personal</span>
+                <h2 id="auth-title">Bienvenido</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="auth-dialog"
+                type="button"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="auth-tabs">
+
+            <button
+                class="auth-tab active"
+                data-auth-mode="login"
+                type="button"
+            >
+                Iniciar sesión
+            </button>
+
+            <button
+                class="auth-tab"
+                data-auth-mode="register"
+                type="button"
+            >
+                Crear cuenta
+            </button>
+
+        </div>
+
+        <form id="auth-form" class="form-grid">
+
+            <div class="form-field hidden" id="register-name-field">
+                <label for="auth-name">Nombres y apellidos</label>
+
+                <input
+                    type="text"
+                    id="auth-name"
+                    name="name"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="auth-email">Correo electrónico</label>
+
+                <input
+                    type="email"
+                    id="auth-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="auth-password">Contraseña</label>
+
+                <input
+                    type="password"
+                    id="auth-password"
+                    name="password"
+                    autocomplete="current-password"
+                    minlength="6"
+                    required
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-phone-field">
+                <label for="auth-phone">Celular</label>
+
+                <input
+                    type="tel"
+                    id="auth-phone"
+                    name="phone"
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-address-field">
+                <label for="auth-address">Dirección</label>
+
+                <input
+                    type="text"
+                    id="auth-address"
+                    name="address"
+                    autocomplete="street-address"
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-neighborhood-field">
+                <label for="auth-neighborhood">Barrio o localidad</label>
+
+                <input
+                    type="text"
+                    id="auth-neighborhood"
+                    name="neighborhood"
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-photo-field">
+                <label for="auth-photo">Foto de perfil (opcional)</label>
+
+                <input
+                    type="file"
+                    id="auth-photo"
+                    name="photo"
+                    accept="image/*"
+                >
+            </div>
+
+            <button
+                class="btn btn-primary btn-full form-submit"
+                id="auth-submit"
+                type="submit"
+            >
+                Iniciar sesión
+            </button>
+
+            <p class="form-help">
+                Esta versión es una demostración local. No uses contraseñas
+                reales: la autenticación definitiva requiere un backend seguro.
+            </p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- PERFIL -->
+    <dialog class="app-dialog form-dialog wide-dialog" id="profile-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Tu cuenta</span>
+                <h2>Mi perfil</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="profile-dialog"
+                type="button"
+                aria-label="Cerrar perfil"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="profile-tabs">
+
+            <button class="profile-tab active" data-profile-tab="details" type="button">
+                Mis datos
+            </button>
+
+            <button class="profile-tab" data-profile-tab="pets" type="button">
+                Mis mascotas
+            </button>
+
+            <button class="profile-tab" data-profile-tab="orders" type="button">
+                Mis pedidos
+            </button>
+
+        </div>
+
+        <!-- datos -->
+        <section class="profile-panel" id="profile-panel-details">
+
+            <div class="profile-avatar-area">
+
+                <img
+                    src=""
+                    alt="Foto de perfil"
+                    class="profile-avatar"
+                    id="profile-avatar"
+                >
+
+                <div>
+                    <h3 id="profile-display-name">Mi cuenta</h3>
+                    <p id="profile-display-email"></p>
+                </div>
+
+            </div>
+
+            <form id="profile-form" class="form-grid">
+
+                <div class="form-field">
+                    <label for="profile-name">Nombres y apellidos</label>
+                    <input id="profile-name" name="name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-email">Correo electrónico</label>
+                    <input id="profile-email" name="email" type="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-phone">Celular</label>
+                    <input id="profile-phone" name="phone" type="tel">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-address">Dirección</label>
+                    <input id="profile-address" name="address">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-neighborhood">Barrio o localidad</label>
+                    <input id="profile-neighborhood" name="neighborhood">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-photo">Cambiar foto</label>
+                    <input id="profile-photo" name="photo" type="file" accept="image/*">
+                </div>
+
+                <button class="btn btn-primary form-submit" type="submit">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- mascota -->
+        <section class="profile-panel hidden" id="profile-panel-pets">
+
+            <div class="subsection-heading">
+                <div>
+                    <h3>Mis mascotas</h3>
+                    <p>Guarda sus datos para personalizar tus recomendaciones.</p>
+                </div>
+            </div>
+
+            <form id="pet-form" class="form-grid">
+
+                <div class="form-field">
+                    <label for="pet-name">Nombre</label>
+                    <input id="pet-name" name="name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="pet-type">Tipo de mascota</label>
+
+                    <select id="pet-type" name="type" required>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="pet-age">Edad</label>
+                    <input
+                        id="pet-age"
+                        name="age"
+                        type="text"
+                        placeholder="Ej. 2 años"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="pet-stage">Etapa de vida</label>
+
+                    <select id="pet-stage" name="stage">
+                        <option value="cachorro">Cachorro</option>
+                        <option value="adulto">Adulto</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="pet-food">Alimentación o necesidades</label>
+
+                    <textarea
+                        id="pet-food"
+                        name="food"
+                        rows="2"
+                        placeholder="Ej. alimento para piel sensible..."
+                    ></textarea>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="pet-preferences">Gustos y preferencias</label>
+
+                    <textarea
+                        id="pet-preferences"
+                        name="preferences"
+                        rows="2"
+                        placeholder="Ej. juguetes, premios, sabores..."
+                    ></textarea>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="pet-photo">Foto de la mascota (opcional)</label>
+                    <input id="pet-photo" name="photo" type="file" accept="image/*">
+                </div>
+
+                <button class="btn btn-primary form-submit" type="submit">
+                    Registrar mascota
+                </button>
+
+            </form>
+
+            <div class="pet-list" id="pet-list"></div>
+
+        </section>
+
+
+        <!-- pedido -->
+        <section class="profile-panel hidden" id="profile-panel-orders">
+
+            <h3>Historial de pedidos</h3>
+
+            <p class="muted-text">
+                Aquí aparecerán los pedidos registrados en este navegador.
+            </p>
+
+            <div id="order-history"></div>
+
+        </section>
+
+        <div class="profile-footer">
+            <button class="btn btn-outline" id="logout-button" type="button">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </dialog>
+
+
+    <!-- validacion de la compra -->
+    <dialog class="app-dialog form-dialog wide-dialog" id="checkout-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Ya casi terminamos</span>
+                <h2>Finalizar compra</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="checkout-dialog"
+                type="button"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form id="checkout-form" class="form-grid">
+
+            <div class="checkout-section full-field">
+                <h3>1. Datos de contacto</h3>
+                <p>Indica dónde podemos enviarte la confirmación del pedido.</p>
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-name">Nombre completo</label>
+                <input id="checkout-name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-email">Correo para el recibo</label>
+                <input
+                    id="checkout-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-phone">Celular</label>
+                <input
+                    id="checkout-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-type">¿Cómo deseas recibir tu pedido?</label>
+
+                <select id="checkout-type" name="deliveryType" required>
+                    <option value="domicilio">Envío a domicilio</option>
+                    <option value="recogida">Recoger en la tienda</option>
+                </select>
+            </div>
+
+            <div id="delivery-address-fields" class="checkout-subsection">
+
+                <div class="form-field full-field">
+                    <label for="checkout-address">Dirección de entrega</label>
+
+                    <input
+                        id="checkout-address"
+                        name="address"
+                        autocomplete="street-address"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="checkout-neighborhood">Barrio o localidad</label>
+                    <input id="checkout-neighborhood" name="neighborhood">
+                </div>
+
+                <div class="form-field">
+                    <label for="checkout-distance">Distancia estimada desde la tienda (km)</label>
+
+                    <input
+                        id="checkout-distance"
+                        name="distance"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                    >
+
+                    <small>
+                        La distancia debe verificarse antes de confirmar el envío.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="checkout-section full-field">
+                <h3>2. Método de pago</h3>
+                <p>La selección se registra como preferencia, no como pago procesado.</p>
+            </div>
+
+            <div class="form-field full-field">
+                <label for="checkout-payment">Método de pago preferido</label>
+
+                <select id="checkout-payment" name="payment" required>
+                    <option value="contraentrega">Pago contra entrega (por confirmar)</option>
+                    <option value="transferencia">Transferencia bancaria (por confirmar)</option>
+                    <option value="efectivo">Efectivo en tienda</option>
+                </select>
+            </div>
+
+            <div class="form-field full-field">
+                <label for="checkout-notes">Notas adicionales (opcional)</label>
+
+                <textarea
+                    id="checkout-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Indicaciones para preparar o entregar tu pedido..."
+                ></textarea>
+            </div>
+
+            <div class="checkout-review full-field">
+                <h3>3. Resumen del pedido</h3>
+
+                <div id="checkout-summary"></div>
+
+                <p class="checkout-shipping-note" id="checkout-shipping-note"></p>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="checkout-subtotal">$0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Envío estimado</span>
+                    <strong id="checkout-shipping">$0</strong>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total estimado</span>
+                    <strong id="checkout-total">$0</strong>
+                </div>
+            </div>
+
+            <label class="checkbox-field full-field">
+                <input type="checkbox" id="checkout-confirm" required>
+<!-- check de compra -->
+                <span>
+                    Confirmo que los datos ingresados son correctos y entiendo
+                    que el pedido está sujeto a disponibilidad, confirmación
+                    del envío y validación del método de pago.
+                </span>
+            </label>
+
+            <button class="btn btn-primary btn-full form-submit" type="submit">
+                Generar pedido y recibo
+            </button>
+
+            <p class="form-help full-field">
+                Esta demostración no cobra dinero ni envía automáticamente
+                el pedido a la tienda.
+            </p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- RECIBO -->
+    <dialog class="app-dialog receipt-dialog" id="receipt-dialog">
+
+        <div class="dialog-header no-print">
+
+            <div>
+                <span class="eyebrow">Pedido registrado</span>
+                <h2>Resumen de compra</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="receipt-dialog"
+                type="button"
+                aria-label="Cerrar recibo"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="receipt-content" class="receipt-content">
+            <!-- Recibo generado desde js -->
+        </div>
+
+        <div class="receipt-actions no-print">
+
+            <button class="btn btn-primary" id="print-receipt" type="button">
+                Imprimir recibo
+            </button>
+
+            <button class="btn btn-outline" id="prepare-email" type="button">
+                Preparar correo
+            </button>
+
+            <button class="btn btn-outline" id="receipt-done" type="button">
+                Finalizar
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- notificaciones -->
+    <div
+        class="toast-container"
+        id="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- envios -->
+    <section class="delivery-info-section" id="entregas">
+
+        <div>
+            <h2>Información de entregas</h2>
+
+            <p>
+                Punto de partida: Cl. 33 Sur #50a-12, Bogotá.
+            </p>
+
+            <p>
+                Hasta 12 km: $10.000.
+                Más de 20 km: $18.000.
+            </p>
+
+            <p>
+                Para distancias superiores a 12 km y hasta 20 km, la tarifa
+                está pendiente de confirmación.
+            </p>
+
+            <p>
+                Los valores y la distancia deben verificarse antes del despacho.
+            </p>
+        </div>
+
+    </section>
+
+</body>
+</html>
