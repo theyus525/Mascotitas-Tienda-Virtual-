@@ -1,30 +1,15 @@
 "use strict";
 
 /* =====================================================
-   MASCOTITAS PET SHOP
-   Lógica del frontend
-===================================================== */
-
-
-/* =====================================================
-   CONFIGURACIÓN
+   MASCOTITAS PET SHOP — Lógica del frontend (v3)
+   Con catálogo colapsable y recomendaciones personalizadas
 ===================================================== */
 
 const CONFIG = {
     storeName: "Mascotitas Pet Shop",
-
     storeAddress: "Cl. 33 Sur #50a-12, Bogotá",
-
-    phones: [
-        "318 524 1071",
-        "321 952 8457"
-    ],
-
-    shipping: {
-        upTo12Km: 10000,
-        over20Km: 18000
-    },
-
+    phones: ["318 524 1071", "321 952 8457"],
+    shipping: { upTo12Km: 10000, over20Km: 18000 },
     storageKeys: {
         cart: "mascotitas_cart_v1",
         users: "mascotitas_users_v1",
@@ -36,541 +21,472 @@ const CONFIG = {
 
 
 /* =====================================================
-   PRODUCTOS DE DEMOSTRACIÓN
-=====================================================
-
-   Los productos e imágenes son ejemplos.
-   Sustituye las imágenes, precios y descripciones
-   por los datos reales de Mascotitas Pet Shop.
-
+   CATÁLOGO — 20+ productos por categoría
 ===================================================== */
 
-const PRODUCTS = [
-    {
-        id: 1,
-        name: "Alimento para perro adulto",
-        category: "comida",
-        pet: "perros",
-        price: 65000,
-        emoji: "🥣",
-        badge: "Popular",
-        description: "Alimento para la alimentación diaria.",
-        details: "Presentación de demostración. Verifica el peso, la marca y los ingredientes antes de publicar el producto.",
-        image: ""
-    },
-
-    {
-        id: 2,
-        name: "Juguete mordedor",
-        category: "jugueteria",
-        pet: "perros",
-        price: 18000,
-        emoji: "🦴",
-        badge: "Diversión",
-        description: "Un juguete para sus momentos de juego.",
-        details: "Accesorio de demostración. Selecciona el tamaño apropiado para tu mascota.",
-        image: ""
-    },
-
-    {
-        id: 3,
-        name: "Pelota para mascotas",
-        category: "jugueteria",
-        pet: "perros",
-        price: 12000,
-        emoji: "🎾",
-        badge: "Favorito",
-        description: "Ideal para jugar y compartir.",
-        details: "Producto de ejemplo. Confirma materiales, medidas y disponibilidad.",
-        image: ""
-    },
-
-    {
-        id: 4,
-        name: "Premios para perro",
-        category: "premios",
-        pet: "perros",
-        price: 15000,
-        emoji: "🦴",
-        badge: "Premios",
-        description: "Una recompensa para sus buenos momentos.",
-        details: "Producto de demostración. Revisa ingredientes y recomendaciones de consumo.",
-        image: ""
-    },
-
-    {
-        id: 5,
-        name: "Alimento para gato adulto",
-        category: "comida",
-        pet: "gatos",
-        price: 42000,
-        emoji: "🐟",
-        badge: "Esencial",
-        description: "Alimentación diaria para gatos adultos.",
-        details: "Presentación de demostración. Completa la información de marca y contenido.",
-        image: ""
-    },
-
-    {
-        id: 6,
-        name: "Rascador para gato",
-        category: "jugueteria",
-        pet: "gatos",
-        price: 55000,
-        emoji: "🐈",
-        badge: "Diversión",
-        description: "Un espacio para jugar y rascar.",
-        details: "Accesorio de demostración. Verifica las dimensiones y los materiales.",
-        image: ""
-    },
-
-    {
-        id: 7,
-        name: "Alimento especial para mascotas",
-        category: "especial",
-        pet: "ambos",
-        price: 78000,
-        emoji: "🌿",
-        badge: "Especial",
-        description: "Opción para necesidades alimentarias específicas.",
-        details: "Producto ilustrativo. Consulta la información del fabricante y las recomendaciones veterinarias pertinentes.",
-        image: ""
-    },
-
-    {
-        id: 8,
-        name: "Premios para gato",
-        category: "premios",
-        pet: "gatos",
-        price: 13000,
-        emoji: "🐟",
-        badge: "Premios",
-        description: "Un pequeño gusto para consentirlo.",
-        details: "Producto de demostración. Verifica ingredientes, tamaño de la porción y disponibilidad.",
-        image: "Img/fancy fest.jpg"
-    },
+const BASE_PRODUCTS = [
+    { id: 1, name: "Alimento para perro adulto", category: "comida", pet: "perros", price: 65000, emoji: "🥣", badge: "Popular", description: "Alimento para la alimentación diaria.", details: "Presentación de demostración. Verifica peso, marca e ingredientes antes de publicar.", image: "" },
+    { id: 2, name: "Juguete mordedor", category: "jugueteria", pet: "perros", price: 18000, emoji: "🦴", badge: "Diversión", description: "Un juguete para sus momentos de juego.", details: "Selecciona el tamaño apropiado para tu mascota.", image: "" },
+    { id: 3, name: "Pelota para mascotas", category: "jugueteria", pet: "perros", price: 12000, emoji: "🎾", badge: "Favorito", description: "Ideal para jugar y compartir.", details: "Confirma materiales, medidas y disponibilidad.", image: "" },
+    { id: 4, name: "Premios para perro", category: "premios", pet: "perros", price: 15000, emoji: "🦴", badge: "Premios", description: "Una recompensa para sus buenos momentos.", details: "Revisa ingredientes y recomendaciones de consumo.", image: "" },
+    { id: 5, name: "Alimento para gato adulto", category: "comida", pet: "gatos", price: 42000, emoji: "🐟", badge: "Esencial", description: "Alimentación diaria para gatos adultos.", details: "Completa la información de marca y contenido.", image: "" },
+    { id: 6, name: "Rascador para gato", category: "jugueteria", pet: "gatos", price: 55000, emoji: "🐈", badge: "Diversión", description: "Un espacio para jugar y rascar.", details: "Verifica dimensiones y materiales.", image: "" },
+    { id: 7, name: "Alimento especial para mascotas", category: "especial", pet: "ambos", price: 78000, emoji: "🌿", badge: "Especial", description: "Opción para necesidades alimentarias específicas.", details: "Consulta la información del fabricante y recomendaciones veterinarias.", image: "" },
+    { id: 8, name: "Premios para gato", category: "premios", pet: "gatos", price: 13000, emoji: "🐟", badge: "Premios", description: "Un pequeño gusto para consentirlo.", details: "Verifica ingredientes, tamaño de la porción y disponibilidad.", image: "Img/fancy fest.jpg" }
 ];
 
+const PRODUCT_NAMES_BY_CATEGORY = {
+    perros: [
+        "Correa reflectiva para perro", "Arnés ajustable para perro", "Placa de identificación para perro",
+        "Comedero antideslizante para perro", "Bebedero portátil para perro", "Impermeable para perro",
+        "Camiseta ligera para perro", "Botas protectoras para perro", "Manta de viaje para perro",
+        "Toalla absorbente para perro", "Guante removedor de pelo", "Cepillo para pelo corto",
+        "Cepillo para pelo largo", "Cortaúñas para perro", "Bolsas para recoger desechos",
+        "Dispensador de bolsas", "Protector de asiento para automóvil", "Cinturón de seguridad para perro",
+        "Bozal cómodo para perro", "Kit básico de paseo para perro"
+    ],
+    gatos: [
+        "Varita interactiva para gato", "Túnel plegable para gato", "Pelota con cascabel para gato",
+        "Ratón de tela para gato", "Rascador vertical compacto", "Rascador de cartón",
+        "Hamaca para ventana de gato", "Fuente de agua para gato", "Comedero elevado para gato",
+        "Pala para arenero", "Tapete atrapaarena", "Arena aglomerante para gato",
+        "Arena vegetal para gato", "Caja de arena cubierta", "Transportadora para gato",
+        "Collar con broche de seguridad para gato", "Placa de identificación para gato", "Cepillo para gato",
+        "Guante de aseo para gato", "Manta suave para gato"
+    ],
+    jugueteria: [
+        "Pelota resistente para perro", "Mordedor de caucho", "Cuerda para tirar",
+        "Frisbee para perro", "Juguete dispensador de premios", "Pelota con sonido",
+        "Hueso de juguete", "Pelota luminosa", "Juguete de cuerda pequeño",
+        "Juguete de cuerda grande", "Ratón de juguete para gato", "Pelota con cascabel para gato",
+        "Caña con plumas", "Túnel de juego para gato", "Circuito de pelotas",
+        "Juguete rellenable", "Aro de actividad", "Juguete texturizado",
+        "Pelota suave para cachorro", "Juguete interactivo de olfato"
+    ],
+    comida: [
+        "Concentrado para cachorro", "Concentrado para perro adulto", "Concentrado para perro senior",
+        "Alimento húmedo para perro", "Croquetas para raza pequeña", "Croquetas para raza mediana",
+        "Croquetas para raza grande", "Concentrado para gatito", "Concentrado para gato adulto",
+        "Concentrado para gato senior", "Alimento húmedo para gato", "Sobres de pollo para gato",
+        "Sobres de pescado para gato", "Alimento para aves domésticas", "Mezcla de semillas para aves",
+        "Pellets para conejo", "Heno para roedores", "Alimento para hámster",
+        "Alimento en escamas para peces", "Alimento granulado para peces"
+    ],
+    especial: [
+        "Alimento para perro de piel sensible", "Alimento para perro control de peso", "Alimento para perro digestión sensible",
+        "Alimento para perro senior especial", "Alimento para cachorro de talla pequeña", "Alimento para gato esterilizado",
+        "Alimento para gato de interior", "Alimento para gato control de bolas de pelo", "Alimento para gato digestión sensible",
+        "Alimento para gato senior", "Alimento húmedo de recuperación", "Alimento monoproteico para perro",
+        "Alimento sin cereales para perro", "Alimento para perro de raza pequeña", "Alimento para gato de raza pequeña",
+        "Alimento veterinario control urinario", "Alimento veterinario gastrointestinal", "Alimento para mascota con actividad alta",
+        "Fórmula para cachorro sensible", "Fórmula para gatito sensible"
+    ],
+    premios: [
+        "Premios blandos para cachorro", "Galletas para perro adulto", "Bocaditos de pollo para perro",
+        "Premios dentales para perro", "Tiras masticables para perro", "Premios de entrenamiento pequeños",
+        "Galletas horneadas para perro", "Premios de cordero para perro", "Bocaditos de salmón para gato",
+        "Premios crujientes para gato", "Snacks cremosos para gato", "Premios dentales para gato",
+        "Galletas de hierba gatera", "Premios para aves domésticas", "Barras de semillas para aves",
+        "Snacks de heno para conejo", "Premios vegetales para roedores", "Bocaditos para hámster",
+        "Snacks para peces ornamentales", "Pack surtido de premios"
+    ],
+    aves: [
+        "Jaula mediana para ave", "Percha natural para ave", "Columpio para periquito",
+        "Bebedero para aves", "Comedero para jaula", "Baño externo para aves",
+        "Juguete de madera para ave", "Campana para periquito", "Espejo para ave",
+        "Nido para ave pequeña", "Transportadora para ave", "Mezcla de semillas para canario",
+        "Mezcla para periquito", "Pellets para aves pequeñas", "Bloque mineral para aves",
+        "Calcio para aves", "Papel absorbente para jaula", "Cepillo para limpiar jaula",
+        "Cubierta ligera para jaula", "Kit inicial para aves"
+    ],
+    roedores: [
+        "Jaula para hámster", "Rueda de ejercicio para hámster", "Túnel para roedores",
+        "Casa de madera para roedores", "Bebedero para hámster", "Comedero para roedores",
+        "Sustrato absorbente", "Lecho de papel para roedores", "Heno para conejo",
+        "Refugio para conejo", "Juguete para roer", "Pelota para hámster",
+        "Transportadora para roedores", "Cepillo para conejo", "Cortaúñas para roedores",
+        "Bandeja sanitaria para conejo", "Comedero de heno", "Botella de agua para roedores",
+        "Manta para cobaya", "Kit inicial para roedores"
+    ],
+    peces: [
+        "Acuario pequeño", "Filtro para acuario", "Bomba de aire",
+        "Piedras decorativas para acuario", "Plantas artificiales para acuario", "Red para peces",
+        "Termómetro para acuario", "Calentador para acuario", "Acondicionador de agua",
+        "Limpiador de grava", "Alimento en escamas", "Alimento granulado",
+        "Alimento para peces de fondo", "Decoración para acuario", "Luz LED para acuario",
+        "Manguera para sifonado", "Esponja para filtro", "Kit de mantenimiento de acuario",
+        "Comedero automático para peces", "Acuario de iniciación"
+    ],
+    adiestramiento: [
+        "Clicker de entrenamiento", "Correa larga de adiestramiento", "Bolsa para premios",
+        "Conos de entrenamiento", "Aro de agilidad", "Valla portátil de entrenamiento",
+        "Silbato para perros", "Target de entrenamiento", "Tapete olfativo",
+        "Dispensador de premios", "Arnés de entrenamiento", "Correa antitirones",
+        "Juguete de recompensa", "Pelota de entrenamiento", "Manta de descanso",
+        "Kit de obediencia básica", "Marcador de entrenamiento", "Obstáculo de agilidad",
+        "Bolsa de transporte para accesorios", "Kit de adiestramiento inicial"
+    ],
+    bienestar: [
+        "Cepillo de masaje para mascotas", "Cama acolchada para perro", "Cama suave para gato",
+        "Manta térmica para mascotas", "Toalla de microfibra", "Guante de aseo",
+        "Cepillo quitapelo", "Cortaúñas para mascotas", "Lima para uñas",
+        "Champú para mascotas", "Acondicionador para mascotas", "Loción limpiadora de patas",
+        "Toallitas de limpieza para mascotas", "Cama ortopédica para perro", "Alfombra refrescante",
+        "Comedero lento", "Fuente de agua para mascotas", "Transportadora ventilada",
+        "Kit de cuidado del pelaje", "Kit básico de bienestar"
+    ],
+    eventos: [
+        "Kit de cumpleaños para mascota", "Gorro de cumpleaños para mascota", "Bandana festiva",
+        "Decoración para fiesta de mascotas", "Plato temático para celebración", "Juguete de celebración",
+        "Paquete de premios para evento", "Tarjeta de felicitación para mascota", "Paquete de globos decorativos",
+        "Moño festivo para mascota", "Disfraz ligero para mascota", "Paquete de fotografías para evento",
+        "Kit de bienvenida para cachorro", "Kit de bienvenida para gatito", "Detalle para adopción",
+        "Paquete para reunión de mascotas", "Accesorios para sesión fotográfica", "Bolsa de recuerdos para invitados",
+        "Kit de celebración familiar", "Paquete especial para eventos"
+    ],
+    "otras-mascotas": [
+        "Accesorios para mascotas pequeñas", "Comedero para mascotas pequeñas", "Bebedero para mascotas pequeñas",
+        "Transportadora para mascotas pequeñas", "Manta para mascotas pequeñas", "Cepillo para mascotas pequeñas",
+        "Juguete para mascotas pequeñas", "Kit de limpieza para hábitat", "Refugio para mascotas pequeñas",
+        "Accesorios para hábitat de mascotas pequeñas", "Comedero para tortuga", "Bebedero para tortuga",
+        "Lámpara UV para reptiles", "Sustrato para reptiles", "Termómetro para terrario",
+        "Refugio para tortuga", "Alimento para tortuga", "Vitaminas para reptiles",
+        "Kit inicial para reptiles", "Decoración para terrario"
+    ]
+};
 
-/* =====================================================
-   ESTADO
-===================================================== */
+const CATEGORY_LABELS = {
+    perros: "Perros", gatos: "Gatos", aves: "Aves", roedores: "Roedores", peces: "Peces",
+    "otras-mascotas": "Otras mascotas", comida: "Alimentación", especial: "Comida especial",
+    premios: "Premios", jugueteria: "Juguetería", adiestramiento: "Adiestramiento",
+    bienestar: "Bienestar", eventos: "Eventos"
+};
 
-let cart = loadJSON(CONFIG.storageKeys.cart, []);
-let users = loadJSON(CONFIG.storageKeys.users, []);
-let orders = loadJSON(CONFIG.storageKeys.orders, []);
-let pets = loadJSON(CONFIG.storageKeys.pets, []);
+const CATEGORY_EMOJIS = {
+    perros: "🐶", gatos: "🐱", aves: "🐦", roedores: "🐹", peces: "🐟",
+    "otras-mascotas": "🐾", comida: "🥣", especial: "🌿", premios: "🦴",
+    jugueteria: "🧸", adiestramiento: "🎓", bienestar: "💛", eventos: "🎉"
+};
 
-let currentUserId = loadJSON(CONFIG.storageKeys.session, null);
+/* Mapeo del HTML al JS */
+const HTML_CATEGORY_MAP = {
+    "perros": "perros", "gatos": "gatos", "jugueteria": "jugueteria",
+    "comida": "comida", "especial": "especial", "premios": "premios",
+    "aves": "aves", "roedores": "roedores", "peces": "peces",
+    "adiestramiento": "adiestramiento", "bienestar": "bienestar",
+    "eventos": "eventos",
+    "otras mascotas": "otras-mascotas", "otros": "otros"
+};
 
-let currentAuthMode = "login";
-let currentReceiptOrder = null;
+function getCategoryLabel(c) { return CATEGORY_LABELS[c] || "Productos"; }
+function getCategoryEmoji(c) { return CATEGORY_EMOJIS[c] || "🐾"; }
 
-let selectedAccountPhoto = "";
-let selectedProfilePhoto = "";
-let selectedPetPhoto = "";
+function getProductPet(category, index) {
+    if (["perros","gatos","aves","roedores","peces"].includes(category)) return category;
+    if (category === "otras-mascotas") return "otras";
+    if (category === "especial") return index % 2 === 0 ? "perros" : "gatos";
+    if (category === "comida" || category === "premios") return index % 2 === 0 ? "perros" : "gatos";
+    return "ambos";
+}
+
+function getProductPrice(category, index) {
+    const ranges = {
+        perros: [12000, 85000], gatos: [10000, 75000], aves: [8000, 65000],
+        roedores: [7000, 60000], peces: [8000, 95000], "otras-mascotas": [8000, 65000],
+        comida: [18000, 110000], especial: [35000, 140000], premios: [7000, 35000],
+        jugueteria: [8000, 55000], adiestramiento: [10000, 90000],
+        bienestar: [10000, 120000], eventos: [8000, 80000]
+    };
+    const r = ranges[category] || [10000, 50000];
+    const step = 1000;
+    const span = Math.max(1, (r[1] - r[0]) / step);
+    return r[0] + (Math.floor(index * 7.31) % span) * step;
+}
+
+function buildProductCatalog() {
+    const products = [...BASE_PRODUCTS];
+    let nextId = Math.max(...products.map(p => p.id)) + 1;
+    Object.entries(PRODUCT_NAMES_BY_CATEGORY).forEach(([category, names]) => {
+        names.forEach((name, index) => {
+            if (products.some(p => p.name.toLowerCase() === name.toLowerCase())) return;
+            products.push({
+                id: nextId++, name, category,
+                pet: getProductPet(category, index),
+                price: getProductPrice(category, index),
+                emoji: getCategoryEmoji(category),
+                badge: "", description: `${name}. Consulta disponibilidad en tienda.`,
+                details: "Producto de catálogo de demostración. Confirma características, precio e inventario.",
+                image: ""
+            });
+        });
+    });
+    return products;
+}
+
+const PRODUCT_CATALOG = buildProductCatalog();
 
 
 /* =====================================================
    UTILIDADES
 ===================================================== */
 
-function loadJSON(key, fallback) {
-    try {
-        const value = localStorage.getItem(key);
+function $(s, p = document) { return p.querySelector(s); }
+function $$(s, p = document) { return Array.from(p.querySelectorAll(s)); }
 
-        if (value === null) {
-            return fallback;
-        }
-
-        return JSON.parse(value);
-    } catch (error) {
-        console.error(`No fue posible leer ${key}:`, error);
-        return fallback;
-    }
+function escapeHTML(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 }
-
-
-function saveJSON(key, value) {
-    try {
-        localStorage.setItem(key, JSON.stringify(value));
-        return true;
-    } catch (error) {
-        console.error(`No fue posible guardar ${key}:`, error);
-
-        showToast(
-            "No se pudo guardar la información. Revisa el almacenamiento del navegador.",
-            "error"
-        );
-
-        return false;
-    }
+function formatCurrency(v) {
+    return new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(Number(v) || 0);
 }
+function getNumber(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+function createId(prefix = "item") { return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`; }
+function normalizeText(v) { return String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+function safeParseJSON(v, fb) { try { return v ? JSON.parse(v) : fb; } catch { return fb; } }
+function getStoredValue(k, fb = null) { try { return safeParseJSON(localStorage.getItem(k), fb); } catch { return fb; } }
+function setStoredValue(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+function removeStoredValue(k) { try { localStorage.removeItem(k); } catch {} }
+function debounce(cb, d = 250) { let t; return function (...a) { clearTimeout(t); t = setTimeout(() => cb.apply(this, a), d); }; }
 
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
+/* =====================================================
+   ESTADO
+===================================================== */
 
-        return entities[character];
-    });
+const state = {
+    products: [...PRODUCT_CATALOG],
+    cart: [],
+    currentCategory: "todos",
+    currentPet: "todos",
+    searchTerm: "",
+    sortBy: "default",
+    selectedProduct: null,
+    currentUser: null,
+    currentCalendarDate: new Date(),
+    isCatalogExpanded: false,
+    collapsedLimit: 8
+};
+
+
+/* =====================================================
+   PERSISTENCIA
+===================================================== */
+
+function normalizeCartItem(item) {
+    if (!item || item.productId === undefined) return null;
+    const product = state.products.find(p => String(p.id) === String(item.productId));
+    if (!product) return null;
+    return { productId: product.id, quantity: Math.max(1, Math.floor(getNumber(item.quantity))) };
 }
-
-
-function formatCurrency(amount) {
-    return new Intl.NumberFormat("es-CO", {
-        style: "currency",
-        currency: "COP",
-        maximumFractionDigits: 0
-    }).format(Number(amount) || 0);
+function loadCart() {
+    const saved = getStoredValue(CONFIG.storageKeys.cart, []);
+    state.cart = Array.isArray(saved) ? saved.map(normalizeCartItem).filter(Boolean) : [];
 }
-
-
-function createId(prefix = "id") {
-    if (window.crypto && typeof window.crypto.randomUUID === "function") {
-        return `${prefix}-${window.crypto.randomUUID()}`;
-    }
-
-    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+function saveCart() { setStoredValue(CONFIG.storageKeys.cart, state.cart); }
+function loadCurrentUser() {
+    const s = getStoredValue(CONFIG.storageKeys.session, null);
+    if (!s || !s.userId) { state.currentUser = null; return; }
+    const users = getStoredValue(CONFIG.storageKeys.users, []);
+    state.currentUser = Array.isArray(users) ? users.find(u => String(u.id) === String(s.userId)) || null : null;
 }
+function getSavedUsers() { const u = getStoredValue(CONFIG.storageKeys.users, []); return Array.isArray(u) ? u : []; }
+function saveUsers(u) { return setStoredValue(CONFIG.storageKeys.users, u); }
+function getSavedOrders() { const o = getStoredValue(CONFIG.storageKeys.orders, []); return Array.isArray(o) ? o : []; }
+function saveOrders(o) { return setStoredValue(CONFIG.storageKeys.orders, o); }
 
 
-function getProduct(productId) {
-    return PRODUCTS.find(product => product.id === Number(productId));
-}
+/* =====================================================
+   NOTIFICACIONES
+===================================================== */
 
-
-function getCurrentUser() {
-    return users.find(user => user.id === currentUserId) || null;
-}
-
-
-function persistCart() {
-    saveJSON(CONFIG.storageKeys.cart, cart);
-}
-
-
-function persistUsers() {
-    saveJSON(CONFIG.storageKeys.users, users);
-}
-
-
-function persistOrders() {
-    saveJSON(CONFIG.storageKeys.orders, orders);
-}
-
-
-function persistPets() {
-    saveJSON(CONFIG.storageKeys.pets, pets);
-}
-
-
-function openDialog(id) {
-    const dialog = document.getElementById(id);
-
-    if (!dialog) {
-        return;
-    }
-
-    if (typeof dialog.showModal === "function") {
-        if (!dialog.open) {
-            dialog.showModal();
-        }
-    } else {
-        dialog.setAttribute("open", "");
-    }
-}
-
-
-function closeDialog(id) {
-    const dialog = document.getElementById(id);
-
-    if (!dialog) {
-        return;
-    }
-
-    if (typeof dialog.close === "function" && dialog.open) {
-        dialog.close();
-    } else {
-        dialog.removeAttribute("open");
-    }
-}
-
-
-function showToast(message, type = "success") {
-    const container = document.getElementById("toast-container");
-
+function showNotification(message, type = "info", duration = 3200) {
+    let container = $("#toast-container");
     if (!container) {
-        return;
+        container = document.createElement("div");
+        container.id = "toast-container";
+        container.className = "toast-container";
+        container.setAttribute("aria-live", "polite");
+        document.body.appendChild(container);
     }
-
-    const toast = document.createElement("div");
-
-    toast.className = `toast ${type}`;
-    toast.textContent = message;
-
-    container.appendChild(toast);
-
-    window.setTimeout(() => {
-        toast.remove();
-    }, 3500);
+    const el = document.createElement("div");
+    el.className = `notification notification-${type}`;
+    const msg = document.createElement("span");
+    msg.textContent = String(message);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "notification-close";
+    close.setAttribute("aria-label", "Cerrar notificación");
+    close.textContent = "×";
+    close.addEventListener("click", () => el.remove());
+    el.append(msg, close);
+    container.appendChild(el);
+    setTimeout(() => el.remove(), duration);
 }
 
 
 /* =====================================================
-   IMÁGENES
+   FILTROS
 ===================================================== */
 
-function getImageMarkup(image, emoji, className = "") {
-    const safeEmoji = escapeHTML(emoji || "🐾");
+function getFilteredProducts() {
+    let result = [...state.products];
 
-    if (image) {
-        return `
-            <img
-                src="${escapeHTML(image)}"
-                alt=""
-                class="${escapeHTML(className)}"
-                loading="lazy"
-            >
-        `;
+    if (state.currentCategory !== "todos") {
+        const cat = HTML_CATEGORY_MAP[state.currentCategory] || state.currentCategory;
+        if (cat === "otros") {
+            result = result.filter(p => ["adiestramiento","bienestar","eventos","otras-mascotas"].includes(p.category));
+        } else if (cat === "otras-mascotas") {
+            result = result.filter(p => ["aves","roedores","peces","otras-mascotas"].includes(p.category));
+        } else {
+            result = result.filter(p => p.category === cat);
+        }
     }
 
-    return `
-        <div class="product-placeholder ${escapeHTML(className)}" aria-hidden="true">
-            ${safeEmoji}
-        </div>
-    `;
-}
-
-
-function readImageFile(file, callback) {
-    if (!file) {
-        callback("");
-        return;
+    if (state.currentPet !== "todos") {
+        result = result.filter(p => p.pet === state.currentPet || p.pet === "ambos");
     }
 
-    if (!file.type.startsWith("image/")) {
-        showToast("Selecciona un archivo de imagen válido.", "error");
-        callback("");
-        return;
+    if (state.searchTerm) {
+        const term = normalizeText(state.searchTerm);
+        result = result.filter(p => normalizeText([p.name, p.description, p.details, p.category, p.pet].join(" ")).includes(term));
     }
 
-    /*
-       Límite de demostración para evitar guardar imágenes enormes
-       en localStorage.
-    */
-
-    const maxSize = 700 * 1024;
-
-    if (file.size > maxSize) {
-        showToast(
-            "La imagen supera 700 KB. Usa una imagen más pequeña.",
-            "error"
-        );
-
-        callback("");
-        return;
+    switch (state.sortBy) {
+        case "price-asc": result.sort((a, b) => a.price - b.price); break;
+        case "price-desc": result.sort((a, b) => b.price - a.price); break;
+        case "name-asc": result.sort((a, b) => a.name.localeCompare(b.name, "es")); break;
+        case "name-desc": result.sort((a, b) => b.name.localeCompare(a.name, "es")); break;
     }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-        callback(String(reader.result || ""));
-    };
-
-    reader.onerror = () => {
-        showToast("No fue posible leer la imagen.", "error");
-        callback("");
-    };
-
-    reader.readAsDataURL(file);
+    return result;
 }
 
-
-/* =====================================================
-   CATÁLOGO
-===================================================== */
-
-function getCategoryLabel(category) {
-    const labels = {
-        perros: "Perros",
-        gatos: "Gatos",
-        jugueteria: "Juguetería",
-        comida: "Comida",
-        especial: "Comida especial",
-        premios: "Premios"
-    };
-
-    return labels[category] || category;
+function resetProductFilters() {
+    state.currentCategory = "todos";
+    state.currentPet = "todos";
+    state.searchTerm = "";
+    state.sortBy = "default";
+    state.isCatalogExpanded = false;
+    const s = $("#product-search"); if (s) s.value = "";
+    const c = $("#category-filter"); if (c) c.value = "todos";
+    const p = $("#pet-filter"); if (p) p.value = "todos";
+    const so = $("#sort-filter"); if (so) so.value = "default";
+    renderProducts();
 }
-
-
-function renderProducts() {
-    const grid = document.getElementById("product-grid");
-    const emptyState = document.getElementById("empty-products");
-
-    const search = (
-        document.getElementById("product-search").value || ""
-    ).trim().toLocaleLowerCase("es");
-
-    const category = document.getElementById("category-filter").value;
-
-    const filteredProducts = PRODUCTS.filter(product => {
-        const searchableText = [
-            product.name,
-            product.description,
-            product.details,
-            getCategoryLabel(product.category),
-            product.pet
-        ].join(" ").toLocaleLowerCase("es");
-
-        const matchesSearch = searchableText.includes(search);
-
-        const matchesCategory =
-            category === "todos" ||
-            product.category === category ||
-            (category === "perros" && product.pet === "perros") ||
-            (category === "gatos" && product.pet === "gatos");
-
-        return matchesSearch && matchesCategory;
-    });
-
-    grid.innerHTML = "";
-
-    emptyState.classList.toggle(
-        "hidden",
-        filteredProducts.length !== 0
-    );
-
-    filteredProducts.forEach(product => {
-        const article = document.createElement("article");
-
-        article.className = "product-card";
-
-        article.innerHTML = `
-            <div class="product-card-inner">
-
-                <div class="product-face product-front">
-
-                    <div class="product-image-area">
-
-                        ${getImageMarkup(
-                            product.image,
-                            product.emoji,
-                            "product-image"
-                        )}
-
-                        <span class="product-badge">
-                            ${escapeHTML(product.badge)}
-                        </span>
-
-                        <span class="flip-hint">
-                            Ver detalles ↻
-                        </span>
-
-                    </div>
-
-                    <div class="product-info">
-
-                        <span class="product-category">
-                            ${escapeHTML(getCategoryLabel(product.category))}
-                        </span>
-
-                        <h3>${escapeHTML(product.name)}</h3>
-
-                        <p class="product-description">
-                            ${escapeHTML(product.description)}
-                        </p>
-
-                        <div class="product-card-footer">
-
-                            <span class="product-price">
-                                ${formatCurrency(product.price)}
-                            </span>
-
-                            <button
-                                class="btn btn-primary btn-small"
-                                type="button"
-                                data-add-product="${product.id}"
-                            >
-                                Añadir +
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="product-face product-back">
-
-                    <span class="eyebrow">Conoce el producto</span>
-
-                    <h3>${escapeHTML(product.name)}</h3>
-
-                    <p>${escapeHTML(product.details)}</p>
-
-                    <span class="product-price">
-                        ${formatCurrency(product.price)}
-                    </span>
-
-                    <button
-                        class="btn btn-primary"
-                        type="button"
-                        data-add-product="${product.id}"
-                    >
-                        Añadir al carrito
-                    </button>
-
-                    <button
-                        class="flip-back-button"
-                        type="button"
-                        data-flip-back
-                    >
-                        Volver ↶
-                    </button>
-
-                </div>
-
-            </div>
-        `;
-
-        grid.appendChild(article);
-    });
-}
-
 
 function setCategory(category) {
-    const validCategories = [
-        "perros",
-        "gatos",
-        "jugueteria",
-        "comida",
-        "especial",
-        "premios"
-    ];
-
-    const normalizedCategory = validCategories.includes(category)
-        ? category
-        : "todos";
-
-    document.getElementById("category-filter").value = normalizedCategory;
-
-    renderProducts();
-
-    document.getElementById("productos").scrollIntoView({
-        behavior: "smooth"
+    state.currentCategory = category;
+    state.isCatalogExpanded = false;
+    $$(".category-card, [data-category]").forEach(btn => {
+        const bc = btn.dataset.category;
+        btn.classList.toggle("active", bc === category);
     });
+    const sel = $("#category-filter");
+    if (sel) sel.value = category;
+    renderProducts();
+}
 
-    document.getElementById("main-nav").classList.remove("open");
-    document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+
+/* =====================================================
+   RENDER DE PRODUCTOS
+===================================================== */
+
+function getProductImageMarkup(p) {
+    if (p.image) {
+        return `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" class="product-image" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="product-emoji-fallback" hidden>${escapeHTML(p.emoji || "🐾")}</span>`;
+    }
+    return `<span class="product-emoji" aria-hidden="true">${escapeHTML(p.emoji || "🐾")}</span>`;
+}
+
+function createProductCard(product) {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.dataset.productId = String(product.id);
+
+    card.innerHTML = `
+        <div class="product-card-inner">
+            <div class="product-face product-front">
+                <div class="product-image-area">
+                    ${product.badge ? `<span class="product-badge">${escapeHTML(product.badge)}</span>` : ""}
+                    ${getProductImageMarkup(product)}
+                    <span class="flip-hint">↻ Ver más</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">${escapeHTML(getCategoryLabel(product.category))}</span>
+                    <h3>${escapeHTML(product.name)}</h3>
+                    <p class="product-description">${escapeHTML(product.description || "")}</p>
+                    <div class="product-card-footer">
+                        <span class="product-price">${formatCurrency(product.price)}</span>
+                        <button type="button" class="btn-add-cart" data-action="add-cart" data-product-id="${escapeHTML(product.id)}" aria-label="Agregar ${escapeHTML(product.name)} al carrito">🛒 Agregar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-face product-back">
+                <h3>${escapeHTML(product.name)}</h3>
+                <p>${escapeHTML(product.details || "")}</p>
+                <span class="product-price">${formatCurrency(product.price)}</span>
+                <button type="button" class="btn-add-cart" data-action="add-cart" data-product-id="${escapeHTML(product.id)}">🛒 Agregar al carrito</button>
+                <button type="button" class="flip-back-button" data-action="flip-back">← Volver</button>
+            </div>
+        </div>
+    `;
+    return card;
+}
+
+function renderProducts() {
+    const container = $("#product-grid");
+    if (!container) return;
+
+    const filtered = getFilteredProducts();
+    container.replaceChildren();
+
+    const emptyEl = $("#empty-products");
+    const expandBar = $("#catalog-expand-bar");
+    const toggleBtn = $("#toggle-catalog");
+
+    if (filtered.length === 0) {
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        if (expandBar) expandBar.classList.add("hidden");
+        updateProductsCount(0);
+        return;
+    }
+
+    if (emptyEl) emptyEl.classList.add("hidden");
+
+    // Decidir cuántos mostrar
+    const showAll = state.isCatalogExpanded;
+    const limit = showAll ? filtered.length : Math.min(state.collapsedLimit, filtered.length);
+    const visible = filtered.slice(0, limit);
+
+    const fragment = document.createDocumentFragment();
+    visible.forEach(p => fragment.appendChild(createProductCard(p)));
+    container.appendChild(fragment);
+
+    // Aplicar clase collapsed
+    container.classList.toggle("is-collapsed", !showAll && filtered.length > state.collapsedLimit);
+
+    // Botón ver más / ver menos
+    if (expandBar && toggleBtn) {
+        if (filtered.length > state.collapsedLimit) {
+            expandBar.classList.remove("hidden");
+            toggleBtn.textContent = showAll
+                ? "Ver menos productos"
+                : `Ver más productos (${filtered.length - state.collapsedLimit} más)`;
+        } else {
+            expandBar.classList.add("hidden");
+        }
+    }
+
+    updateProductsCount(filtered.length, visible.length);
+}
+
+function updateProductsCount(total, visible = total) {
+    $$("[data-products-count], #products-count, .products-count").forEach(el => {
+        if (visible < total) {
+            el.textContent = `Mostrando ${visible} de ${total} productos`;
+        } else {
+            el.textContent = `${total} producto${total === 1 ? "" : "s"}`;
+        }
+    });
 }
 
 
@@ -578,439 +494,249 @@ function setCategory(category) {
    CARRITO
 ===================================================== */
 
-function addToCart(productId) {
-    const product = getProduct(productId);
+function getProductById(id) { return state.products.find(p => String(p.id) === String(id)) || null; }
 
-    if (!product) {
-        showToast("No encontramos ese producto.", "error");
-        return;
-    }
-
-    const existingItem = cart.find(item => item.productId === product.id);
-
-    if (existingItem) {
-        existingItem.quantity += 1;
-    } else {
-        cart.push({
-            productId: product.id,
-            quantity: 1
-        });
-    }
-
-    persistCart();
-    renderCart();
-
-    showToast(`${product.name} se agregó al carrito.`);
+function getCartProductEntries() {
+    return state.cart.map(item => {
+        const p = getProductById(item.productId);
+        if (!p) return null;
+        return { product: p, quantity: item.quantity, subtotal: p.price * item.quantity };
+    }).filter(Boolean);
 }
+function getCartQuantity() { return state.cart.reduce((t, i) => t + i.quantity, 0); }
+function getCartSubtotal() { return getCartProductEntries().reduce((t, e) => t + e.subtotal, 0); }
 
-
-function changeCartQuantity(productId, delta) {
-    const item = cart.find(
-        entry => entry.productId === Number(productId)
-    );
-
-    if (!item) {
-        return;
-    }
-
-    item.quantity += Number(delta);
-
-    if (item.quantity <= 0) {
-        cart = cart.filter(
-            entry => entry.productId !== Number(productId)
-        );
-    }
-
-    persistCart();
+function addToCart(productId, quantity = 1) {
+    const p = getProductById(productId);
+    if (!p) { showNotification("Producto no encontrado.", "error"); return; }
+    const amount = Math.max(1, Math.floor(getNumber(quantity)));
+    const existing = state.cart.find(i => String(i.productId) === String(p.id));
+    if (existing) existing.quantity += amount;
+    else state.cart.push({ productId: p.id, quantity: amount });
+    saveCart();
     renderCart();
+    showNotification(`${p.name} agregado al carrito.`, "success");
 }
-
 
 function removeFromCart(productId) {
-    cart = cart.filter(
-        item => item.productId !== Number(productId)
-    );
-
-    persistCart();
-    renderCart();
-
-    showToast("Producto eliminado del carrito.");
+    state.cart = state.cart.filter(i => String(i.productId) !== String(productId));
+    saveCart(); renderCart();
+    showNotification("Producto retirado del carrito.", "info");
 }
 
-
-function getCartDetails() {
-    return cart
-        .map(item => {
-            const product = getProduct(item.productId);
-
-            if (!product) {
-                return null;
-            }
-
-            return {
-                ...product,
-                quantity: item.quantity,
-                lineTotal: product.price * item.quantity
-            };
-        })
-        .filter(Boolean);
+function updateCartQuantity(productId, quantity) {
+    const item = state.cart.find(i => String(i.productId) === String(productId));
+    if (!item) return;
+    const amount = Math.floor(getNumber(quantity));
+    if (amount <= 0) { removeFromCart(productId); return; }
+    item.quantity = Math.min(amount, 99);
+    saveCart(); renderCart();
 }
 
-
-function getCartSubtotal() {
-    return getCartDetails().reduce(
-        (total, item) => total + item.lineTotal,
-        0
-    );
+function clearCart() {
+    state.cart = [];
+    saveCart(); renderCart();
 }
-
-
-function getCartQuantity() {
-    return cart.reduce(
-        (total, item) => total + item.quantity,
-        0
-    );
-}
-
-
-function calculateShipping(deliveryType, distanceValue) {
-    if (deliveryType === "recogida") {
-        return {
-            amount: 0,
-            status: "confirmed",
-            message: "Recogida en tienda: sin costo de envío."
-        };
-    }
-
-    if (
-        distanceValue === "" ||
-        distanceValue === null ||
-        distanceValue === undefined
-    ) {
-        return {
-            amount: 0,
-            status: "pending",
-            message: "Ingresa la distancia estimada para calcular el envío."
-        };
-    }
-
-    const distance = Number(distanceValue);
-
-    if (!Number.isFinite(distance) || distance < 0) {
-        return {
-            amount: 0,
-            status: "invalid",
-            message: "La distancia ingresada no es válida."
-        };
-    }
-
-    if (distance <= 12) {
-        return {
-            amount: CONFIG.shipping.upTo12Km,
-            status: "estimated",
-            message: "Tarifa estimada de $10.000 para distancias de hasta 12 km."
-        };
-    }
-
-    if (distance > 20) {
-        return {
-            amount: CONFIG.shipping.over20Km,
-            status: "estimated",
-            message: "Tarifa estimada de $18.000 para distancias superiores a 20 km."
-        };
-    }
-
-    return {
-        amount: 0,
-        status: "pending",
-        message: "La tarifa para distancias superiores a 12 km y hasta 20 km está pendiente de confirmación."
-    };
-}
-
 
 function renderCart() {
-    const container = document.getElementById("cart-items");
-    const emptyState = document.getElementById("empty-cart");
-    const summary = document.getElementById("cart-summary");
+    renderCartItems();
+    updateCartCounters();
+    updateCartTotals();
+}
 
-    const details = getCartDetails();
+function renderCartItems() {
+    const container = $("#cart-items");
+    if (!container) return;
+    const entries = getCartProductEntries();
+    container.replaceChildren();
 
-    container.innerHTML = "";
+    const emptyEl = $("#empty-cart");
+    const summary = $("#cart-summary");
 
-    document.getElementById("cart-count").textContent =
-        getCartQuantity();
+    if (entries.length === 0) {
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        if (summary) summary.classList.add("hidden");
+        return;
+    }
+    if (emptyEl) emptyEl.classList.add("hidden");
+    if (summary) summary.classList.remove("hidden");
 
-    emptyState.classList.toggle("hidden", details.length > 0);
-    summary.classList.toggle("hidden", details.length === 0);
-
-    details.forEach(item => {
-        const article = document.createElement("article");
-
-        article.className = "cart-item";
-
-        article.innerHTML = `
-            ${getImageMarkup(
-                item.image,
-                item.emoji,
-                "cart-item-image"
-            )}
-
+    const fragment = document.createDocumentFragment();
+    entries.forEach(({ product, quantity, subtotal }) => {
+        const el = document.createElement("article");
+        el.className = "cart-item";
+        el.dataset.productId = String(product.id);
+        el.innerHTML = `
+            <div class="cart-item-image">
+                ${product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:2.4rem;">${escapeHTML(product.emoji || "🐾")}</span>`}
+            </div>
             <div class="cart-item-info">
-
-                <h3>${escapeHTML(item.name)}</h3>
-
-                <p>
-                    Precio unitario:
-                    ${formatCurrency(item.price)}
-                </p>
-
+                <h3>${escapeHTML(product.name)}</h3>
+                <p>${formatCurrency(product.price)} c/u</p>
                 <div class="cart-item-bottom">
-
                     <div class="quantity-control">
-
-                        <button
-                            type="button"
-                            aria-label="Disminuir cantidad"
-                            data-cart-delta="-1"
-                            data-product-id="${item.id}"
-                        >
-                            −
-                        </button>
-
-                        <span>${item.quantity}</span>
-
-                        <button
-                            type="button"
-                            aria-label="Aumentar cantidad"
-                            data-cart-delta="1"
-                            data-product-id="${item.id}"
-                        >
-                            +
-                        </button>
-
+                        <button type="button" data-action="decrease-quantity" data-product-id="${escapeHTML(product.id)}" aria-label="Disminuir">−</button>
+                        <span>${quantity}</span>
+                        <button type="button" data-action="increase-quantity" data-product-id="${escapeHTML(product.id)}" aria-label="Aumentar">+</button>
                     </div>
-
-                    <strong>
-                        ${formatCurrency(item.lineTotal)}
-                    </strong>
-
-                    <button
-                        type="button"
-                        class="remove-item"
-                        data-remove-product="${item.id}"
-                    >
-                        Eliminar
-                    </button>
-
+                    <strong>${formatCurrency(subtotal)}</strong>
+                    <button type="button" class="remove-item" data-action="remove-cart" data-product-id="${escapeHTML(product.id)}">Eliminar</button>
                 </div>
-
             </div>
         `;
-
-        container.appendChild(article);
+        fragment.appendChild(el);
     });
+    container.appendChild(fragment);
+}
 
+function updateCartCounters() {
+    const q = getCartQuantity();
+    $$("#cart-count, .cart-count").forEach(el => {
+        el.textContent = String(q);
+    });
+}
+
+function updateCartTotals() {
     const subtotal = getCartSubtotal();
-
-    const shipping = calculateShipping("domicilio", "");
-
-    document.getElementById("cart-subtotal").textContent =
-        formatCurrency(subtotal);
-
-    document.getElementById("cart-shipping").textContent =
-        "Por confirmar";
-
-    document.getElementById("cart-total").textContent =
-        formatCurrency(subtotal);
-
-    document.querySelector(".shipping-note").textContent =
-        "El total del carrito no incluye el envío hasta confirmar la dirección y la distancia.";
-
-    if (details.length === 0) {
-        document.getElementById("cart-subtotal").textContent =
-            formatCurrency(0);
-
-        document.getElementById("cart-shipping").textContent =
-            formatCurrency(0);
-
-        document.getElementById("cart-total").textContent =
-            formatCurrency(0);
-    }
+    const shippingEl = $("#cart-shipping");
+    const totalEl = $("#cart-total");
+    const subEl = $("#cart-subtotal");
+    const SHIPPING = 0;
+    if (subEl) subEl.textContent = formatCurrency(subtotal);
+    if (shippingEl) shippingEl.textContent = formatCurrency(SHIPPING);
+    if (totalEl) totalEl.textContent = formatCurrency(subtotal + SHIPPING);
 }
 
 
 /* =====================================================
-   AUTENTICACIÓN DE DEMOSTRACIÓN
+   DIÁLOGOS
 ===================================================== */
 
-function setAuthMode(mode) {
-    currentAuthMode = mode;
+function openDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.body.style.overflow = "hidden";
+}
 
+function closeDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+    document.body.style.overflow = "";
+}
+
+function closeAllDialogs() {
+    $$("dialog[open]").forEach(d => closeDialog(d));
+}
+
+
+/* =====================================================
+   DETALLE DE PRODUCTO
+===================================================== */
+
+function openProductDetails(productId) {
+    const p = getProductById(productId);
+    if (!p) { showNotification("Producto no encontrado.", "error"); return; }
+    const dlg = $("#product-modal");
+    const title = $("#product-modal-title");
+    const content = $("#product-modal-content");
+    if (title) title.textContent = p.name;
+    if (content) {
+        content.innerHTML = `
+            <div class="product-detail-image">${getProductImageMarkup(p)}</div>
+            <p class="product-detail-category">${escapeHTML(getCategoryLabel(p.category))}</p>
+            <p class="product-detail-description">${escapeHTML(p.description || "")}</p>
+            <p class="product-detail-extra">${escapeHTML(p.details || "")}</p>
+            <p class="product-detail-price">${formatCurrency(p.price)}</p>
+            <button type="button" class="btn-add-cart" data-action="add-cart" data-product-id="${escapeHTML(p.id)}">🛒 Agregar al carrito</button>
+        `;
+    }
+    openDialog(dlg);
+}
+
+
+/* =====================================================
+   AUTENTICACIÓN
+===================================================== */
+
+function isLoggedIn() { return Boolean(state.currentUser); }
+
+function updateUserInterface() {
+    const logged = isLoggedIn();
+    const btn = $("#account-button");
+    if (btn) btn.title = logged ? (state.currentUser.name || "Mi cuenta") : "Mi cuenta";
+}
+
+function openAuthDialog(mode = "login") {
+    const dlg = $("#auth-dialog");
+    if (!dlg) return;
+    switchAuthMode(mode);
+    openDialog(dlg);
+}
+
+function switchAuthMode(mode) {
     const isRegister = mode === "register";
-
-    document.getElementById("auth-title").textContent =
-        isRegister ? "Crear cuenta" : "Bienvenido";
-
-    document.getElementById("auth-submit").textContent =
-        isRegister ? "Crear mi cuenta" : "Iniciar sesión";
-
-    document.getElementById("auth-password").autocomplete =
-        isRegister ? "new-password" : "current-password";
-
-    const registerFields = [
-        "register-name-field",
-        "register-phone-field",
-        "register-address-field",
-        "register-neighborhood-field",
-        "register-photo-field"
-    ];
-
-    registerFields.forEach(id => {
-        document.getElementById(id).classList.toggle(
-            "hidden",
-            !isRegister
-        );
+    $$(".auth-tab").forEach(t => {
+        const m = t.dataset.authMode;
+        const active = m === mode;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-pressed", String(active));
     });
-
-    document.getElementById("auth-name").required = isRegister;
-    document.getElementById("auth-phone").required = isRegister;
-
-    document.querySelectorAll("[data-auth-mode]").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.authMode === mode
-        );
-    });
+    const title = $("#auth-title");
+    if (title) title.textContent = isRegister ? "Crear cuenta" : "Bienvenido";
+    $("#register-name-field")?.classList.toggle("hidden", !isRegister);
+    $("#register-phone-field")?.classList.toggle("hidden", !isRegister);
+    $("#register-address-field")?.classList.toggle("hidden", !isRegister);
+    $("#register-neighborhood-field")?.classList.toggle("hidden", !isRegister);
+    $("#register-photo-field")?.classList.toggle("hidden", !isRegister);
+    const submit = $("#auth-submit");
+    if (submit) submit.textContent = isRegister ? "Crear cuenta" : "Iniciar sesión";
+    const pwd = $("#auth-password");
+    if (pwd) pwd.autocomplete = isRegister ? "new-password" : "current-password";
 }
 
-
-function openAccount() {
-    const user = getCurrentUser();
-
-    if (user) {
-        renderProfile();
-        openDialog("profile-dialog");
-        return;
-    }
-
-    document.getElementById("auth-form").reset();
-
-    selectedAccountPhoto = "";
-
-    setAuthMode("login");
-    openDialog("auth-dialog");
+function loginUser(email, password) {
+    const norm = normalizeText(email);
+    if (!norm || !password) { showNotification("Ingresa correo y contraseña.", "warning"); return false; }
+    const user = getSavedUsers().find(u => normalizeText(u.email) === norm);
+    if (!user || user.password !== password) { showNotification("Datos incorrectos.", "error"); return false; }
+    state.currentUser = user;
+    setStoredValue(CONFIG.storageKeys.session, { userId: user.id });
+    updateUserInterface();
+    renderRecommendations();
+    closeAllDialogs();
+    showNotification(`Bienvenido, ${user.name || "usuario"}.`, "success");
+    return true;
 }
 
-
-async function hashDemoPassword(password) {
-    /*
-       Hash para la demostración local.
-       NO reemplaza la autenticación del backend.
-    */
-
-    if (window.crypto && window.crypto.subtle) {
-        try {
-            const bytes = new TextEncoder().encode(password);
-
-            const digest = await window.crypto.subtle.digest(
-                "SHA-256",
-                bytes
-            );
-
-            return Array.from(new Uint8Array(digest))
-                .map(byte => byte.toString(16).padStart(2, "0"))
-                .join("");
-        } catch (error) {
-            console.warn("No fue posible calcular el hash local.", error);
-        }
-    }
-
-    throw new Error(
-        "No se pudo proteger la contraseña en este navegador."
-    );
+function registerUser(data) {
+    const name = String(data.name || "").trim();
+    const email = String(data.email || "").trim();
+    const password = String(data.password || "");
+    if (!name || !email || !password) { showNotification("Completa los campos obligatorios.", "warning"); return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showNotification("Correo inválido.", "warning"); return false; }
+    if (password.length < 6) { showNotification("La contraseña debe tener al menos 6 caracteres.", "warning"); return false; }
+    const users = getSavedUsers();
+    if (users.some(u => normalizeText(u.email) === normalizeText(email))) { showNotification("Ya existe una cuenta con ese correo.", "warning"); return false; }
+    const user = {
+        id: createId("user"), name, email, password, role: "cliente",
+        phone: data.phone || "", address: data.address || "", neighborhood: data.neighborhood || "",
+        createdAt: new Date().toISOString()
+    };
+    users.push(user);
+    if (!saveUsers(users)) { showNotification("No se pudo guardar la cuenta.", "error"); return false; }
+    showNotification("Cuenta creada. Ahora inicia sesión.", "success");
+    return true;
 }
 
-
-async function handleAuthSubmit(event) {
-    event.preventDefault();
-
-    const form = event.currentTarget;
-
-    const email = form.elements.email.value.trim().toLowerCase();
-    const password = form.elements.password.value;
-
-    if (!email || !password) {
-        showToast("Completa el correo y la contraseña.", "error");
-        return;
-    }
-
-    if (currentAuthMode === "register") {
-        const name = form.elements.name.value.trim();
-        const phone = form.elements.phone.value.trim();
-
-        if (!name || !phone) {
-            showToast("Completa los datos obligatorios.", "error");
-            return;
-        }
-
-        const exists = users.some(user => user.email === email);
-
-        if (exists) {
-            showToast("Ya existe una cuenta con ese correo.", "error");
-            return;
-        }
-
-        const passwordHash = await hashDemoPassword(password);
-
-        const user = {
-            id: createId("user"),
-            name,
-            email,
-            phone,
-            address: form.elements.address.value.trim(),
-            neighborhood: form.elements.neighborhood.value.trim(),
-            photo: selectedAccountPhoto,
-            passwordHash,
-            createdAt: new Date().toISOString()
-        };
-
-        users.push(user);
-        persistUsers();
-
-        currentUserId = user.id;
-        saveJSON(CONFIG.storageKeys.session, currentUserId);
-
-        closeDialog("auth-dialog");
-
-        renderAccountButton();
-
-        showToast("Tu cuenta de demostración está creada.");
-
-        return;
-    }
-
-    const passwordHash = await hashDemoPassword(password);
-
-    const user = users.find(
-        item =>
-            item.email === email &&
-            item.passwordHash === passwordHash
-    );
-
-    if (!user) {
-        showToast("Correo o contraseña incorrectos.", "error");
-        return;
-    }
-
-    currentUserId = user.id;
-
-    saveJSON(CONFIG.storageKeys.session, currentUserId);
-
-    closeDialog("auth-dialog");
-
-    renderAccountButton();
-
-    showToast(`¡Bienvenido, ${user.name}!`);
+function logout() {
+    removeStoredValue(CONFIG.storageKeys.session);
+    state.currentUser = null;
+    updateUserInterface();
+    renderRecommendations();
+    closeAllDialogs();
+    showNotification("Sesión cerrada.", "success");
 }
 
 
@@ -1018,355 +744,192 @@ async function handleAuthSubmit(event) {
    PERFIL
 ===================================================== */
 
-function renderAccountButton() {
-    const user = getCurrentUser();
-
-    const button = document.getElementById("account-button");
-    const icon = document.getElementById("account-icon");
-
-    if (user && user.photo) {
-        icon.innerHTML = `
-            <img
-                src="${escapeHTML(user.photo)}"
-                alt=""
-                style="width:34px;height:34px;border-radius:50%;object-fit:cover;"
-            >
-        `;
-    } else {
-        icon.textContent = user ? "🐾" : "👤";
-    }
-
-    button.title = user ? `Mi cuenta: ${user.name}` : "Iniciar sesión";
+function openProfileDialog() {
+    if (!isLoggedIn()) { openAuthDialog("login"); return; }
+    const dlg = $("#profile-dialog");
+    if (!dlg) return;
+    const u = state.currentUser;
+    $("#profile-display-name").textContent = u.name || "Mi cuenta";
+    $("#profile-display-email").textContent = u.email || "";
+    $("#profile-name").value = u.name || "";
+    $("#profile-email").value = u.email || "";
+    $("#profile-phone").value = u.phone || "";
+    $("#profile-address").value = u.address || "";
+    $("#profile-neighborhood").value = u.neighborhood || "";
+    openDialog(dlg);
+    switchProfileTab("details");
+    renderRecommendations();
 }
 
-
-function renderProfile() {
-    const user = getCurrentUser();
-
-    if (!user) {
-        return;
-    }
-
-    document.getElementById("profile-display-name").textContent =
-        user.name;
-
-    document.getElementById("profile-display-email").textContent =
-        user.email;
-
-    document.getElementById("profile-name").value =
-        user.name || "";
-
-    document.getElementById("profile-email").value =
-        user.email || "";
-
-    document.getElementById("profile-phone").value =
-        user.phone || "";
-
-    document.getElementById("profile-address").value =
-        user.address || "";
-
-    document.getElementById("profile-neighborhood").value =
-        user.neighborhood || "";
-
-    document.getElementById("profile-avatar").src =
-        user.photo || createAvatarPlaceholder();
-
-    renderPets();
-    renderOrderHistory();
+function switchProfileTab(tab) {
+    $$(".profile-tab").forEach(t => {
+        const active = t.dataset.profileTab === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+    });
+    ["details","pets","orders"].forEach(name => {
+        const panel = $(`#profile-panel-${name}`);
+        if (panel) panel.classList.toggle("hidden", name !== tab);
+    });
+    if (tab === "pets") renderPets();
+    if (tab === "orders") renderOrderHistory();
 }
 
-
-function createAvatarPlaceholder() {
-    const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-            <rect width="100" height="100" rx="50" fill="#F6F0E7"/>
-            <text x="50" y="64" font-size="42" text-anchor="middle">🐾</text>
-        </svg>
-    `;
-
-    return "data:image/svg+xml;charset=UTF-8," +
-        encodeURIComponent(svg);
+function getPets() {
+    if (!isLoggedIn()) return [];
+    const all = getStoredValue(CONFIG.storageKeys.pets, []);
+    return Array.isArray(all) ? all.filter(p => p.userId === state.currentUser.id) : [];
 }
-
-
-function handleProfileSubmit(event) {
-    event.preventDefault();
-
-    const user = getCurrentUser();
-
-    if (!user) {
-        showToast("Inicia sesión para actualizar tu perfil.", "error");
-        return;
-    }
-
-    const form = event.currentTarget;
-
-    const newEmail = form.elements.email.value.trim().toLowerCase();
-
-    const emailInUse = users.some(
-        otherUser =>
-            otherUser.id !== user.id &&
-            otherUser.email === newEmail
-    );
-
-    if (emailInUse) {
-        showToast("Ese correo ya está asociado a otra cuenta.", "error");
-        return;
-    }
-
-    user.name = form.elements.name.value.trim();
-    user.email = newEmail;
-    user.phone = form.elements.phone.value.trim();
-    user.address = form.elements.address.value.trim();
-    user.neighborhood = form.elements.neighborhood.value.trim();
-
-    if (selectedProfilePhoto) {
-        user.photo = selectedProfilePhoto;
-    }
-
-    persistUsers();
-
-    selectedProfilePhoto = "";
-
-    renderProfile();
-    renderAccountButton();
-
-    showToast("Tus datos se actualizaron.");
-}
-
-
-/* =====================================================
-   MASCOTAS
-===================================================== */
-
-function getUserPets() {
-    const user = getCurrentUser();
-
-    if (!user) {
-        return [];
-    }
-
-    return pets.filter(pet => pet.userId === user.id);
-}
-
-
-function handlePetSubmit(event) {
-    event.preventDefault();
-
-    const user = getCurrentUser();
-
-    if (!user) {
-        showToast("Inicia sesión para registrar mascotas.", "error");
-        return;
-    }
-
-    const form = event.currentTarget;
-
-    const pet = {
-        id: createId("pet"),
-        userId: user.id,
-
-        name: form.elements.name.value.trim(),
-        type: form.elements.type.value,
-        age: form.elements.age.value.trim(),
-        stage: form.elements.stage.value,
-        food: form.elements.food.value.trim(),
-        preferences: form.elements.preferences.value.trim(),
-        photo: selectedPetPhoto,
-
-        createdAt: new Date().toISOString()
-    };
-
-    pets.push(pet);
-
-    persistPets();
-
-    selectedPetPhoto = "";
-
-    form.reset();
-
-    renderPets();
-
-    showToast(`${pet.name} fue registrada.`);
-}
-
 
 function renderPets() {
-    const container = document.getElementById("pet-list");
-
-    if (!container) {
+    const list = $("#pet-list");
+    if (!list) return;
+    const pets = getPets();
+    if (pets.length === 0) {
+        list.innerHTML = `<p class="muted-text">Aún no has registrado mascotas.</p>`;
         return;
     }
-
-    const userPets = getUserPets();
-
-    container.innerHTML = "";
-
-    if (userPets.length === 0) {
-        container.innerHTML = `
-            <div class="empty-state full-field">
-                <span>🐶 🐱</span>
-                <h3>Aún no has registrado mascotas</h3>
-                <p>Completa el formulario para comenzar.</p>
-            </div>
-        `;
-
-        return;
-    }
-
-    userPets.forEach(pet => {
-        const article = document.createElement("article");
-
-        article.className = "pet-card";
-
-        const emoji = pet.type === "gato" ? "🐱" : "🐶";
-
-        article.innerHTML = `
-            ${
-                pet.photo
-                    ? `
-                        <img
-                            src="${escapeHTML(pet.photo)}"
-                            alt="Foto de ${escapeHTML(pet.name)}"
-                        >
-                    `
-                    : `
-                        <div class="product-placeholder">
-                            ${emoji}
-                        </div>
-                    `
-            }
-
-            <h4>${escapeHTML(pet.name)}</h4>
-
-            <p>
-                ${escapeHTML(pet.type)}
-                ${pet.age ? ` · ${escapeHTML(pet.age)}` : ""}
-            </p>
-
-            <p>
-                Etapa: ${escapeHTML(pet.stage)}
-            </p>
-
-            ${
-                pet.food
-                    ? `<p>Alimentación: ${escapeHTML(pet.food)}</p>`
-                    : ""
-            }
-
-            ${
-                pet.preferences
-                    ? `<p>Preferencias: ${escapeHTML(pet.preferences)}</p>`
-                    : ""
-            }
-
-            <button
-                type="button"
-                class="btn btn-outline btn-small"
-                data-delete-pet="${escapeHTML(pet.id)}"
-            >
-                Eliminar mascota
-            </button>
-        `;
-
-        container.appendChild(article);
-    });
+    list.innerHTML = pets.map(p => `
+        <div class="pet-card">
+            <h4>${escapeHTML(p.name)}</h4>
+            <p><strong>Tipo:</strong> ${escapeHTML(p.type)}</p>
+            <p><strong>Edad:</strong> ${escapeHTML(p.age || "—")}</p>
+            <p><strong>Etapa:</strong> ${escapeHTML(p.stage || "—")}</p>
+            ${p.food ? `<p><strong>Alimentación:</strong> ${escapeHTML(p.food)}</p>` : ""}
+            ${p.preferences ? `<p><strong>Preferencias:</strong> ${escapeHTML(p.preferences)}</p>` : ""}
+            <button type="button" class="btn btn-outline btn-small" data-action="delete-pet" data-pet-id="${escapeHTML(p.id)}">Eliminar</button>
+        </div>
+    `).join("");
 }
 
-
-function deletePet(petId) {
-    const user = getCurrentUser();
-
-    if (!user) {
-        return;
-    }
-
-    pets = pets.filter(
-        pet => !(pet.id === petId && pet.userId === user.id)
-    );
-
-    persistPets();
-
-    renderPets();
-
-    showToast("Mascota eliminada.");
+function renderOrderHistory() {
+    const box = $("#order-history");
+    if (!box) return;
+    if (!isLoggedIn()) { box.innerHTML = `<p class="muted-text">Inicia sesión para ver tus pedidos.</p>`; return; }
+    const orders = getSavedOrders().filter(o => o.userId === state.currentUser.id);
+    if (orders.length === 0) { box.innerHTML = `<p class="muted-text">Aún no tienes pedidos registrados.</p>`; return; }
+    box.innerHTML = orders.map(o => `
+        <div class="order-history-card">
+            <h4>Pedido ${escapeHTML(o.id)}</h4>
+            <p><strong>Fecha:</strong> ${new Date(o.createdAt).toLocaleString("es-CO")}</p>
+            <p><strong>Total:</strong> ${formatCurrency(o.total)}</p>
+            <p><strong>Estado:</strong> ${escapeHTML(o.status)}</p>
+        </div>
+    `).join("");
 }
 
 
 /* =====================================================
-   HISTORIAL DE PEDIDOS
+   RECOMENDACIONES PERSONALIZADAS
 ===================================================== */
 
-function getUserOrders() {
-    const user = getCurrentUser();
+const PET_TYPE_TO_CATEGORY = {
+    perro: "perros",
+    gato: "gatos",
+    ave: "aves",
+    roedor: "roedores",
+    pez: "peces",
+    otro: "otras-mascotas"
+};
 
-    if (!user) {
-        return [];
-    }
+const PET_TYPE_EMOJI = {
+    perro: "🐶",
+    gato: "🐱",
+    ave: "🐦",
+    roedor: "🐹",
+    pez: "🐟",
+    otro: "🐾"
+};
 
-    return orders.filter(order => order.userId === user.id);
-}
+const PET_TYPE_LABEL = {
+    perro: "Perro",
+    gato: "Gato",
+    ave: "Ave",
+    roedor: "Roedor",
+    pez: "Pez",
+    otro: "Mascota"
+};
 
+const RECOMMENDED_CATEGORIES = ["jugueteria", "comida", "premios", "especial"];
 
-function renderOrderHistory() {
-    const container = document.getElementById("order-history");
+function renderRecommendations() {
+    const section = $("#recommendations-section");
+    const container = $("#recommendations-container");
+    if (!section || !container) return;
 
-    if (!container) {
+    if (!isLoggedIn()) {
+        section.classList.add("hidden");
+        container.innerHTML = "";
         return;
     }
 
-    const userOrders = getUserOrders();
+    const pets = getPets();
+    if (pets.length === 0) {
+        section.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+    }
 
-    container.innerHTML = "";
+    const rows = pets.map(pet => {
+        const petType = pet.type;
+        const categoryKey = PET_TYPE_TO_CATEGORY[petType] || "otras-mascotas";
+        const emoji = PET_TYPE_EMOJI[petType] || "🐾";
+        const typeLabel = PET_TYPE_LABEL[petType] || "Mascota";
 
-    if (userOrders.length === 0) {
-        container.innerHTML = `
-            <div class="empty-state">
-                <span>🧾</span>
-                <h3>Aún no tienes pedidos</h3>
-                <p>Cuando realices una compra de demostración, aparecerá aquí.</p>
+        let candidates = state.products.filter(p => {
+            const matchesCategory = RECOMMENDED_CATEGORIES.includes(p.category);
+            const matchesPet =
+                p.pet === categoryKey ||
+                p.pet === petType ||
+                p.pet === "ambos" ||
+                p.category === categoryKey;
+            return matchesCategory && matchesPet;
+        });
+
+        if (candidates.length < 4) {
+            candidates = state.products.filter(p =>
+                p.pet === categoryKey || p.pet === petType || p.pet === "ambos"
+            );
+        }
+
+        candidates = candidates.slice(0, 8);
+
+        if (candidates.length === 0) return "";
+
+        const cardsHTML = candidates.map(p => `
+            <div class="mini-product-card" data-action="details" data-product-id="${escapeHTML(p.id)}" role="button" tabindex="0">
+                <div class="mini-product-emoji">${escapeHTML(p.emoji || "🐾")}</div>
+                <span class="mini-product-category">${escapeHTML(getCategoryLabel(p.category))}</span>
+                <p class="mini-product-name">${escapeHTML(p.name)}</p>
+                <div class="mini-product-footer">
+                    <span class="mini-product-price">${formatCurrency(p.price)}</span>
+                    <button type="button" class="mini-product-add" data-action="add-cart" data-product-id="${escapeHTML(p.id)}" aria-label="Agregar ${escapeHTML(p.name)}">+</button>
+                </div>
+            </div>
+        `).join("");
+
+        return `
+            <div class="pet-recommendation-row">
+                <div class="pet-recommendation-title">
+                    <span class="pet-emoji">${emoji}</span>
+                    <span>Para ${escapeHTML(pet.name)}</span>
+                    <span class="pet-type">${escapeHTML(typeLabel)}</span>
+                </div>
+                <div class="pet-recommendation-scroll">
+                    ${cardsHTML}
+                </div>
             </div>
         `;
+    }).filter(Boolean);
 
+    if (rows.length === 0) {
+        section.classList.add("hidden");
+        container.innerHTML = "";
         return;
     }
 
-    userOrders
-        .slice()
-        .reverse()
-        .forEach(order => {
-            const article = document.createElement("article");
-
-            article.className = "order-history-card";
-
-            article.innerHTML = `
-                <h4>Pedido ${escapeHTML(order.id)}</h4>
-
-                <p>
-                    Fecha:
-                    ${new Date(order.createdAt).toLocaleString("es-CO")}
-                </p>
-
-                <p>
-                    Total estimado:
-                    ${formatCurrency(order.total)}
-                </p>
-
-                <p>
-                    Estado: ${escapeHTML(order.status)}
-                </p>
-
-                <button
-                    class="btn btn-outline btn-small"
-                    type="button"
-                    data-view-order="${escapeHTML(order.id)}"
-                >
-                    Ver recibo
-                </button>
-            `;
-
-            container.appendChild(article);
-        });
+    container.innerHTML = rows.join("");
+    section.classList.remove("hidden");
 }
 
 
@@ -1374,784 +937,529 @@ function renderOrderHistory() {
    CHECKOUT
 ===================================================== */
 
-function openCheckout() {
-    if (cart.length === 0) {
-        showToast("Agrega productos antes de continuar.", "error");
-        return;
-    }
+function openCheckoutDialog() {
+    if (state.cart.length === 0) { showNotification("Tu carrito está vacío.", "warning"); return; }
+    if (!isLoggedIn()) { showNotification("Inicia sesión para continuar.", "warning"); openAuthDialog("login"); return; }
+    closeAllDialogs();
+    const dlg = $("#checkout-dialog");
+    if (!dlg) return;
 
-    const user = getCurrentUser();
-    const form = document.getElementById("checkout-form");
+    const u = state.currentUser;
+    $("#checkout-name").value = u.name || "";
+    $("#checkout-email").value = u.email || "";
+    $("#checkout-phone").value = u.phone || "";
+    $("#checkout-address").value = u.address || "";
+    $("#checkout-neighborhood").value = u.neighborhood || "";
 
-    form.reset();
-
-    if (user) {
-        document.getElementById("checkout-name").value =
-            user.name || "";
-
-        document.getElementById("checkout-email").value =
-            user.email || "";
-
-        document.getElementById("checkout-phone").value =
-            user.phone || "";
-
-        document.getElementById("checkout-address").value =
-            user.address || "";
-
-        document.getElementById("checkout-neighborhood").value =
-            user.neighborhood || "";
-    }
-
-    updateDeliveryFields();
     renderCheckoutSummary();
-
-    closeDialog("cart-dialog");
-
-    openDialog("checkout-dialog");
+    openDialog(dlg);
 }
-
-
-function updateDeliveryFields() {
-    const deliveryType = document.getElementById("checkout-type").value;
-
-    const addressFields = document.getElementById("delivery-address-fields");
-
-    const addressInput = document.getElementById("checkout-address");
-    const distanceInput = document.getElementById("checkout-distance");
-
-    const isHomeDelivery = deliveryType === "domicilio";
-
-    addressFields.classList.toggle("hidden", !isHomeDelivery);
-
-    addressInput.required = isHomeDelivery;
-    distanceInput.required = isHomeDelivery;
-}
-
 
 function renderCheckoutSummary() {
-    const details = getCartDetails();
-
-    const container = document.getElementById("checkout-summary");
-
-    container.innerHTML = "";
-
-    details.forEach(item => {
-        const row = document.createElement("div");
-
-        row.className = "checkout-summary-item";
-
-        row.innerHTML = `
-            <span>
-                ${escapeHTML(item.name)} × ${item.quantity}
-            </span>
-
-            <strong>${formatCurrency(item.lineTotal)}</strong>
-        `;
-
-        container.appendChild(row);
-    });
-
-    const deliveryType = document.getElementById("checkout-type").value;
-
-    const distance = document.getElementById("checkout-distance").value;
-
-    const shipping = calculateShipping(deliveryType, distance);
-
-    const subtotal = getCartSubtotal();
-
-    document.getElementById("checkout-subtotal").textContent =
-        formatCurrency(subtotal);
-
-    document.getElementById("checkout-shipping").textContent =
-        shipping.status === "confirmed" || shipping.status === "estimated"
-            ? formatCurrency(shipping.amount)
-            : "Por confirmar";
-
-    document.getElementById("checkout-total").textContent =
-        shipping.status === "confirmed" || shipping.status === "estimated"
-            ? formatCurrency(subtotal + shipping.amount)
-            : formatCurrency(subtotal) + " + envío pendiente";
-
-    document.getElementById("checkout-shipping-note").textContent =
-        shipping.message;
+    const container = $("#checkout-summary");
+    if (!container) return;
+    const entries = getCartProductEntries();
+    container.innerHTML = entries.map(e => `
+        <div class="checkout-summary-item">
+            <span>${escapeHTML(e.product.name)} × ${e.quantity}</span>
+            <strong>${formatCurrency(e.subtotal)}</strong>
+        </div>
+    `).join("");
+    $("#checkout-subtotal").textContent = formatCurrency(getCartSubtotal());
+    $("#checkout-shipping").textContent = formatCurrency(0);
+    $("#checkout-total").textContent = formatCurrency(getCartSubtotal());
 }
-
 
 function handleCheckoutSubmit(event) {
     event.preventDefault();
+    if (!isLoggedIn()) { showNotification("Inicia sesión.", "warning"); return; }
+    const entries = getCartProductEntries();
+    if (entries.length === 0) { showNotification("Carrito vacío.", "warning"); return; }
 
-    const form = event.currentTarget;
-
-    if (cart.length === 0) {
-        showToast("El carrito está vacío.", "error");
-        closeDialog("checkout-dialog");
-        return;
-    }
-
-    if (!form.reportValidity()) {
-        return;
-    }
-
-    const deliveryType = form.elements.deliveryType.value;
-
-    const distance = form.elements.distance.value;
-
-    const shipping = calculateShipping(deliveryType, distance);
-
-    if (shipping.status === "invalid") {
-        showToast("Verifica la distancia ingresada.", "error");
-        return;
-    }
-
-    if (deliveryType === "domicilio") {
-        const address = form.elements.address.value.trim();
-
-        if (!address) {
-            showToast("Ingresa la dirección de entrega.", "error");
-            return;
-        }
-    }
-
-    const subtotal = getCartSubtotal();
-
-    const shippingAmount = shipping.amount;
-
-    const shippingPending =
-        shipping.status === "pending" ||
-        shipping.status === "invalid";
-
-    const total = subtotal + shippingAmount;
-
-    const user = getCurrentUser();
-
-    const details = getCartDetails();
-
+    const form = event.target;
+    const fd = new FormData(form);
     const order = {
-        id: createId("MASC"),
-
-        userId: user ? user.id : null,
-
-        customer: {
-            name: form.elements.name.value.trim(),
-            email: form.elements.email.value.trim(),
-            phone: form.elements.phone.value.trim()
-        },
-
-        delivery: {
-            type: deliveryType,
-            address: deliveryType === "domicilio"
-                ? form.elements.address.value.trim()
-                : CONFIG.storeAddress,
-
-            neighborhood: deliveryType === "domicilio"
-                ? form.elements.neighborhood.value.trim()
-                : "",
-
-            distanceKm: deliveryType === "domicilio"
-                ? Number(distance)
-                : null,
-
-            shippingStatus: shipping.status,
-            shippingMessage: shipping.message,
-            shippingAmount
-        },
-
-        payment: form.elements.payment.value,
-
-        notes: form.elements.notes.value.trim(),
-
-        items: details.map(item => ({
-            productId: item.id,
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity,
-            lineTotal: item.lineTotal
+        id: createId("order"),
+        userId: state.currentUser.id,
+        customerName: fd.get("name") || state.currentUser.name,
+        customerEmail: fd.get("email") || state.currentUser.email,
+        phone: fd.get("phone") || "",
+        deliveryType: fd.get("deliveryType") || "domicilio",
+        address: fd.get("address") || "",
+        neighborhood: fd.get("neighborhood") || "",
+        distance: fd.get("distance") || "",
+        payment: fd.get("payment") || "contraentrega",
+        notes: fd.get("notes") || "",
+        items: entries.map(e => ({
+            productId: e.product.id, name: e.product.name,
+            unitPrice: e.product.price, quantity: e.quantity, subtotal: e.subtotal
         })),
-
-        subtotal,
-        total,
-
-        status: "Pendiente de confirmación",
-
-        createdAt: new Date().toISOString()
+        subtotal: getCartSubtotal(), shipping: 0, total: getCartSubtotal(),
+        status: "pendiente", createdAt: new Date().toISOString()
     };
 
+    const orders = getSavedOrders();
     orders.push(order);
-
-    persistOrders();
-
-    currentReceiptOrder = order;
+    if (!saveOrders(orders)) { showNotification("No se pudo guardar el pedido.", "error"); return; }
 
     renderReceipt(order);
-
-    cart = [];
-
-    persistCart();
-    renderCart();
-
-    closeDialog("checkout-dialog");
-
-    openDialog("receipt-dialog");
-
-    showToast("Se generó el pedido de demostración.");
+    closeDialog($("#checkout-dialog"));
+    clearCart();
+    openDialog($("#receipt-dialog"));
+    showNotification(`Pedido ${order.id} registrado.`, "success");
 }
 
-
-/* =====================================================
-   RECIBO
-===================================================== */
-
 function renderReceipt(order) {
-    const container = document.getElementById("receipt-content");
-
-    const deliveryLabel = order.delivery.type === "domicilio"
-        ? "Envío a domicilio"
-        : "Recogida en tienda";
-
-    const paymentLabels = {
-        contraentrega: "Pago contra entrega (por confirmar)",
-        transferencia: "Transferencia bancaria (por confirmar)",
-        efectivo: "Efectivo en tienda"
-    };
-
-    const rows = order.items.map(item => `
-        <tr>
-            <td>${escapeHTML(item.name)}</td>
-            <td>${item.quantity}</td>
-            <td>${formatCurrency(item.price)}</td>
-            <td>${formatCurrency(item.lineTotal)}</td>
-        </tr>
+    const c = $("#receipt-content");
+    if (!c) return;
+    const rows = order.items.map(i => `
+        <tr><td>${escapeHTML(i.name)}</td><td>${i.quantity}</td><td>${formatCurrency(i.unitPrice)}</td><td>${formatCurrency(i.subtotal)}</td></tr>
     `).join("");
-
-    const shippingText =
-        order.delivery.shippingStatus === "confirmed" ||
-        order.delivery.shippingStatus === "estimated"
-            ? formatCurrency(order.delivery.shippingAmount)
-            : "Por confirmar";
-
-    const totalText =
-        order.delivery.shippingStatus === "pending"
-            ? `${formatCurrency(order.subtotal)} + envío por confirmar`
-            : formatCurrency(order.total);
-
-    container.innerHTML = `
+    c.innerHTML = `
         <div class="receipt-brand">
             <h2>🐾 Mascotitas Pet Shop</h2>
-            <p>Resumen de pedido</p>
             <p>${escapeHTML(CONFIG.storeAddress)}</p>
-            <p>${escapeHTML(CONFIG.phones.join(" · "))}</p>
+            <p>${CONFIG.phones.join(" · ")}</p>
         </div>
-
         <div class="receipt-meta">
-
-            <p>
-                <strong>Número de pedido:</strong>
-                ${escapeHTML(order.id)}
-            </p>
-
-            <p>
-                <strong>Fecha:</strong>
-                ${new Date(order.createdAt).toLocaleString("es-CO")}
-            </p>
-
-            <p>
-                <strong>Cliente:</strong>
-                ${escapeHTML(order.customer.name)}
-            </p>
-
-            <p>
-                <strong>Correo:</strong>
-                ${escapeHTML(order.customer.email)}
-            </p>
-
-            <p>
-                <strong>Celular:</strong>
-                ${escapeHTML(order.customer.phone)}
-            </p>
-
-            <p>
-                <strong>Entrega:</strong>
-                ${escapeHTML(deliveryLabel)}
-            </p>
-
-            ${
-                order.delivery.type === "domicilio"
-                    ? `
-                        <p>
-                            <strong>Dirección:</strong>
-                            ${escapeHTML(order.delivery.address)}
-                        </p>
-
-                        <p>
-                            <strong>Barrio:</strong>
-                            ${escapeHTML(order.delivery.neighborhood || "No especificado")}
-                        </p>
-                    `
-                    : ""
-            }
-
-            <p>
-                <strong>Pago seleccionado:</strong>
-                ${escapeHTML(paymentLabels[order.payment] || order.payment)}
-            </p>
-
-            <p>
-                <strong>Estado:</strong>
-                ${escapeHTML(order.status)}
-            </p>
-
+            <p><strong>Pedido:</strong> ${escapeHTML(order.id)}</p>
+            <p><strong>Fecha:</strong> ${new Date(order.createdAt).toLocaleString("es-CO")}</p>
+            <p><strong>Cliente:</strong> ${escapeHTML(order.customerName)}</p>
+            <p><strong>Correo:</strong> ${escapeHTML(order.customerEmail)}</p>
+            <p><strong>Teléfono:</strong> ${escapeHTML(order.phone || "—")}</p>
+            <p><strong>Entrega:</strong> ${order.deliveryType === "domicilio" ? "Domicilio" : "Recoger en tienda"}</p>
+            ${order.address ? `<p><strong>Dirección:</strong> ${escapeHTML(order.address)}</p>` : ""}
+            <p><strong>Pago:</strong> ${escapeHTML(order.payment)}</p>
+            ${order.notes ? `<p><strong>Notas:</strong> ${escapeHTML(order.notes)}</p>` : ""}
         </div>
-
         <table class="receipt-table">
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Cant.</th>
-                    <th>Precio</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                ${rows}
-            </tbody>
+            <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead>
+            <tbody>${rows}</tbody>
         </table>
-
-        <div class="summary-row">
-            <span>Subtotal</span>
-            <strong>${formatCurrency(order.subtotal)}</strong>
-        </div>
-
-        <div class="summary-row">
-            <span>Envío</span>
-            <strong>${shippingText}</strong>
-        </div>
-
-        <div class="receipt-total">
-            Total estimado: ${totalText}
-        </div>
-
-        ${
-            order.notes
-                ? `
-                    <div class="receipt-message">
-                        <strong>Notas del pedido:</strong>
-                        <p>${escapeHTML(order.notes)}</p>
-                    </div>
-                `
-                : ""
-        }
-
+        <div class="receipt-total">Total: ${formatCurrency(order.total)}</div>
         <div class="receipt-message">
-            Este documento es un comprobante de demostración.
-            No constituye una factura electrónica, una confirmación
-            de pago ni una garantía de disponibilidad. La tienda debe
-            confirmar el pedido, el envío y el método de pago.
+            <p>Gracias por tu compra. Este recibo es una demostración local: no se procesó ningún pago ni se envió el pedido a la tienda.</p>
         </div>
     `;
 }
 
 
-function printReceipt() {
-    if (!currentReceiptOrder) {
-        return;
-    }
+/* =====================================================
+   CALENDARIO DE EVENTOS
+===================================================== */
 
-    window.print();
+const COLOMBIAN_HOLIDAYS = {
+    "01-01": "Año Nuevo",
+    "01-06": "Reyes Magos (traslado)",
+    "03-24": "Día de San José (traslado)",
+    "04-17": "Jueves Santo (aprox.)",
+    "04-18": "Viernes Santo (aprox.)",
+    "05-01": "Día del Trabajo",
+    "06-02": "Ascensión (traslado)",
+    "06-23": "Corpus Christi (traslado)",
+    "06-30": "Sagrado Corazón (traslado)",
+    "07-01": "San Pedro y San Pablo (traslado)",
+    "07-20": "Independencia",
+    "08-07": "Batalla de Boyacá",
+    "08-18": "Asunción (traslado)",
+    "10-13": "Día de la Raza (traslado)",
+    "11-03": "Todos los Santos (traslado)",
+    "11-17": "Independencia de Cartagena (traslado)",
+    "12-08": "Inmaculada Concepción",
+    "12-25": "Navidad"
+};
+
+const EVENT_TEMPLATES = [
+    { title: "Encuentro de dueños y mascotas", desc: "Trae a tu mascota y comparte experiencias con otros dueños." },
+    { title: "Taller de socialización canina", desc: "Consejos prácticos y juegos para mejorar la convivencia." },
+    { title: "Café & Huellas", desc: "Una mañana para conocer otros amantes de las mascotas." },
+    { title: "Paseo grupal responsable", desc: "Caminata guiada por el barrio con recomendaciones de cuidado." },
+    { title: "Adopta y conoce", desc: "Jornada informativa sobre adopción responsable." },
+    { title: "Tarde de juegos para mascotas", desc: "Juegos, premios y diversión para perros y gatos." },
+    { title: "Charla de nutrición", desc: "Aprende sobre alimentación saludable para tu mascota." },
+    { title: "Fotografía con tu mascota", desc: "Sesión fotográfica y recuerdos para tu familia." },
+    { title: "Feria de accesorios", desc: "Muestra de productos y accesorios para mascotas." },
+    { title: "Domingo de premios", desc: "Demostración de entrenamiento y entrega de premios." }
+];
+
+function isHoliday(date) {
+    const key = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    return COLOMBIAN_HOLIDAYS[key] || null;
 }
 
+function generateEventsForMonth(year, month) {
+    const events = [];
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    let lastEventDate = null;
+    let templateIndex = (month * 3) % EVENT_TEMPLATES.length;
 
-function prepareReceiptEmail() {
-    if (!currentReceiptOrder) {
-        showToast("No hay un pedido seleccionado.", "error");
-        return;
+    for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(year, month, d);
+        const dow = date.getDay();
+
+        if (dow !== 0 && dow !== 6) continue;
+        if (isHoliday(date)) continue;
+
+        if (lastEventDate) {
+            const diffDays = Math.floor((date - lastEventDate) / (1000 * 60 * 60 * 24));
+            if (diffDays < 14) continue;
+        }
+
+        const shouldCreate = !lastEventDate || Math.floor((date - lastEventDate) / (1000 * 60 * 60 * 24)) >= 15;
+
+        if (shouldCreate) {
+            const tpl = EVENT_TEMPLATES[templateIndex % EVENT_TEMPLATES.length];
+            events.push({
+                date: new Date(date),
+                title: tpl.title,
+                desc: tpl.desc,
+                time: dow === 6 ? "10:00 a.m." : "11:00 a.m."
+            });
+            lastEventDate = date;
+            templateIndex++;
+        }
     }
-
-    const order = currentReceiptOrder;
-
-    const subject = `Pedido Mascotitas ${order.id}`;
-
-    const body = [
-        `Hola, quisiera confirmar mi pedido ${order.id}.`,
-        "",
-        `Nombre: ${order.customer.name}`,
-        `Correo: ${order.customer.email}`,
-        `Celular: ${order.customer.phone}`,
-        `Subtotal: ${formatCurrency(order.subtotal)}`,
-        `Total estimado: ${formatCurrency(order.total)}`,
-        "",
-        "Productos:",
-        ...order.items.map(item =>
-            `- ${item.name} x ${item.quantity}: ${formatCurrency(item.lineTotal)}`
-        ),
-        "",
-        "Este mensaje fue preparado desde el prototipo de Mascotitas Pet Shop."
-    ].join("\n");
-
-    /*
-       El correo de destino debe configurarse cuando se conozca
-       la dirección oficial del negocio.
-    */
-
-    const recipient = "";
-
-    const mailto =
-        `mailto:${recipient}?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailto;
-
-    showToast(
-        "Se preparó el mensaje en tu aplicación de correo, si está configurada."
-    );
+    return events;
 }
 
+const eventsCache = {};
 
-function viewOrder(orderId) {
-    const user = getCurrentUser();
+function getEventsForMonth(year, month) {
+    const key = `${year}-${month}`;
+    if (!eventsCache[key]) {
+        eventsCache[key] = generateEventsForMonth(year, month);
+    }
+    return eventsCache[key];
+}
 
-    if (!user) {
+function renderCalendar() {
+    const grid = $("#calendar-grid");
+    const label = $("#calendar-month-year");
+    if (!grid || !label) return;
+
+    const date = state.currentCalendarDate;
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const monthNames = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    label.textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const daysInMonth = lastDay.getDate();
+    const startDow = firstDay.getDay();
+
+    const events = getEventsForMonth(year, month);
+    const eventMap = {};
+    events.forEach(e => {
+        eventMap[e.date.getDate()] = e;
+    });
+
+    const today = new Date();
+    const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+
+    grid.replaceChildren();
+
+    for (let i = 0; i < startDow; i++) {
+        const empty = document.createElement("div");
+        empty.className = "calendar-day other-month";
+        grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        cell.className = "calendar-day";
+        const dateObj = new Date(year, month, d);
+        const holiday = isHoliday(dateObj);
+        const ev = eventMap[d];
+
+        if (isCurrentMonth && today.getDate() === d) cell.classList.add("today");
+        if (holiday) cell.classList.add("is-holiday");
+        if (ev) cell.classList.add("has-event");
+
+        cell.innerHTML = `
+            <span class="day-number">${d}</span>
+            ${ev ? `<span class="day-event-label" title="${escapeHTML(ev.title)}">${escapeHTML(ev.title)}</span>` : ""}
+        `;
+
+        if (ev) {
+            cell.title = `${ev.title} — ${ev.time}\n${ev.desc}`;
+            cell.addEventListener("click", () => {
+                showNotification(`📅 ${ev.title} — ${ev.time}. ${ev.desc}`, "info", 5000);
+            });
+        }
+        if (holiday) {
+            cell.title = `Festivo: ${holiday}`;
+        }
+
+        grid.appendChild(cell);
+    }
+
+    renderUpcomingEvents();
+}
+
+function renderUpcomingEvents() {
+    const container = $("#upcoming-events-list");
+    if (!container) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const upcoming = [];
+
+    for (let offset = 0; offset < 3; offset++) {
+        const d = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+        const evs = getEventsForMonth(d.getFullYear(), d.getMonth());
+        evs.forEach(e => {
+            if (e.date >= today) upcoming.push(e);
+        });
+    }
+
+    upcoming.sort((a, b) => a.date - b.date);
+    const next = upcoming.slice(0, 6);
+
+    if (next.length === 0) {
+        container.innerHTML = `<p class="muted-text">No hay eventos próximos.</p>`;
         return;
     }
 
-    const order = orders.find(
-        item => item.id === orderId && item.userId === user.id
+    const monthNames = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+    const dayNames = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+
+    container.innerHTML = next.map(e => `
+        <div class="upcoming-event-card">
+            <div class="event-date">${dayNames[e.date.getDay()]} ${e.date.getDate()} ${monthNames[e.date.getMonth()]}</div>
+            <h4>${escapeHTML(e.title)}</h4>
+            <p>${escapeHTML(e.desc)}</p>
+            <span class="event-time">🕒 ${escapeHTML(e.time)}</span>
+        </div>
+    `).join("");
+}
+
+function calendarPrevMonth() {
+    state.currentCalendarDate = new Date(
+        state.currentCalendarDate.getFullYear(),
+        state.currentCalendarDate.getMonth() - 1,
+        1
     );
+    renderCalendar();
+}
 
-    if (!order) {
-        showToast("No encontramos ese pedido.", "error");
-        return;
-    }
-
-    currentReceiptOrder = order;
-
-    renderReceipt(order);
-
-    openDialog("receipt-dialog");
+function calendarNextMonth() {
+    state.currentCalendarDate = new Date(
+        state.currentCalendarDate.getFullYear(),
+        state.currentCalendarDate.getMonth() + 1,
+        1
+    );
+    renderCalendar();
 }
 
 
 /* =====================================================
-   EVENTOS
+   MENÚ MÓVIL
 ===================================================== */
 
-function initializeEvents() {
-
-    /* Navegación móvil */
-
-    document.getElementById("menu-toggle").addEventListener("click", () => {
-        const nav = document.getElementById("main-nav");
-
-        const isOpen = nav.classList.toggle("open");
-
-        document.getElementById("menu-toggle").setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
-    });
+function toggleMainMenu(force) {
+    const nav = $("#main-nav");
+    const btn = $("#menu-toggle");
+    if (!nav) return;
+    const open = typeof force === "boolean" ? force : !nav.classList.contains("open");
+    nav.classList.toggle("open", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+}
 
 
-    /* Búsqueda y filtros */
+/* =====================================================
+   EVENTOS GLOBALES
+===================================================== */
 
-    document.getElementById("product-search").addEventListener(
-        "input",
-        renderProducts
-    );
+function handleDocumentClick(event) {
+    // Categorías (botones de tarjeta)
+    const catBtn = event.target.closest(".category-card[data-category]");
+    if (catBtn) {
+        const cat = catBtn.dataset.category;
+        setCategory(cat);
+        document.getElementById("productos")?.scrollIntoView({ behavior: "smooth" });
+        return;
+    }
 
-    document.getElementById("category-filter").addEventListener(
-        "change",
-        renderProducts
-    );
+    // Nav con data-nav-category
+    const navCat = event.target.closest("[data-nav-category]");
+    if (navCat) {
+        const cat = navCat.dataset.navCategory;
+        setCategory(cat === "otras mascotas" ? "otras-mascotas" : cat);
+        return;
+    }
 
-    document.getElementById("reset-filters").addEventListener("click", () => {
-        document.getElementById("product-search").value = "";
-        document.getElementById("category-filter").value = "todos";
+    // Acciones
+    const actionEl = event.target.closest("[data-action]");
+    if (actionEl) {
+        const action = actionEl.dataset.action;
+        const pid = actionEl.dataset.productId;
+        switch (action) {
+            case "add-cart": addToCart(pid); return;
+            case "details": openProductDetails(pid); return;
+            case "remove-cart": removeFromCart(pid); return;
+            case "increase-quantity": {
+                const it = state.cart.find(i => String(i.productId) === String(pid));
+                if (it) updateCartQuantity(pid, it.quantity + 1);
+                return;
+            }
+            case "decrease-quantity": {
+                const it = state.cart.find(i => String(i.productId) === String(pid));
+                if (it) updateCartQuantity(pid, it.quantity - 1);
+                return;
+            }
+            case "flip-back": {
+                const card = actionEl.closest(".product-card");
+                if (card) card.classList.remove("is-flipped");
+                return;
+            }
+            case "delete-pet": {
+                const petId = actionEl.dataset.petId;
+                const all = getStoredValue(CONFIG.storageKeys.pets, []);
+                setStoredValue(CONFIG.storageKeys.pets, all.filter(p => p.id !== petId));
+                renderPets();
+                renderRecommendations();
+                return;
+            }
+        }
+    }
 
+    // Cerrar diálogos
+    const closeBtn = event.target.closest("[data-close-dialog]");
+    if (closeBtn) {
+        closeDialog(document.getElementById(closeBtn.dataset.closeDialog));
+        return;
+    }
+
+    // Botones específicos
+    if (event.target.closest("#open-cart")) { renderCart(); openDialog($("#cart-dialog")); return; }
+    if (event.target.closest("#account-button")) { openProfileDialog(); return; }
+    if (event.target.closest("#checkout-button")) { openCheckoutDialog(); return; }
+    if (event.target.closest("#reset-filters")) { resetProductFilters(); return; }
+    if (event.target.closest("#menu-toggle")) { toggleMainMenu(); return; }
+    if (event.target.closest("#calendar-prev")) { calendarPrevMonth(); return; }
+    if (event.target.closest("#calendar-next")) { calendarNextMonth(); return; }
+    if (event.target.closest("#logout-button")) { logout(); return; }
+    if (event.target.closest("#print-receipt")) { window.print(); return; }
+    if (event.target.closest("#receipt-done")) { closeDialog($("#receipt-dialog")); return; }
+    if (event.target.closest("#prepare-email")) {
+        const email = state.currentUser?.email || "";
+        if (email) {
+            window.location.href = `mailto:${email}?subject=Pedido%20Mascotitas%20Pet%20Shop`;
+        } else {
+            showNotification("Inicia sesión para preparar el correo.", "warning");
+        }
+        return;
+    }
+
+    // Botón ver más / ver menos
+    if (event.target.closest("#toggle-catalog")) {
+        state.isCatalogExpanded = !state.isCatalogExpanded;
         renderProducts();
-    });
-
-
-    /* Categorías */
-
-    document.querySelectorAll("[data-category]").forEach(button => {
-        button.addEventListener("click", () => {
-            setCategory(button.dataset.category);
-        });
-    });
-
-    document.querySelectorAll("[data-nav-category]").forEach(link => {
-        link.addEventListener("click", () => {
-            setCategory(link.dataset.navCategory);
-        });
-    });
-
-
-    /* Catálogo: añadir y girar tarjetas */
-
-    document.getElementById("product-grid").addEventListener("click", event => {
-        const addButton = event.target.closest("[data-add-product]");
-
-        if (addButton) {
-            addToCart(addButton.dataset.addProduct);
-            return;
+        if (!state.isCatalogExpanded) {
+            document.getElementById("productos")?.scrollIntoView({ behavior: "smooth" });
         }
+        return;
+    }
 
-        const backButton = event.target.closest("[data-flip-back]");
+    // Tabs de auth
+    const authTab = event.target.closest("[data-auth-mode]");
+    if (authTab) { switchAuthMode(authTab.dataset.authMode); return; }
 
-        if (backButton) {
-            const card = backButton.closest(".product-card");
+    // Tabs de perfil
+    const profTab = event.target.closest("[data-profile-tab]");
+    if (profTab) { switchProfileTab(profTab.dataset.profileTab); return; }
 
-            if (card) {
-                card.classList.remove("is-flipped");
-            }
+    // Cerrar diálogo al hacer clic en backdrop
+    if (event.target instanceof HTMLDialogElement && event.target.open) {
+        const rect = event.target.getBoundingClientRect();
+        const inDialog = event.clientX >= rect.left && event.clientX <= rect.right &&
+                         event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (!inDialog) closeDialog(event.target);
+    }
+}
 
-            return;
-        }
+function handleDocumentInput(event) {
+    if (event.target.id === "product-search") {
+        state.searchTerm = event.target.value || "";
+        state.isCatalogExpanded = false;
+        debouncedRender();
+    }
+}
 
-        const card = event.target.closest(".product-card");
+const debouncedRender = debounce(renderProducts, 180);
 
-        if (card && !event.target.closest("button")) {
-            card.classList.toggle("is-flipped");
-        }
-    });
+function handleDocumentChange(event) {
+    const t = event.target;
+    if (t.id === "category-filter") { setCategory(t.value); }
+    else if (t.id === "pet-filter") { state.currentPet = t.value; state.isCatalogExpanded = false; renderProducts(); }
+    else if (t.id === "sort-filter") { state.sortBy = t.value; state.isCatalogExpanded = false; renderProducts(); }
+}
 
+function handleDocumentSubmit(event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
 
-    /* Carrito */
-
-    document.getElementById("open-cart").addEventListener("click", () => {
-        renderCart();
-        openDialog("cart-dialog");
-    });
-
-    document.getElementById("cart-items").addEventListener("click", event => {
-        const quantityButton = event.target.closest("[data-cart-delta]");
-
-        if (quantityButton) {
-            changeCartQuantity(
-                quantityButton.dataset.productId,
-                Number(quantityButton.dataset.cartDelta)
-            );
-
-            return;
-        }
-
-        const removeButton = event.target.closest("[data-remove-product]");
-
-        if (removeButton) {
-            removeFromCart(removeButton.dataset.removeProduct);
-        }
-    });
-
-    document.getElementById("checkout-button").addEventListener(
-        "click",
-        openCheckout
-    );
-
-
-    /* Ventanas emergentes */
-
-    document.querySelectorAll("[data-close-dialog]").forEach(button => {
-        button.addEventListener("click", () => {
-            closeDialog(button.dataset.closeDialog);
-        });
-    });
-
-
-    /* Cuenta */
-
-    document.getElementById("account-button").addEventListener(
-        "click",
-        openAccount
-    );
-
-    document.querySelectorAll("[data-auth-mode]").forEach(button => {
-        button.addEventListener("click", () => {
-            setAuthMode(button.dataset.authMode);
-        });
-    });
-
-    document.getElementById("auth-form").addEventListener(
-        "submit",
-        async event => {
-            try {
-                await handleAuthSubmit(event);
-            } catch (error) {
-                console.error(error);
-
-                showToast(
-                    "No fue posible completar la operación de cuenta.",
-                    "error"
-                );
+    if (form.id === "auth-form") {
+        event.preventDefault();
+        const fd = new FormData(form);
+        const mode = $(".auth-tab.active")?.dataset.authMode || "login";
+        if (mode === "login") {
+            loginUser(fd.get("email"), fd.get("password"));
+        } else {
+            if (registerUser({
+                name: fd.get("name"), email: fd.get("email"),
+                password: fd.get("password"), phone: fd.get("phone"),
+                address: fd.get("address"), neighborhood: fd.get("neighborhood")
+            })) {
+                switchAuthMode("login");
+                form.reset();
             }
         }
-    );
+        return;
+    }
 
+    if (form.id === "checkout-form") { handleCheckoutSubmit(event); return; }
 
-    /* Foto durante el registro */
-
-    document.getElementById("auth-photo").addEventListener(
-        "change",
-        event => {
-            const file = event.target.files[0];
-
-            readImageFile(file, image => {
-                selectedAccountPhoto = image;
-            });
+    if (form.id === "profile-form") {
+        event.preventDefault();
+        const fd = new FormData(form);
+        const users = getSavedUsers();
+        const idx = users.findIndex(u => u.id === state.currentUser.id);
+        if (idx >= 0) {
+            users[idx] = { ...users[idx], name: fd.get("name"), email: fd.get("email"), phone: fd.get("phone"), address: fd.get("address"), neighborhood: fd.get("neighborhood") };
+            saveUsers(users);
+            state.currentUser = users[idx];
+            showNotification("Datos actualizados.", "success");
+            openProfileDialog();
         }
-    );
+        return;
+    }
 
-
-    /* Perfil */
-
-    document.querySelectorAll("[data-profile-tab]").forEach(button => {
-        button.addEventListener("click", () => {
-            const selectedTab = button.dataset.profileTab;
-
-            document.querySelectorAll("[data-profile-tab]").forEach(tab => {
-                tab.classList.toggle("active", tab === button);
-            });
-
-            document.querySelectorAll(".profile-panel").forEach(panel => {
-                panel.classList.add("hidden");
-            });
-
-            document.getElementById(
-                `profile-panel-${selectedTab}`
-            ).classList.remove("hidden");
+    if (form.id === "pet-form") {
+        event.preventDefault();
+        const fd = new FormData(form);
+        const pets = getStoredValue(CONFIG.storageKeys.pets, []);
+        pets.push({
+            id: createId("pet"), userId: state.currentUser.id,
+            name: fd.get("name"), type: fd.get("type"), age: fd.get("age"),
+            stage: fd.get("stage"), food: fd.get("food"), preferences: fd.get("preferences")
         });
-    });
+        setStoredValue(CONFIG.storageKeys.pets, pets);
+        form.reset();
+        renderPets();
+        renderRecommendations();
+        showNotification("Mascota registrada. Revisa tus recomendaciones 💛", "success");
+        return;
+    }
+}
 
-    document.getElementById("profile-photo").addEventListener(
-        "change",
-        event => {
-            readImageFile(event.target.files[0], image => {
-                selectedProfilePhoto = image;
-            });
-        }
-    );
-
-    document.getElementById("profile-form").addEventListener(
-        "submit",
-        handleProfileSubmit
-    );
-
-
-    /* Mascotas */
-
-    document.getElementById("pet-photo").addEventListener(
-        "change",
-        event => {
-            readImageFile(event.target.files[0], image => {
-                selectedPetPhoto = image;
-            });
-        }
-    );
-
-    document.getElementById("pet-form").addEventListener(
-        "submit",
-        handlePetSubmit
-    );
-
-    document.getElementById("pet-list").addEventListener("click", event => {
-        const button = event.target.closest("[data-delete-pet]");
-
-        if (button) {
-            deletePet(button.dataset.deletePet);
-        }
-    });
-
-
-    /* Historial */
-
-    document.getElementById("order-history").addEventListener(
-        "click",
-        event => {
-            const button = event.target.closest("[data-view-order]");
-
-            if (button) {
-                viewOrder(button.dataset.viewOrder);
-            }
-        }
-    );
-
-
-    /* Cerrar sesión */
-
-    document.getElementById("logout-button").addEventListener("click", () => {
-        currentUserId = null;
-
-        saveJSON(CONFIG.storageKeys.session, null);
-
-        selectedAccountPhoto = "";
-        selectedProfilePhoto = "";
-        selectedPetPhoto = "";
-
-        closeDialog("profile-dialog");
-
-        renderAccountButton();
-
-        showToast("Has cerrado sesión.");
-    });
-
-
-    /* Checkout */
-
-    document.getElementById("checkout-type").addEventListener(
-        "change",
-        () => {
-            updateDeliveryFields();
-            renderCheckoutSummary();
-        }
-    );
-
-    document.getElementById("checkout-distance").addEventListener(
-        "input",
-        renderCheckoutSummary
-    );
-
-    document.getElementById("checkout-form").addEventListener(
-        "submit",
-        handleCheckoutSubmit
-    );
-
-
-    /* Recibo */
-
-    document.getElementById("print-receipt").addEventListener(
-        "click",
-        printReceipt
-    );
-
-    document.getElementById("prepare-email").addEventListener(
-        "click",
-        prepareReceiptEmail
-    );
-
-    document.getElementById("receipt-done").addEventListener("click", () => {
-        closeDialog("receipt-dialog");
-
-        showToast("Gracias por visitar Mascotitas Pet Shop.");
-    });
-
-
-    /* Año actual */
-
-    document.getElementById("current-year").textContent =
-        new Date().getFullYear();
-
-
-    /* Información de entrega */
-
-    document.getElementById("delivery-info-link").addEventListener(
-        "click",
-        event => {
-            event.preventDefault();
-
-            document.getElementById("entregas").scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    );
+function handleGlobalKeydown(event) {
+    if (event.key === "Escape") {
+        closeAllDialogs();
+        toggleMainMenu(false);
+    }
 }
 
 
@@ -2160,27 +1468,29 @@ function initializeEvents() {
 ===================================================== */
 
 function initializeApp() {
-    /*
-       Validar que el carrito guardado contenga productos
-       existentes y cantidades positivas.
-    */
+    loadCart();
+    loadCurrentUser();
 
-    cart = cart.filter(item => {
-        return (
-            getProduct(item.productId) &&
-            Number.isInteger(item.quantity) &&
-            item.quantity > 0
-        );
-    });
-
-    persistCart();
+    document.addEventListener("click", handleDocumentClick);
+    document.addEventListener("input", handleDocumentInput);
+    document.addEventListener("change", handleDocumentChange);
+    document.addEventListener("submit", handleDocumentSubmit);
+    document.addEventListener("keydown", handleGlobalKeydown);
 
     renderProducts();
     renderCart();
-    renderAccountButton();
+    updateUserInterface();
+    renderRecommendations();
+    renderCalendar();
 
-    initializeEvents();
+    const yearEl = $("#current-year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    console.info(`${CONFIG.storeName} inicializado. ${state.products.length} productos cargados.`);
 }
 
-
-document.addEventListener("DOMContentLoaded", initializeApp);
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeApp, { once: true });
+} else {
+    initializeApp();
+}

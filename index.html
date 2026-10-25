@@ -6,24 +6,30 @@
 
     <meta
         name="description"
-        content="Mascotitas: productos, alimentos, juguetes y premios para consentir a tus mascotas."
+        content="Mascotitas Pet Shop: productos, alimentos, juguetes, accesorios y premios para consentir a tus mascotas en Bogotá."
     >
 
     <meta name="theme-color" content="#F6F0E7">
 
-    <title>Mascotitas:  Todo para tu mascota</title>
-<!-- falta FAVICON -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">  <!-- llama las fuentes que usamos en google.api -->
+    <title>Mascotitas Pet Shop | Todo para tu mascota</title>
+
+    <!-- Favicon: agregar cuando esté disponible -->
+    <!-- <link rel="icon" href="img/favicon.png" type="image/png"> -->
+
+    <!-- Conexión con Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- la fuente usada de google  -->
-    <!-- llama el CSS para dar efecto a la pagina-->
+
+    <!-- Fuente principal: Nunito -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"  
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet"
     >
 
+    <!-- Hoja de estilos -->
     <link rel="stylesheet" href="css/styles.css">
-<!-- llama al Javascript que tiene las listas de productos -->
+
+    <!-- JavaScript principal -->
     <script src="js/app.js" defer></script>
 </head>
 
@@ -33,8 +39,8 @@
     <header class="site-header">
         <div class="header-container">
 
-            <a href="#inicio" class="brand" aria-label="Mascotitas Pet Shop">
-                <span class="brand-icon">🐾</span>
+            <a href="#inicio" class="brand" aria-label="Mascotitas Pet Shop, ir al inicio">
+                <span class="brand-icon" aria-hidden="true">🐾</span>
 
                 <span class="brand-text">
                     <strong>Mascotitas</strong>
@@ -42,26 +48,34 @@
                 </span>
             </a>
 
+            <!-- Botón del menú móvil -->
             <button
                 class="menu-toggle"
                 id="menu-toggle"
                 type="button"
                 aria-label="Abrir menú"
+                aria-controls="main-nav"
                 aria-expanded="false"
             >
-                ☰ 
+                ☰
             </button>
-<!-- menu nav -->
-            <nav class="main-nav" id="main-nav">
+
+            <!-- NAVEGACIÓN -->
+            <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a href="#inicio">Inicio</a>
                 <a href="#productos">Productos</a>
                 <a href="#productos" data-nav-category="perros">Perros</a>
                 <a href="#productos" data-nav-category="gatos">Gatos</a>
+                <a href="#productos" data-nav-category="otras mascotas">Otras mascotas</a>
+                <a href="#productos" data-nav-category="otros">Otros</a>
+                <a href="#eventos">Eventos</a>
                 <a href="#nosotros">Nosotros</a>
             </nav>
 
+            <!-- ACCIONES DEL ENCABEZADO -->
             <div class="header-actions">
-<!-- Login -->
+
+                <!-- Cuenta -->
                 <button
                     class="icon-button"
                     id="account-button"
@@ -69,16 +83,18 @@
                     aria-label="Mi cuenta"
                     title="Mi cuenta"
                 >
-                    <span id="account-icon">👤</span>
+                    <span id="account-icon" aria-hidden="true">👤</span>
                 </button>
-<!-- Carrito -->
+
+                <!-- Carrito -->
                 <button
                     class="cart-button"
                     id="open-cart"
                     type="button"
                     aria-label="Abrir carrito"
+                    aria-controls="cart-dialog"
                 >
-                    <span>🛒</span>
+                    <span aria-hidden="true">🛒</span>
                     <span class="cart-button-text">Mi carrito</span>
                     <span class="cart-count" id="cart-count">0</span>
                 </button>
@@ -91,7 +107,7 @@
 
     <main>
 
-        <!-- Barra Superior -->
+        <!-- INICIO / PRESENTACIÓN -->
         <section class="hero-section" id="inicio">
 
             <div class="hero-content">
@@ -107,7 +123,8 @@
                     Alimentos, juguetes, accesorios y premios para que tus
                     compañeros de cuatro patas reciban todo el cariño que merecen.
                 </p>
-<!-- Botones Superiores -->
+
+                <!-- BOTONES PRINCIPALES -->
                 <div class="hero-actions">
 
                     <a href="#productos" class="btn btn-primary">
@@ -119,34 +136,36 @@
                     </a>
 
                 </div>
-<!-- grupo de iconos -->
+
+                <!-- CARACTERÍSTICAS -->
                 <div class="hero-features">
 
                     <div>
-                        <span>🐾</span>
-                        <p>Para perros y gatos</p>
+                        <span aria-hidden="true">🐾</span>
+                        <p>Para diferentes mascotas</p>
                     </div>
 
                     <div>
-                        <span>💛</span>
+                        <span aria-hidden="true">💛</span>
                         <p>Atención cercana</p>
                     </div>
 
                     <div>
-                        <span>🏡</span>
+                        <span aria-hidden="true">🏡</span>
                         <p>Compra local</p>
                     </div>
 
                 </div>
 
             </div>
-<!-- grupo de iconos del perrito grande -->
-            <div class="hero-visual">
+
+            <!-- ILUSTRACIÓN PRINCIPAL -->
+            <div class="hero-visual" aria-label="Ilustración de una mascota">
 
                 <div class="hero-circle"></div>
 
                 <div class="hero-pet-card">
-                    <span class="hero-pet-emoji">🐕</span>
+                    <span class="hero-pet-emoji" aria-hidden="true">🐕</span>
 
                     <div class="hero-pet-label">
                         <strong>Su felicidad</strong>
@@ -167,8 +186,8 @@
         </section>
 
 
-        <!-- categorias --> 
-        <section class="categories-section">
+        <!-- CATEGORÍAS -->
+        <section class="categories-section" id="categorias">
 
             <div class="section-heading">
                 <span class="eyebrow">Encuentra lo que necesitas</span>
@@ -179,39 +198,75 @@
             <div class="category-grid">
 
                 <button class="category-card" data-category="perros" type="button">
-                    <span class="category-emoji">🐕</span>
+                    <span class="category-emoji" aria-hidden="true">🐕</span>
                     <strong>Perros</strong>
                     <small>Productos para consentirlos</small>
                 </button>
 
                 <button class="category-card" data-category="gatos" type="button">
-                    <span class="category-emoji">🐈</span>
+                    <span class="category-emoji" aria-hidden="true">🐈</span>
                     <strong>Gatos</strong>
                     <small>Todo para sus aventuras</small>
                 </button>
 
                 <button class="category-card" data-category="jugueteria" type="button">
-                    <span class="category-emoji">🧸</span>
+                    <span class="category-emoji" aria-hidden="true">🧸</span>
                     <strong>Juguetería</strong>
                     <small>Diversión todos los días</small>
                 </button>
 
                 <button class="category-card" data-category="comida" type="button">
-                    <span class="category-emoji">🥣</span>
+                    <span class="category-emoji" aria-hidden="true">🥣</span>
                     <strong>Alimentación</strong>
                     <small>Nutrición para tus amigos</small>
                 </button>
 
                 <button class="category-card" data-category="especial" type="button">
-                    <span class="category-emoji">🌿</span>
+                    <span class="category-emoji" aria-hidden="true">🌿</span>
                     <strong>Comida especial</strong>
                     <small>Opciones según sus necesidades</small>
                 </button>
 
                 <button class="category-card" data-category="premios" type="button">
-                    <span class="category-emoji">🦴</span>
+                    <span class="category-emoji" aria-hidden="true">🦴</span>
                     <strong>Premios</strong>
                     <small>Pequeños gustos y recompensas</small>
+                </button>
+
+                <button class="category-card" data-category="aves" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐦</span>
+                    <strong>Aves</strong>
+                    <small>Alimentos, semillas y calcio</small>
+                </button>
+
+                <button class="category-card" data-category="roedores" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐹</span>
+                    <strong>Roedores</strong>
+                    <small>Semillas, granos y accesorios</small>
+                </button>
+
+                <button class="category-card" data-category="peces" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐟</span>
+                    <strong>Peces</strong>
+                    <small>Alimentos, vitaminas y cuidados</small>
+                </button>
+
+                <button class="category-card" data-category="adiestramiento" type="button">
+                    <span class="category-emoji" aria-hidden="true">📚</span>
+                    <strong>Adiestramiento</strong>
+                    <small>Guías, entrenamiento y consejos</small>
+                </button>
+
+                <button class="category-card" data-category="bienestar" type="button">
+                    <span class="category-emoji" aria-hidden="true">❤️</span>
+                    <strong>Bienestar</strong>
+                    <small>Camas, collares y guacales</small>
+                </button>
+
+                <button class="category-card" data-category="eventos" type="button">
+                    <span class="category-emoji" aria-hidden="true">📅</span>
+                    <strong>Eventos</strong>
+                    <small>Información sobre próximos eventos</small>
                 </button>
 
             </div>
@@ -219,7 +274,7 @@
         </section>
 
 
-        <!-- productos -->
+        <!-- CATÁLOGO DE PRODUCTOS -->
         <section class="products-section" id="productos">
 
             <div class="section-heading">
@@ -227,8 +282,17 @@
                 <h2>Productos para sus grandes momentos</h2>
                 <p>Encuentra algo especial para tu compañero favorito.</p>
             </div>
-            
 
+            <!-- RECOMENDADOS PARA TUS MASCOTAS -->
+            <section class="recommendations-section hidden" id="recommendations-section">
+                <div class="recommendations-heading">
+                    <span class="eyebrow">💛 Pensado para ti</span>
+                    <h3>Recomendado para tus mascotas</h3>
+                </div>
+                <div id="recommendations-container"></div>
+            </section>
+
+            <!-- BÚSQUEDA Y FILTROS -->
             <div class="catalog-toolbar">
 
                 <div class="search-box">
@@ -237,33 +301,76 @@
                     <input
                         type="search"
                         id="product-search"
+                        name="product-search"
                         placeholder="Buscar productos..."
                         aria-label="Buscar productos"
                     >
                 </div>
 
-                <select id="category-filter" aria-label="Filtrar por categoría">
+                <select id="category-filter" name="category-filter" aria-label="Filtrar por categoría">
                     <option value="todos">Todas las categorías</option>
                     <option value="perros">Perros</option>
                     <option value="gatos">Gatos</option>
-                    <option value="jugueteria">Juguetería</option>
-                    <option value="comida">Comida</option>
+                    <option value="aves">Aves</option>
+                    <option value="roedores">Roedores</option>
+                    <option value="peces">Peces</option>
+                    <option value="otras-mascotas">Otras mascotas</option>
+                    <option value="comida">Alimentación</option>
                     <option value="especial">Comida especial</option>
                     <option value="premios">Premios</option>
+                    <option value="jugueteria">Juguetería</option>
+                    <option value="adiestramiento">Adiestramiento</option>
+                    <option value="bienestar">Bienestar</option>
+                    <option value="eventos">Eventos</option>
                 </select>
 
             </div>
 
+            <!-- FILTROS EXTRA -->
+            <div class="catalog-filters-extra">
+                <select id="pet-filter" name="pet-filter" aria-label="Filtrar por mascota">
+                    <option value="todos">Todas las mascotas</option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="aves">Aves</option>
+                    <option value="roedores">Roedores</option>
+                    <option value="peces">Peces</option>
+                    <option value="otras">Otras</option>
+                </select>
+
+                <select id="sort-filter" name="sort-filter" aria-label="Ordenar productos">
+                    <option value="default">Ordenar por defecto</option>
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                    <option value="name-asc">Nombre: A-Z</option>
+                    <option value="name-desc">Nombre: Z-A</option>
+                </select>
+            </div>
+
+            <!-- CONTADOR -->
+            <div class="products-count-bar">
+                <span data-products-count>0 productos</span>
+            </div>
+
+            <!-- LOS PRODUCTOS SE GENERAN CON JAVASCRIPT -->
             <div
                 class="product-grid"
                 id="product-grid"
                 aria-live="polite"
             >
-                <!-- Los productos se agregan desde Js -->
+                <!-- Los productos se agregan desde js/app.js -->
             </div>
 
+            <!-- BOTÓN EXPANDIR / CONTRAER -->
+            <div class="catalog-expand-bar" id="catalog-expand-bar">
+                <button type="button" class="btn btn-outline" id="toggle-catalog">
+                    Ver más productos
+                </button>
+            </div>
+
+            <!-- ESTADO SIN RESULTADOS -->
             <div class="empty-state hidden" id="empty-products">
-                <span>🐾</span>
+                <span aria-hidden="true">🐾</span>
                 <h3>No encontramos productos</h3>
                 <p>Prueba con otro nombre o selecciona una categoría diferente.</p>
 
@@ -279,10 +386,10 @@
         </section>
 
 
-        <!-- INFORMACIÓN -->
+        <!-- NOSOTROS -->
         <section class="about-section" id="nosotros">
 
-            <div class="about-illustration">
+            <div class="about-illustration" aria-hidden="true">
                 <span>🐶</span>
                 <span>💛</span>
                 <span>🐱</span>
@@ -314,31 +421,75 @@
         </section>
 
 
-        <!-- beneficios / antes del footer -->
+        <!-- BENEFICIOS -->
         <section class="benefits-section">
 
             <div class="benefit-item">
-                <span>🏠</span>
+                <span aria-hidden="true">🏠</span>
                 <h3>Compra en tienda</h3>
                 <p>Apoya un negocio de tu comunidad.</p>
             </div>
 
             <div class="benefit-item">
-                <span>🐾</span>
+                <span aria-hidden="true">🐾</span>
                 <h3>Para cada mascota</h3>
                 <p>Productos para diferentes necesidades.</p>
             </div>
 
             <div class="benefit-item">
-                <span>💬</span>
+                <span aria-hidden="true">💬</span>
                 <h3>Atención cercana</h3>
                 <p>Estamos disponibles para orientarte.</p>
             </div>
 
             <div class="benefit-item">
-                <span>💛</span>
+                <span aria-hidden="true">💛</span>
                 <h3>Hecho con cariño</h3>
                 <p>Pensamos en quienes hacen parte de tu familia.</p>
+            </div>
+
+        </section>
+
+
+        <!-- CALENDARIO DE EVENTOS -->
+        <section class="events-section" id="eventos">
+
+            <div class="section-heading">
+                <span class="eyebrow">📅 Reuniones y eventos</span>
+                <h2>Calendario de eventos</h2>
+                <p>Conoce a otros dueños y comparte con tu mascota. Eventos los sábados y domingos.</p>
+            </div>
+
+            <div class="calendar-wrapper">
+
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="calendar-prev" type="button" aria-label="Mes anterior">‹</button>
+                    <h3 id="calendar-month-year">Mes Año</h3>
+                    <button class="calendar-nav" id="calendar-next" type="button" aria-label="Mes siguiente">›</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>Dom</span>
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid" aria-live="polite"></div>
+
+                <div class="calendar-legend">
+                    <span><span class="legend-dot event-dot"></span> Evento de la tienda</span>
+                    <span><span class="legend-dot holiday-dot"></span> Festivo Colombia</span>
+                </div>
+
+            </div>
+
+            <div class="upcoming-events" id="upcoming-events">
+                <h3>Próximos eventos</h3>
+                <div id="upcoming-events-list"></div>
             </div>
 
         </section>
@@ -346,15 +497,15 @@
     </main>
 
 
-    <!-- el final -->
+    <!-- PIE DE PÁGINA -->
     <footer class="site-footer">
 
         <div class="footer-grid">
 
             <div class="footer-brand">
 
-                <a href="#inicio" class="brand footer-logo">
-                    <span class="brand-icon">🐾</span>
+                <a href="#inicio" class="brand footer-logo" aria-label="Mascotitas Pet Shop, ir al inicio">
+                    <span class="brand-icon" aria-hidden="true">🐾</span>
 
                     <span class="brand-text">
                         <strong>Mascotitas</strong>
@@ -368,16 +519,18 @@
 
             </div>
 
-            <div>
+            <div class="footer-links">
                 <h3>Explora</h3>
                 <a href="#productos">Todos los productos</a>
                 <a href="#productos" data-nav-category="perros">Perros</a>
                 <a href="#productos" data-nav-category="gatos">Gatos</a>
+                <a href="#categorias">Categorías</a>
+                <a href="#eventos">Eventos</a>
                 <a href="#nosotros">Nosotros</a>
             </div>
 
-            <div>
-                <h3>Contactanos</h3>
+            <div class="footer-contact">
+                <h3>Contáctanos</h3>
 
                 <p>📍 Cl. 33 Sur #50a-12, Bogotá</p>
 
@@ -389,7 +542,7 @@
                 <p class="editable-info">Horario: por definir</p>
             </div>
 
-            <div>
+            <div class="footer-information">
                 <h3>Información</h3>
 
                 <a href="#entregas" id="delivery-info-link">
@@ -417,14 +570,14 @@
     </footer>
 
 
-    <!-- CARRITO -->
-    <dialog class="app-dialog cart-dialog" id="cart-dialog">
+    <!-- CARRITO DE COMPRAS -->
+    <dialog class="app-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
 
         <div class="dialog-header">
 
             <div>
                 <span class="eyebrow">Tu selección</span>
-                <h2>Mi carrito</h2>
+                <h2 id="cart-title">Mi carrito</h2>
             </div>
 
             <button
@@ -445,7 +598,7 @@
             </div>
 
             <div class="empty-state hidden" id="empty-cart">
-                <span>🛒</span>
+                <span aria-hidden="true">🛒</span>
                 <h3>Tu carrito está vacío</h3>
                 <p>Agrega productos para continuar con tu compra.</p>
             </div>
@@ -495,8 +648,8 @@
     </dialog>
 
 
-    <!-- autenticar -->
-    <dialog class="app-dialog form-dialog" id="auth-dialog">
+    <!-- AUTENTICACIÓN -->
+    <dialog class="app-dialog form-dialog" id="auth-dialog" aria-labelledby="auth-title">
 
         <div class="dialog-header">
 
@@ -509,7 +662,7 @@
                 class="close-button"
                 data-close-dialog="auth-dialog"
                 type="button"
-                aria-label="Cerrar"
+                aria-label="Cerrar autenticación"
             >
                 ×
             </button>
@@ -522,6 +675,7 @@
                 class="auth-tab active"
                 data-auth-mode="login"
                 type="button"
+                aria-pressed="true"
             >
                 Iniciar sesión
             </button>
@@ -530,6 +684,7 @@
                 class="auth-tab"
                 data-auth-mode="register"
                 type="button"
+                aria-pressed="false"
             >
                 Crear cuenta
             </button>
@@ -603,6 +758,7 @@
                     type="text"
                     id="auth-neighborhood"
                     name="neighborhood"
+                    autocomplete="address-level3"
                 >
             </div>
 
@@ -635,14 +791,14 @@
     </dialog>
 
 
-    <!-- PERFIL -->
-    <dialog class="app-dialog form-dialog wide-dialog" id="profile-dialog">
+    <!-- PERFIL DEL USUARIO -->
+    <dialog class="app-dialog form-dialog wide-dialog" id="profile-dialog" aria-labelledby="profile-title">
 
         <div class="dialog-header">
 
             <div>
                 <span class="eyebrow">Tu cuenta</span>
-                <h2>Mi perfil</h2>
+                <h2 id="profile-title">Mi perfil</h2>
             </div>
 
             <button
@@ -656,29 +812,58 @@
 
         </div>
 
-        <div class="profile-tabs">
+        <div class="profile-tabs" role="tablist" aria-label="Secciones del perfil">
 
-            <button class="profile-tab active" data-profile-tab="details" type="button">
+            <button
+                class="profile-tab active"
+                id="profile-tab-details"
+                data-profile-tab="details"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="profile-panel-details"
+            >
                 Mis datos
             </button>
 
-            <button class="profile-tab" data-profile-tab="pets" type="button">
+            <button
+                class="profile-tab"
+                id="profile-tab-pets"
+                data-profile-tab="pets"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="profile-panel-pets"
+            >
                 Mis mascotas
             </button>
 
-            <button class="profile-tab" data-profile-tab="orders" type="button">
+            <button
+                class="profile-tab"
+                id="profile-tab-orders"
+                data-profile-tab="orders"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="profile-panel-orders"
+            >
                 Mis pedidos
             </button>
 
         </div>
 
-        <!-- datos -->
-        <section class="profile-panel" id="profile-panel-details">
+        <!-- DATOS PERSONALES -->
+        <section
+            class="profile-panel"
+            id="profile-panel-details"
+            role="tabpanel"
+            aria-labelledby="profile-tab-details"
+        >
 
             <div class="profile-avatar-area">
 
                 <img
-                    src=""
+                    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                     alt="Foto de perfil"
                     class="profile-avatar"
                     id="profile-avatar"
@@ -695,27 +880,27 @@
 
                 <div class="form-field">
                     <label for="profile-name">Nombres y apellidos</label>
-                    <input id="profile-name" name="name" required>
+                    <input id="profile-name" name="name" type="text" autocomplete="name" required>
                 </div>
 
                 <div class="form-field">
                     <label for="profile-email">Correo electrónico</label>
-                    <input id="profile-email" name="email" type="email" required>
+                    <input id="profile-email" name="email" type="email" autocomplete="email" required>
                 </div>
 
                 <div class="form-field">
                     <label for="profile-phone">Celular</label>
-                    <input id="profile-phone" name="phone" type="tel">
+                    <input id="profile-phone" name="phone" type="tel" autocomplete="tel">
                 </div>
 
                 <div class="form-field">
                     <label for="profile-address">Dirección</label>
-                    <input id="profile-address" name="address">
+                    <input id="profile-address" name="address" type="text" autocomplete="street-address">
                 </div>
 
                 <div class="form-field">
                     <label for="profile-neighborhood">Barrio o localidad</label>
-                    <input id="profile-neighborhood" name="neighborhood">
+                    <input id="profile-neighborhood" name="neighborhood" type="text">
                 </div>
 
                 <div class="form-field">
@@ -732,8 +917,13 @@
         </section>
 
 
-        <!-- mascota -->
-        <section class="profile-panel hidden" id="profile-panel-pets">
+        <!-- MASCOTAS DEL USUARIO -->
+        <section
+            class="profile-panel hidden"
+            id="profile-panel-pets"
+            role="tabpanel"
+            aria-labelledby="profile-tab-pets"
+        >
 
             <div class="subsection-heading">
                 <div>
@@ -746,7 +936,7 @@
 
                 <div class="form-field">
                     <label for="pet-name">Nombre</label>
-                    <input id="pet-name" name="name" required>
+                    <input id="pet-name" name="name" type="text" required>
                 </div>
 
                 <div class="form-field">
@@ -755,6 +945,10 @@
                     <select id="pet-type" name="type" required>
                         <option value="perro">Perro</option>
                         <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                        <option value="roedor">Roedor</option>
+                        <option value="pez">Pez</option>
+                        <option value="otro">Otro</option>
                     </select>
                 </div>
 
@@ -775,6 +969,7 @@
                         <option value="cachorro">Cachorro</option>
                         <option value="adulto">Adulto</option>
                         <option value="senior">Senior</option>
+                        <option value="no-aplica">No aplica</option>
                     </select>
                 </div>
 
@@ -816,8 +1011,13 @@
         </section>
 
 
-        <!-- pedido -->
-        <section class="profile-panel hidden" id="profile-panel-orders">
+        <!-- HISTORIAL DE PEDIDOS -->
+        <section
+            class="profile-panel hidden"
+            id="profile-panel-orders"
+            role="tabpanel"
+            aria-labelledby="profile-tab-orders"
+        >
 
             <h3>Historial de pedidos</h3>
 
@@ -838,21 +1038,21 @@
     </dialog>
 
 
-    <!-- validacion de la compra -->
-    <dialog class="app-dialog form-dialog wide-dialog" id="checkout-dialog">
+    <!-- FINALIZACIÓN DE COMPRA -->
+    <dialog class="app-dialog form-dialog wide-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
 
         <div class="dialog-header">
 
             <div>
                 <span class="eyebrow">Ya casi terminamos</span>
-                <h2>Finalizar compra</h2>
+                <h2 id="checkout-title">Finalizar compra</h2>
             </div>
 
             <button
                 class="close-button"
                 data-close-dialog="checkout-dialog"
                 type="button"
-                aria-label="Cerrar"
+                aria-label="Cerrar finalización de compra"
             >
                 ×
             </button>
@@ -868,7 +1068,13 @@
 
             <div class="form-field">
                 <label for="checkout-name">Nombre completo</label>
-                <input id="checkout-name" name="name" autocomplete="name" required>
+                <input
+                    id="checkout-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                >
             </div>
 
             <div class="form-field">
@@ -902,7 +1108,8 @@
                 </select>
             </div>
 
-            <div id="delivery-address-fields" class="checkout-subsection">
+            <!-- DIRECCIÓN DE ENTREGA -->
+            <div id="delivery-address-fields" class="checkout-subsection full-field">
 
                 <div class="form-field full-field">
                     <label for="checkout-address">Dirección de entrega</label>
@@ -910,13 +1117,19 @@
                     <input
                         id="checkout-address"
                         name="address"
+                        type="text"
                         autocomplete="street-address"
                     >
                 </div>
 
                 <div class="form-field">
                     <label for="checkout-neighborhood">Barrio o localidad</label>
-                    <input id="checkout-neighborhood" name="neighborhood">
+                    <input
+                        id="checkout-neighborhood"
+                        name="neighborhood"
+                        type="text"
+                        autocomplete="address-level3"
+                    >
                 </div>
 
                 <div class="form-field">
@@ -963,6 +1176,7 @@
                 ></textarea>
             </div>
 
+            <!-- RESUMEN DEL PEDIDO -->
             <div class="checkout-review full-field">
                 <h3>3. Resumen del pedido</h3>
 
@@ -986,9 +1200,10 @@
                 </div>
             </div>
 
+            <!-- CONFIRMACIÓN -->
             <label class="checkbox-field full-field">
-                <input type="checkbox" id="checkout-confirm" required>
-<!-- check de compra -->
+                <input type="checkbox" id="checkout-confirm" name="confirm" required>
+
                 <span>
                     Confirmo que los datos ingresados son correctos y entiendo
                     que el pedido está sujeto a disponibilidad, confirmación
@@ -1011,13 +1226,13 @@
 
 
     <!-- RECIBO -->
-    <dialog class="app-dialog receipt-dialog" id="receipt-dialog">
+    <dialog class="app-dialog receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
 
         <div class="dialog-header no-print">
 
             <div>
                 <span class="eyebrow">Pedido registrado</span>
-                <h2>Resumen de compra</h2>
+                <h2 id="receipt-title">Resumen de compra</h2>
             </div>
 
             <button
@@ -1032,7 +1247,7 @@
         </div>
 
         <div id="receipt-content" class="receipt-content">
-            <!-- Recibo generado desde js -->
+            <!-- Recibo generado desde js/app.js -->
         </div>
 
         <div class="receipt-actions no-print">
@@ -1054,7 +1269,33 @@
     </dialog>
 
 
-    <!-- notificaciones -->
+    <!-- DETALLE DEL PRODUCTO -->
+    <dialog class="app-dialog product-detail-dialog" id="product-modal" aria-labelledby="product-modal-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Detalle</span>
+                <h2 id="product-modal-title">Producto</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="product-modal"
+                type="button"
+                aria-label="Cerrar detalle"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-content-body" id="product-modal-content"></div>
+
+    </dialog>
+
+
+    <!-- NOTIFICACIONES -->
     <div
         class="toast-container"
         id="toast-container"
@@ -1063,7 +1304,7 @@
     ></div>
 
 
-    <!-- envios -->
+    <!-- INFORMACIÓN DE ENTREGAS -->
     <section class="delivery-info-section" id="entregas">
 
         <div>
@@ -1089,6 +1330,7 @@
         </div>
 
     </section>
+
 
 </body>
 </html>
