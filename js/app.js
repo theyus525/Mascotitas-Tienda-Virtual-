@@ -1,9 +1,6 @@
-"use strict";
+"use strict"; // modo estricto de JavaScript
 
-/* =====================================================
-   MASCOTITAS PET SHOP — Lógica del frontend (v3)
-   Con catálogo colapsable y recomendaciones personalizadas
-===================================================== */
+// MASCOTITAS PET SHOP 
 
 const CONFIG = {
     storeName: "Mascotitas Pet Shop",
@@ -20,9 +17,7 @@ const CONFIG = {
 };
 
 
-/* =====================================================
-   CATÁLOGO — 20+ productos por categoría
-===================================================== */
+//CATÁLOGO
 
 const BASE_PRODUCTS = [
     { id: 1, name: "Alimento para perro adulto", category: "comida", pet: "perros", price: 65000, emoji: "🥣", badge: "Popular", description: "Alimento para la alimentación diaria.", details: "Presentación de demostración. Verifica peso, marca e ingredientes antes de publicar.", image: "" },

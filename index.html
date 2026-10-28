@@ -63,13 +63,13 @@
             <!-- NAVEGACIÓN -->
             <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
                 <a href="#inicio">Inicio</a>
-                <a href="#productos">Productos</a>
-                <a href="#productos" data-nav-category="perros">Perros</a>
-                <a href="#productos" data-nav-category="gatos">Gatos</a>
-                <a href="#productos" data-nav-category="otras mascotas">Otras mascotas</a>
-                <a href="#productos" data-nav-category="otros">Otros</a>
+                <a href="Productos.html" data-nav-category="perros">Perros</a>
+                <a href="Productos.html" data-nav-category="gatos">Gatos</a>
+                <a href="Productos.html" data-nav-category="otras mascotas">Otras mascotas</a>
+                <a href="Productos.html" data-nav-category="otros">Otros</a>
                 <a href="#eventos">Eventos</a>
                 <a href="#nosotros">Nosotros</a>
+                <a href="mantenimiento.html">  .  </a>
             </nav>
 
             <!-- ACCIONES DEL ENCABEZADO -->
@@ -127,11 +127,11 @@
                 <!-- BOTONES PRINCIPALES -->
                 <div class="hero-actions">
 
-                    <a href="#productos" class="btn btn-primary">
+                    <a href="Productos.html" class="btn btn-primary">
                         Explorar productos
                     </a>
 
-                    <a href="#nosotros" class="btn btn-outline">
+                    <a href="Conocenos.html" class="btn btn-outline">
                         Conócenos
                     </a>
 
@@ -187,203 +187,7 @@
 
 
         <!-- CATEGORÍAS -->
-        <section class="categories-section" id="categorias">
-
-            <div class="section-heading">
-                <span class="eyebrow">Encuentra lo que necesitas</span>
-                <h2>Explora nuestras categorías</h2>
-                <p>Todo para cuidar, alimentar y consentir a tus mascotas.</p>
-            </div>
-
-            <div class="category-grid">
-
-                <button class="category-card" data-category="perros" type="button">
-                    <span class="category-emoji" aria-hidden="true">🐕</span>
-                    <strong>Perros</strong>
-                    <small>Productos para consentirlos</small>
-                </button>
-
-                <button class="category-card" data-category="gatos" type="button">
-                    <span class="category-emoji" aria-hidden="true">🐈</span>
-                    <strong>Gatos</strong>
-                    <small>Todo para sus aventuras</small>
-                </button>
-
-                <button class="category-card" data-category="jugueteria" type="button">
-                    <span class="category-emoji" aria-hidden="true">🧸</span>
-                    <strong>Juguetería</strong>
-                    <small>Diversión todos los días</small>
-                </button>
-
-                <button class="category-card" data-category="comida" type="button">
-                    <span class="category-emoji" aria-hidden="true">🥣</span>
-                    <strong>Alimentación</strong>
-                    <small>Nutrición para tus amigos</small>
-                </button>
-
-                <button class="category-card" data-category="especial" type="button">
-                    <span class="category-emoji" aria-hidden="true">🌿</span>
-                    <strong>Comida especial</strong>
-                    <small>Opciones según sus necesidades</small>
-                </button>
-
-                <button class="category-card" data-category="premios" type="button">
-                    <span class="category-emoji" aria-hidden="true">🦴</span>
-                    <strong>Premios</strong>
-                    <small>Pequeños gustos y recompensas</small>
-                </button>
-
-                <button class="category-card" data-category="aves" type="button">
-                    <span class="category-emoji" aria-hidden="true">🐦</span>
-                    <strong>Aves</strong>
-                    <small>Alimentos, semillas y calcio</small>
-                </button>
-
-                <button class="category-card" data-category="roedores" type="button">
-                    <span class="category-emoji" aria-hidden="true">🐹</span>
-                    <strong>Roedores</strong>
-                    <small>Semillas, granos y accesorios</small>
-                </button>
-
-                <button class="category-card" data-category="peces" type="button">
-                    <span class="category-emoji" aria-hidden="true">🐟</span>
-                    <strong>Peces</strong>
-                    <small>Alimentos, vitaminas y cuidados</small>
-                </button>
-
-                <button class="category-card" data-category="adiestramiento" type="button">
-                    <span class="category-emoji" aria-hidden="true">📚</span>
-                    <strong>Adiestramiento</strong>
-                    <small>Guías, entrenamiento y consejos</small>
-                </button>
-
-                <button class="category-card" data-category="bienestar" type="button">
-                    <span class="category-emoji" aria-hidden="true">❤️</span>
-                    <strong>Bienestar</strong>
-                    <small>Camas, collares y guacales</small>
-                </button>
-
-                <button class="category-card" data-category="eventos" type="button">
-                    <span class="category-emoji" aria-hidden="true">📅</span>
-                    <strong>Eventos</strong>
-                    <small>Información sobre próximos eventos</small>
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- CATÁLOGO DE PRODUCTOS -->
-        <section class="products-section" id="productos">
-
-            <div class="section-heading">
-                <span class="eyebrow">Nuestra selección</span>
-                <h2>Productos para sus grandes momentos</h2>
-                <p>Encuentra algo especial para tu compañero favorito.</p>
-            </div>
-
-            <!-- RECOMENDADOS PARA TUS MASCOTAS -->
-            <section class="recommendations-section hidden" id="recommendations-section">
-                <div class="recommendations-heading">
-                    <span class="eyebrow">💛 Pensado para ti</span>
-                    <h3>Recomendado para tus mascotas</h3>
-                </div>
-                <div id="recommendations-container"></div>
-            </section>
-
-            <!-- BÚSQUEDA Y FILTROS -->
-            <div class="catalog-toolbar">
-
-                <div class="search-box">
-                    <span aria-hidden="true">🔎</span>
-
-                    <input
-                        type="search"
-                        id="product-search"
-                        name="product-search"
-                        placeholder="Buscar productos..."
-                        aria-label="Buscar productos"
-                    >
-                </div>
-
-                <select id="category-filter" name="category-filter" aria-label="Filtrar por categoría">
-                    <option value="todos">Todas las categorías</option>
-                    <option value="perros">Perros</option>
-                    <option value="gatos">Gatos</option>
-                    <option value="aves">Aves</option>
-                    <option value="roedores">Roedores</option>
-                    <option value="peces">Peces</option>
-                    <option value="otras-mascotas">Otras mascotas</option>
-                    <option value="comida">Alimentación</option>
-                    <option value="especial">Comida especial</option>
-                    <option value="premios">Premios</option>
-                    <option value="jugueteria">Juguetería</option>
-                    <option value="adiestramiento">Adiestramiento</option>
-                    <option value="bienestar">Bienestar</option>
-                    <option value="eventos">Eventos</option>
-                </select>
-
-            </div>
-
-            <!-- FILTROS EXTRA -->
-            <div class="catalog-filters-extra">
-                <select id="pet-filter" name="pet-filter" aria-label="Filtrar por mascota">
-                    <option value="todos">Todas las mascotas</option>
-                    <option value="perros">Perros</option>
-                    <option value="gatos">Gatos</option>
-                    <option value="aves">Aves</option>
-                    <option value="roedores">Roedores</option>
-                    <option value="peces">Peces</option>
-                    <option value="otras">Otras</option>
-                </select>
-
-                <select id="sort-filter" name="sort-filter" aria-label="Ordenar productos">
-                    <option value="default">Ordenar por defecto</option>
-                    <option value="price-asc">Precio: menor a mayor</option>
-                    <option value="price-desc">Precio: mayor a menor</option>
-                    <option value="name-asc">Nombre: A-Z</option>
-                    <option value="name-desc">Nombre: Z-A</option>
-                </select>
-            </div>
-
-            <!-- CONTADOR -->
-            <div class="products-count-bar">
-                <span data-products-count>0 productos</span>
-            </div>
-
-            <!-- LOS PRODUCTOS SE GENERAN CON JAVASCRIPT -->
-            <div
-                class="product-grid"
-                id="product-grid"
-                aria-live="polite"
-            >
-                <!-- Los productos se agregan desde js/app.js -->
-            </div>
-
-            <!-- BOTÓN EXPANDIR / CONTRAER -->
-            <div class="catalog-expand-bar" id="catalog-expand-bar">
-                <button type="button" class="btn btn-outline" id="toggle-catalog">
-                    Ver más productos
-                </button>
-            </div>
-
-            <!-- ESTADO SIN RESULTADOS -->
-            <div class="empty-state hidden" id="empty-products">
-                <span aria-hidden="true">🐾</span>
-                <h3>No encontramos productos</h3>
-                <p>Prueba con otro nombre o selecciona una categoría diferente.</p>
-
-                <button
-                    class="btn btn-primary"
-                    id="reset-filters"
-                    type="button"
-                >
-                    Ver todos los productos
-                </button>
-            </div>
-
-        </section>
+        
 
 
         <!-- NOSOTROS -->
@@ -412,7 +216,7 @@
                     una atención cercana para que encuentres lo que necesitas.
                 </p>
 
-                <a href="#productos" class="btn btn-primary">
+                <a href="Productos.html" class="btn btn-primary">
                     Descubrir productos
                 </a>
 

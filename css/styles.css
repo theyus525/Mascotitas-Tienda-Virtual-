@@ -2546,3 +2546,61 @@ section {
     }
 
 }
+
+/* Botón Volver - Página de productos */
+.boton-volver {
+    position: fixed;
+    top: 1cm;
+    right: 1cm;
+
+    background-color: #81502F;
+    color: #FFFFFF;
+
+    padding: 10px 22px;
+    border: 1px solid #81502F;
+    border-radius: 8px;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    z-index: 1000;
+
+    box-shadow: 0 3px 8px rgba(73, 56, 46, 0.18);
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+                
+    margin-top: -20px;
+    margin-bottom: 20px;
+
+}
+
+/* Efecto al pasar el cursor */
+.boton-volver:hover {
+    background-color: #A96F43;
+    border-color: #A96F43;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(73, 56, 46, 0.25);
+}
+
+/* Efecto al presionar */
+.boton-volver:active {
+    transform: translateY(0);
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 600px) {
+    .boton-volver {
+        top: 12px;
+        right: 12px;
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+.boton-volver {
+    margin-bottom: 15px;
+}

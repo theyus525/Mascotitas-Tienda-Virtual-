@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Mascotitas Pet Shop: productos, alimentos, juguetes, accesorios y premios para consentir a tus mascotas en Bogotá."
+    >
+
+    <meta name="theme-color" content="#F6F0E7">
+
+    <title>Mascotitas Pet Shop | Todo para tu mascota</title>
+
+    <!-- Favicon: agregar cuando esté disponible -->
+    <!-- <link rel="icon" href="img/favicon.png" type="image/png"> -->
+
+    <!-- Conexión con Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fuente principal: Nunito -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- JavaScript principal -->
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="#inicio" class="brand" aria-label="Mascotitas Pet Shop, ir al inicio">
+                <span class="brand-icon" aria-hidden="true">🐾</span>
+
+                <span class="brand-text">
+                    <strong>Mascotitas</strong>
+                    <small>PET SHOP</small>
+                </span>
+            </a>
+
+            <!-- Botón del menú móvil -->
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-controls="main-nav"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <!-- NAVEGACIÓN -->
+            <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="#perros" data-nav-category="perros">Perros</a>
+                <a href="#gtaos" data-nav-category="gatos">Gatos</a>
+                <a href="#otras mascotas" data-nav-category="otras mascotas">Otras mascotas</a>
+                <a href="#otros" data-nav-category="otros">Otros</a>
+                <a href="mantenimiento.html">  .  </a>
+            </nav>
+
+            <!-- ACCIONES DEL ENCABEZADO -->
+            <div class="header-actions">
+
+                <!-- Cuenta -->
+                <button
+                    class="icon-button"
+                    id="account-button"
+                    type="button"
+                    aria-label="Mi cuenta"
+                    title="Mi cuenta"
+                >
+                    <span id="account-icon" aria-hidden="true">👤</span>
+                </button>
+
+                <!-- Carrito -->
+                <button
+                    class="cart-button"
+                    id="open-cart"
+                    type="button"
+                    aria-label="Abrir carrito"
+                    aria-controls="cart-dialog"
+                >
+                    <span aria-hidden="true">🛒</span>
+                    <span class="cart-button-text">Mi carrito</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+
+            </div>
+
+        </div>
+       
+        <button
+          type="button"
+          class="boton-volver"
+          onclick="window.location.href='index.html'"
+>
+    Volver
+</button>
+    </header>
+
+
+
+
+        <!-- CATÁLOGO DE PRODUCTOS -->
+        <section class="products-section" id="productos">
+
+            <div class="section-heading">
+                <span class="eyebrow">Nuestra selección</span>
+                <h2>Productos para sus grandes momentos</h2>
+                <p>Encuentra algo especial para tu compañero favorito.</p>
+            </div>
+
+            <!-- RECOMENDADOS PARA TUS MASCOTAS -->
+            <section class="recommendations-section hidden" id="recommendations-section">
+                <div class="recommendations-heading">
+                    <span class="eyebrow">💛 Pensado para ti</span>
+                    <h3>Recomendado para tus mascotas</h3>
+                </div>
+                <div id="recommendations-container"></div>
+            </section>
+
+            <!-- BÚSQUEDA Y FILTROS -->
+            <div class="catalog-toolbar">
+
+                <div class="search-box">
+                    <span aria-hidden="true">🔎</span>
+
+                    <input
+                        type="search"
+                        id="product-search"
+                        name="product-search"
+                        placeholder="Buscar productos..."
+                        aria-label="Buscar productos"
+                    >
+                </div>
+
+                <select id="category-filter" name="category-filter" aria-label="Filtrar por categoría">
+                    <option value="todos">Todas las categorías</option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="aves">Aves</option>
+                    <option value="roedores">Roedores</option>
+                    <option value="peces">Peces</option>
+                    <option value="otras-mascotas">Otras mascotas</option>
+                    <option value="comida">Alimentación</option>
+                    <option value="especial">Comida especial</option>
+                    <option value="premios">Premios</option>
+                    <option value="jugueteria">Juguetería</option>
+                    <option value="adiestramiento">Adiestramiento</option>
+                    <option value="bienestar">Bienestar</option>
+                    <option value="eventos">Eventos</option>
+                </select>
+
+            </div>
+
+            <!-- FILTROS EXTRA -->
+            <div class="catalog-filters-extra">
+                <select id="pet-filter" name="pet-filter" aria-label="Filtrar por mascota">
+                    <option value="todos">Todas las mascotas</option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="aves">Aves</option>
+                    <option value="roedores">Roedores</option>
+                    <option value="peces">Peces</option>
+                    <option value="otras">Otras</option>
+                </select>
+
+                <select id="sort-filter" name="sort-filter" aria-label="Ordenar productos">
+                    <option value="default">Ordenar por defecto</option>
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                    <option value="name-asc">Nombre: A-Z</option>
+                    <option value="name-desc">Nombre: Z-A</option>
+                </select>
+            </div>
+
+            <!-- CONTADOR -->
+            <div class="products-count-bar">
+                <span data-products-count>0 productos</span>
+            </div>
+
+            <!-- LOS PRODUCTOS SE GENERAN CON JAVASCRIPT -->
+            <div
+                class="product-grid"
+                id="product-grid"
+                aria-live="polite"
+            >
+                <!-- Los productos se agregan desde js/app.js -->
+            </div>
+
+            <!-- BOTÓN EXPANDIR / CONTRAER -->
+            <div class="catalog-expand-bar" id="catalog-expand-bar">
+                <button type="button" class="btn btn-outline" id="toggle-catalog">
+                    Ver más productos
+                </button>
+            </div>
+
+            <!-- ESTADO SIN RESULTADOS -->
+            <div class="empty-state hidden" id="empty-products">
+                <span aria-hidden="true">🐾</span>
+                <h3>No encontramos productos</h3>
+                <p>Prueba con otro nombre o selecciona una categoría diferente.</p>
+
+                <button
+                    class="btn btn-primary"
+                    id="reset-filters"
+                    type="button"
+                >
+                    Ver todos los productos
+                </button>
+            </div>
+
+        </section>
+            <section class="categories-section" id="categorias">
+
+            <div class="section-heading">
+                <span class="eyebrow">Encuentra lo que necesitas</span>
+                <h2>Explora nuestras categorías</h2>
+                <p>Todo para cuidar, alimentar y consentir a tus mascotas.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card" data-category="perros" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐕</span>
+                    <strong>Perros</strong>
+                    <small>Productos para consentirlos</small>
+                </button>
+
+                <button class="category-card" data-category="gatos" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐈</span>
+                    <strong>Gatos</strong>
+                    <small>Todo para sus aventuras</small>
+                </button>
+
+                <button class="category-card" data-category="jugueteria" type="button">
+                    <span class="category-emoji" aria-hidden="true">🧸</span>
+                    <strong>Juguetería</strong>
+                    <small>Diversión todos los días</small>
+                </button>
+
+                <button class="category-card" data-category="comida" type="button">
+                    <span class="category-emoji" aria-hidden="true">🥣</span>
+                    <strong>Alimentación</strong>
+                    <small>Nutrición para tus amigos</small>
+                </button>
+
+                <button class="category-card" data-category="especial" type="button">
+                    <span class="category-emoji" aria-hidden="true">🌿</span>
+                    <strong>Comida especial</strong>
+                    <small>Opciones según sus necesidades</small>
+                </button>
+
+                <button class="category-card" data-category="premios" type="button">
+                    <span class="category-emoji" aria-hidden="true">🦴</span>
+                    <strong>Premios</strong>
+                    <small>Pequeños gustos y recompensas</small>
+                </button>
+
+                <button class="category-card" data-category="aves" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐦</span>
+                    <strong>Aves</strong>
+                    <small>Alimentos, semillas y calcio</small>
+                </button>
+
+                <button class="category-card" data-category="roedores" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐹</span>
+                    <strong>Roedores</strong>
+                    <small>Semillas, granos y accesorios</small>
+                </button>
+
+                <button class="category-card" data-category="peces" type="button">
+                    <span class="category-emoji" aria-hidden="true">🐟</span>
+                    <strong>Peces</strong>
+                    <small>Alimentos, vitaminas y cuidados</small>
+                </button>
+
+                <button class="category-card" data-category="adiestramiento" type="button">
+                    <span class="category-emoji" aria-hidden="true">📚</span>
+                    <strong>Adiestramiento</strong>
+                    <small>Guías, entrenamiento y consejos</small>
+                </button>
+
+                <button class="category-card" data-category="bienestar" type="button">
+                    <span class="category-emoji" aria-hidden="true">❤️</span>
+                    <strong>Bienestar</strong>
+                    <small>Camas, collares y guacales</small>
+                </button>
+
+                <button class="category-card" data-category="eventos" type="button">
+                    <span class="category-emoji" aria-hidden="true">📅</span>
+                    <strong>Eventos</strong>
+                    <small>Información sobre próximos eventos</small>
+                </button>
+
+            </div>
+
+        </section>
+         <!-- CARRITO DE COMPRAS -->
+    <dialog class="app-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Tu selección</span>
+                <h2 id="cart-title">Mi carrito</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="cart-dialog"
+                type="button"
+                aria-label="Cerrar carrito"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="cart-content">
+
+            <div id="cart-items">
+                <!-- Elementos del carrito generados con JavaScript -->
+            </div>
+
+            <div class="empty-state hidden" id="empty-cart">
+                <span aria-hidden="true">🛒</span>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para continuar con tu compra.</p>
+            </div>
+
+            <div class="cart-summary" id="cart-summary">
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cart-subtotal">$0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Envío estimado</span>
+                    <strong id="cart-shipping">$0</strong>
+                </div>
+
+                <p class="shipping-note">
+                    El valor del envío se confirma según la distancia y la
+                    dirección de entrega.
+                </p>
+
+                <div class="summary-row summary-total">
+                    <span>Total estimado</span>
+                    <strong id="cart-total">$0</strong>
+                </div>
+
+                <button
+                    class="btn btn-primary btn-full"
+                    id="checkout-button"
+                    type="button"
+                >
+                    Continuar compra
+                </button>
+
+                <button
+                    class="btn btn-outline btn-full"
+                    data-close-dialog="cart-dialog"
+                    type="button"
+                >
+                    Seguir comprando
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- AUTENTICACIÓN -->
+    <dialog class="app-dialog form-dialog" id="auth-dialog" aria-labelledby="auth-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Tu espacio personal</span>
+                <h2 id="auth-title">Bienvenido</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="auth-dialog"
+                type="button"
+                aria-label="Cerrar autenticación"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="auth-tabs">
+
+            <button
+                class="auth-tab active"
+                data-auth-mode="login"
+                type="button"
+                aria-pressed="true"
+            >
+                Iniciar sesión
+            </button>
+
+            <button
+                class="auth-tab"
+                data-auth-mode="register"
+                type="button"
+                aria-pressed="false"
+            >
+                Crear cuenta
+            </button>
+
+        </div>
+
+        <form id="auth-form" class="form-grid">
+
+            <div class="form-field hidden" id="register-name-field">
+                <label for="auth-name">Nombres y apellidos</label>
+
+                <input
+                    type="text"
+                    id="auth-name"
+                    name="name"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="auth-email">Correo electrónico</label>
+
+                <input
+                    type="email"
+                    id="auth-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="auth-password">Contraseña</label>
+
+                <input
+                    type="password"
+                    id="auth-password"
+                    name="password"
+                    autocomplete="current-password"
+                    minlength="6"
+                    required
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-phone-field">
+                <label for="auth-phone">Celular</label>
+
+                <input
+                    type="tel"
+                    id="auth-phone"
+                    name="phone"
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-address-field">
+                <label for="auth-address">Dirección</label>
+
+                <input
+                    type="text"
+                    id="auth-address"
+                    name="address"
+                    autocomplete="street-address"
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-neighborhood-field">
+                <label for="auth-neighborhood">Barrio o localidad</label>
+
+                <input
+                    type="text"
+                    id="auth-neighborhood"
+                    name="neighborhood"
+                    autocomplete="address-level3"
+                >
+            </div>
+
+            <div class="form-field hidden" id="register-photo-field">
+                <label for="auth-photo">Foto de perfil (opcional)</label>
+
+                <input
+                    type="file"
+                    id="auth-photo"
+                    name="photo"
+                    accept="image/*"
+                >
+            </div>
+
+            <button
+                class="btn btn-primary btn-full form-submit"
+                id="auth-submit"
+                type="submit"
+            >
+                Iniciar sesión
+            </button>
+
+            <p class="form-help">
+                Esta versión es una demostración local. No uses contraseñas
+                reales: la autenticación definitiva requiere un backend seguro.
+            </p>
+
+        </form>
+
+    </dialog>
+
+    
+    <!-- PERFIL DEL USUARIO -->
+    <dialog class="app-dialog form-dialog wide-dialog" id="profile-dialog" aria-labelledby="profile-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Tu cuenta</span>
+                <h2 id="profile-title">Mi perfil</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="profile-dialog"
+                type="button"
+                aria-label="Cerrar perfil"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="profile-tabs" role="tablist" aria-label="Secciones del perfil">
+
+            <button
+                class="profile-tab active"
+                id="profile-tab-details"
+                data-profile-tab="details"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="profile-panel-details"
+            >
+                Mis datos
+            </button>
+
+            <button
+                class="profile-tab"
+                id="profile-tab-pets"
+                data-profile-tab="pets"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="profile-panel-pets"
+            >
+                Mis mascotas
+            </button>
+
+            <button
+                class="profile-tab"
+                id="profile-tab-orders"
+                data-profile-tab="orders"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="profile-panel-orders"
+            >
+                Mis pedidos
+            </button>
+
+        </div>
+
+        <!-- DATOS PERSONALES -->
+        <section
+            class="profile-panel"
+            id="profile-panel-details"
+            role="tabpanel"
+            aria-labelledby="profile-tab-details"
+        >
+
+            <div class="profile-avatar-area">
+
+                <img
+                    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                    alt="Foto de perfil"
+                    class="profile-avatar"
+                    id="profile-avatar"
+                >
+
+                <div>
+                    <h3 id="profile-display-name">Mi cuenta</h3>
+                    <p id="profile-display-email"></p>
+                </div>
+
+            </div>
+
+            <form id="profile-form" class="form-grid">
+
+                <div class="form-field">
+                    <label for="profile-name">Nombres y apellidos</label>
+                    <input id="profile-name" name="name" type="text" autocomplete="name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-email">Correo electrónico</label>
+                    <input id="profile-email" name="email" type="email" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-phone">Celular</label>
+                    <input id="profile-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-address">Dirección</label>
+                    <input id="profile-address" name="address" type="text" autocomplete="street-address">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-neighborhood">Barrio o localidad</label>
+                    <input id="profile-neighborhood" name="neighborhood" type="text">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile-photo">Cambiar foto</label>
+                    <input id="profile-photo" name="photo" type="file" accept="image/*">
+                </div>
+
+                <button class="btn btn-primary form-submit" type="submit">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- MASCOTAS DEL USUARIO -->
+        <section
+            class="profile-panel hidden"
+            id="profile-panel-pets"
+            role="tabpanel"
+            aria-labelledby="profile-tab-pets"
+        >
+
+            <div class="subsection-heading">
+                <div>
+                    <h3>Mis mascotas</h3>
+                    <p>Guarda sus datos para personalizar tus recomendaciones.</p>
+                </div>
+            </div>
+
+            <form id="pet-form" class="form-grid">
+
+                <div class="form-field">
+                    <label for="pet-name">Nombre</label>
+                    <input id="pet-name" name="name" type="text" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="pet-type">Tipo de mascota</label>
+
+                    <select id="pet-type" name="type" required>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                        <option value="roedor">Roedor</option>
+                        <option value="pez">Pez</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="pet-age">Edad</label>
+                    <input
+                        id="pet-age"
+                        name="age"
+                        type="text"
+                        placeholder="Ej. 2 años"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="pet-stage">Etapa de vida</label>
+
+                    <select id="pet-stage" name="stage">
+                        <option value="cachorro">Cachorro</option>
+                        <option value="adulto">Adulto</option>
+                        <option value="senior">Senior</option>
+                        <option value="no-aplica">No aplica</option>
+                    </select>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="pet-food">Alimentación o necesidades</label>
+
+                    <textarea
+                        id="pet-food"
+                        name="food"
+                        rows="2"
+                        placeholder="Ej. alimento para piel sensible..."
+                    ></textarea>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="pet-preferences">Gustos y preferencias</label>
+
+                    <textarea
+                        id="pet-preferences"
+                        name="preferences"
+                        rows="2"
+                        placeholder="Ej. juguetes, premios, sabores..."
+                    ></textarea>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="pet-photo">Foto de la mascota (opcional)</label>
+                    <input id="pet-photo" name="photo" type="file" accept="image/*">
+                </div>
+
+                <button class="btn btn-primary form-submit" type="submit">
+                    Registrar mascota
+                </button>
+
+            </form>
+
+            <div class="pet-list" id="pet-list"></div>
+
+        </section>
+
+
+        <!-- HISTORIAL DE PEDIDOS -->
+        <section
+            class="profile-panel hidden"
+            id="profile-panel-orders"
+            role="tabpanel"
+            aria-labelledby="profile-tab-orders"
+        >
+
+            <h3>Historial de pedidos</h3>
+
+            <p class="muted-text">
+                Aquí aparecerán los pedidos registrados en este navegador.
+            </p>
+
+            <div id="order-history"></div>
+
+        </section>
+
+        <div class="profile-footer">
+            <button class="btn btn-outline" id="logout-button" type="button">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </dialog>
+
+
+    <!-- FINALIZACIÓN DE COMPRA -->
+    <dialog class="app-dialog form-dialog wide-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Ya casi terminamos</span>
+                <h2 id="checkout-title">Finalizar compra</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="checkout-dialog"
+                type="button"
+                aria-label="Cerrar finalización de compra"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form id="checkout-form" class="form-grid">
+
+            <div class="checkout-section full-field">
+                <h3>1. Datos de contacto</h3>
+                <p>Indica dónde podemos enviarte la confirmación del pedido.</p>
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-name">Nombre completo</label>
+                <input
+                    id="checkout-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-email">Correo para el recibo</label>
+                <input
+                    id="checkout-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-phone">Celular</label>
+                <input
+                    id="checkout-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="checkout-type">¿Cómo deseas recibir tu pedido?</label>
+
+                <select id="checkout-type" name="deliveryType" required>
+                    <option value="domicilio">Envío a domicilio</option>
+                    <option value="recogida">Recoger en la tienda</option>
+                </select>
+            </div>
+
+            <!-- DIRECCIÓN DE ENTREGA -->
+            <div id="delivery-address-fields" class="checkout-subsection full-field">
+
+                <div class="form-field full-field">
+                    <label for="checkout-address">Dirección de entrega</label>
+
+                    <input
+                        id="checkout-address"
+                        name="address"
+                        type="text"
+                        autocomplete="street-address"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="checkout-neighborhood">Barrio o localidad</label>
+                    <input
+                        id="checkout-neighborhood"
+                        name="neighborhood"
+                        type="text"
+                        autocomplete="address-level3"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="checkout-distance">Distancia estimada desde la tienda (km)</label>
+
+                    <input
+                        id="checkout-distance"
+                        name="distance"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                    >
+
+                    <small>
+                        La distancia debe verificarse antes de confirmar el envío.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="checkout-section full-field">
+                <h3>2. Método de pago</h3>
+                <p>La selección se registra como preferencia, no como pago procesado.</p>
+            </div>
+
+            <div class="form-field full-field">
+                <label for="checkout-payment">Método de pago preferido</label>
+
+                <select id="checkout-payment" name="payment" required>
+                    <option value="contraentrega">Pago contra entrega (por confirmar)</option>
+                    <option value="transferencia">Transferencia bancaria (por confirmar)</option>
+                    <option value="efectivo">Efectivo en tienda</option>
+                </select>
+            </div>
+
+            <div class="form-field full-field">
+                <label for="checkout-notes">Notas adicionales (opcional)</label>
+
+                <textarea
+                    id="checkout-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Indicaciones para preparar o entregar tu pedido..."
+                ></textarea>
+            </div>
+
+            <!-- RESUMEN DEL PEDIDO -->
+            <div class="checkout-review full-field">
+                <h3>3. Resumen del pedido</h3>
+
+                <div id="checkout-summary"></div>
+
+                <p class="checkout-shipping-note" id="checkout-shipping-note"></p>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="checkout-subtotal">$0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Envío estimado</span>
+                    <strong id="checkout-shipping">$0</strong>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total estimado</span>
+                    <strong id="checkout-total">$0</strong>
+                </div>
+            </div>
+
+            <!-- CONFIRMACIÓN -->
+            <label class="checkbox-field full-field">
+                <input type="checkbox" id="checkout-confirm" name="confirm" required>
+
+                <span>
+                    Confirmo que los datos ingresados son correctos y entiendo
+                    que el pedido está sujeto a disponibilidad, confirmación
+                    del envío y validación del método de pago.
+                </span>
+            </label>
+
+            <button class="btn btn-primary btn-full form-submit" type="submit">
+                Generar pedido y recibo
+            </button>
+
+            <p class="form-help full-field">
+                Esta demostración no cobra dinero ni envía automáticamente
+                el pedido a la tienda.
+            </p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- RECIBO -->
+    <dialog class="app-dialog receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+
+        <div class="dialog-header no-print">
+
+            <div>
+                <span class="eyebrow">Pedido registrado</span>
+                <h2 id="receipt-title">Resumen de compra</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="receipt-dialog"
+                type="button"
+                aria-label="Cerrar recibo"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="receipt-content" class="receipt-content">
+            <!-- Recibo generado desde js/app.js -->
+        </div>
+
+        <div class="receipt-actions no-print">
+
+            <button class="btn btn-primary" id="print-receipt" type="button">
+                Imprimir recibo
+            </button>
+
+            <button class="btn btn-outline" id="prepare-email" type="button">
+                Preparar correo
+            </button>
+
+            <button class="btn btn-outline" id="receipt-done" type="button">
+                Finalizar
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- DETALLE DEL PRODUCTO -->
+    <dialog class="app-dialog product-detail-dialog" id="product-modal" aria-labelledby="product-modal-title">
+
+        <div class="dialog-header">
+
+            <div>
+                <span class="eyebrow">Detalle</span>
+                <h2 id="product-modal-title">Producto</h2>
+            </div>
+
+            <button
+                class="close-button"
+                data-close-dialog="product-modal"
+                type="button"
+                aria-label="Cerrar detalle"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-content-body" id="product-modal-content"></div>
+
+    </dialog>
+
+
+    <!-- NOTIFICACIONES -->
+    <div
+        class="toast-container"
+        id="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- INFORMACIÓN DE ENTREGAS -->
+    <section class="delivery-info-section" id="entregas">
+
+        <div>
+            <h2>Información de entregas</h2>
+
+            <p>
+                Punto de partida: Cl. 33 Sur #50a-12, Bogotá.
+            </p>
+
+            <p>
+                Hasta 12 km: $10.000.
+                Más de 20 km: $18.000.
+            </p>
+
+            <p>
+                Para distancias superiores a 12 km y hasta 20 km, la tarifa
+                está pendiente de confirmación.
+            </p>
+
+            <p>
+                Los valores y la distancia deben verificarse antes del despacho.
+            </p>
+        </div>
+
+    </section>
+</body>
+</html>

@@ -1,0 +1,197 @@
+
+/* ========================================
+   MASCOTITAS PET SHOP
+   Página de mantenimiento
+======================================== */
+
+/* Configuración general */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Nunito", sans-serif;
+    background-color: #F6F0E7;
+    color: #49382E;
+    min-height: 100vh;
+}
+
+/* Contenedor principal */
+
+.mantenimiento {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+/* Tarjeta central */
+
+.tarjeta-mantenimiento {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 30px;
+    text-align: center;
+
+    background-color: #F6F0E7; /* Beige */
+    border: 1px solid #E5D7C5;
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(73, 56, 46, 0.08);
+}
+
+/* Logo y nombre */
+
+.encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.logo { 
+    width: 200px; 
+    height: 200px; 
+    object-fit: contain; 
+}
+
+.encabezado h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #49382E;
+}
+
+.encabezado h1 span {
+    color: #A87952;
+}
+
+/* Contenido del mensaje */
+
+.contenido {
+    padding: 25px 15px;
+    background-color: #FFFDF9; /* Blanco */
+    border-radius: 16px;
+}
+
+.emoji-principal {
+    font-size: 2.5rem;
+    margin-bottom: 18px;
+}
+
+.contenido h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #49382E;
+}
+
+.contenido p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #6F5A4B;
+}
+
+.mensaje-secundario {
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+/* Botón volver */
+
+.pie-pagina {
+    margin-top: 28px;
+}
+
+.boton-volver {
+    display: inline-block;
+    padding: 12px 35px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+
+    color: #FFFDF9;
+    background-color: #8B6246;
+
+    border: 1px solid #8B6246;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+.boton-volver:hover {
+    background-color: #6F4C36;
+    box-shadow: 0 5px 12px rgba(73, 56, 46, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Accesibilidad del teclado */
+
+.boton-volver:focus-visible {
+    outline: 3px solid #C9A77D;
+    outline-offset: 4px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 480px) {
+
+    .mantenimiento {
+        padding: 15px;
+    }
+
+    .tarjeta-mantenimiento {
+        padding: 30px 18px;
+        border-radius: 18px;
+    }
+
+    .logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .encabezado h1 {
+        font-size: 1.5rem;
+    }
+
+    .contenido h2 {
+        font-size: 1.3rem;
+    }
+
+    .contenido p {
+        font-size: 0.95rem;
+    }
+
+    .emoji-principal {
+        font-size: 2rem;
+    }
+
+    .boton-volver {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+/* Enlaces del footer */ 
+.site-footer a { 
+    color: #49382E; 
+    font-weight: 800; 
+    text-decoration: none; 
+} /* Al pasar el cursor */ 
+.site-footer a:hover { 
+    color: #8B6246; 
+    text-decoration: none; 
+} /* Enlaces visitados */ 
+.site-footer a:visited { 
+    color: #49382E; 
+    text-decoration: none; 
+}
