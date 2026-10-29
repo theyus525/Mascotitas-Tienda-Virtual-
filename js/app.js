@@ -1462,7 +1462,9 @@ function handleGlobalKeydown(event) {
    INICIALIZACIÓN
 ===================================================== */
 
-function initializeApp() {
+async function initializeApp() {
+    await loadProductsFromAPI();
+    
     loadCart();
     loadCurrentUser();
 
@@ -1488,4 +1490,36 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializeApp, { once: true });
 } else {
     initializeApp();
+}
+// Cargar los productos desde la API de PHP
+async function loadProductsFromAPI() {
+    try {
+        const response = await fetch("api/productos.php", {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            cache: "no-store"
+        });
+
+        // Comprobar si la solicitud HTTP funcionó
+        if (!response.ok) {
+            throw new Error("Error HTTP: " + response.status);
+        }
+
+        // Convertir la respuesta JSON en un objeto JavaScript
+        const data = await response.json();
+
+        // Comprobar que la API devolvió la lista esperada
+        if (data.ok && Array.isArray(data.productos)) {
+            state.products = data.productos;
+            console.log("Productos cargados desde PHP:", state.products);
+        } else {
+            throw new Error("La respuesta no contiene una lista válida de productos");
+        }
+
+    } catch (error) {
+        console.error("No se pudieron cargar los productos desde PHP:", error);
+        // Si falla PHP, se conserva el catálogo que ya tenía state.products.
+    }
 }
