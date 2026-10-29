@@ -278,12 +278,20 @@ function loadCart() {
     state.cart = Array.isArray(saved) ? saved.map(normalizeCartItem).filter(Boolean) : [];
 }
 function saveCart() { setStoredValue(CONFIG.storageKeys.cart, state.cart); }
-function loadCurrentUser() {
-    const s = getStoredValue(CONFIG.storageKeys.session, null);
-    if (!s || !s.userId) { state.currentUser = null; return; }
-    const users = getStoredValue(CONFIG.storageKeys.users, []);
-    state.currentUser = Array.isArray(users) ? users.find(u => String(u.id) === String(s.userId)) || null : null;
+async function loadCurrentUser() {
+    try {
+        const resultado = await authRequest("me");
+
+        state.currentUser = resultado.usuario || null;
+
+    } catch (error) {
+        state.currentUser = null;
+        console.error("Error al recuperar la sesión:", error.message);
+    }
+
+    updateUserInterface();
 }
+
 function getSavedUsers() { const u = getStoredValue(CONFIG.storageKeys.users, []); return Array.isArray(u) ? u : []; }
 function saveUsers(u) { return setStoredValue(CONFIG.storageKeys.users, u); }
 function getSavedOrders() { const o = getStoredValue(CONFIG.storageKeys.orders, []); return Array.isArray(o) ? o : []; }
@@ -691,49 +699,123 @@ function switchAuthMode(mode) {
     if (pwd) pwd.autocomplete = isRegister ? "new-password" : "current-password";
 }
 
-function loginUser(email, password) {
-    const norm = normalizeText(email);
-    if (!norm || !password) { showNotification("Ingresa correo y contraseña.", "warning"); return false; }
-    const user = getSavedUsers().find(u => normalizeText(u.email) === norm);
-    if (!user || user.password !== password) { showNotification("Datos incorrectos.", "error"); return false; }
-    state.currentUser = user;
-    setStoredValue(CONFIG.storageKeys.session, { userId: user.id });
-    updateUserInterface();
-    renderRecommendations();
-    closeAllDialogs();
-    showNotification(`Bienvenido, ${user.name || "usuario"}.`, "success");
-    return true;
+// Enviar solicitudes de autenticación al servidor PHP
+async function authRequest(accion, datos = {}) {
+    const response = await fetch("api/auth.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+            accion: accion,
+            ...datos
+        })
+    });
+
+    const resultado = await response.json();
+
+    if (!response.ok || !resultado.ok) {
+        throw new Error(
+            resultado.mensaje || "No se pudo completar la solicitud."
+        );
+    }
+
+    return resultado;
 }
 
-function registerUser(data) {
+async function loginUser(email, password) {
+    const correo = String(email || "").trim();
+
+    if (!correo || !password) {
+        showNotification(
+            "Ingresa correo y contraseña.",
+            "warning"
+        );
+        return false;
+    }
+
+    try {
+        const resultado = await authRequest("login", {
+            correo: correo,
+            contrasena: password
+        });
+
+        // Guardar en memoria los datos del usuario autenticado
+        state.currentUser = resultado.usuario;
+
+        updateUserInterface();
+        renderRecommendations();
+        closeAllDialogs();
+
+        showNotification(
+            `Bienvenido, ${state.currentUser.name || "usuario"}.`,
+            "success"
+        );
+
+        return true;
+
+    } catch (error) {
+        showNotification(error.message, "error");
+        return false;
+    }
+}
+
+async function registerUser(data) {
     const name = String(data.name || "").trim();
     const email = String(data.email || "").trim();
     const password = String(data.password || "");
-    if (!name || !email || !password) { showNotification("Completa los campos obligatorios.", "warning"); return false; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showNotification("Correo inválido.", "warning"); return false; }
-    if (password.length < 6) { showNotification("La contraseña debe tener al menos 6 caracteres.", "warning"); return false; }
-    const users = getSavedUsers();
-    if (users.some(u => normalizeText(u.email) === normalizeText(email))) { showNotification("Ya existe una cuenta con ese correo.", "warning"); return false; }
-    const user = {
-        id: createId("user"), name, email, password, role: "cliente",
-        phone: data.phone || "", address: data.address || "", neighborhood: data.neighborhood || "",
-        createdAt: new Date().toISOString()
-    };
-    users.push(user);
-    if (!saveUsers(users)) { showNotification("No se pudo guardar la cuenta.", "error"); return false; }
-    showNotification("Cuenta creada. Ahora inicia sesión.", "success");
-    return true;
+
+    if (!name || !email || !password) {
+        showNotification("Completa los campos obligatorios.", "warning");
+        return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showNotification("Correo inválido.", "warning");
+        return false;
+    }
+
+    if (password.length < 6) {
+        showNotification("La contraseña debe tener al menos 6 caracteres.", "warning");
+        return false;
+    }
+
+    try {
+        await authRequest("registro", {
+            nombre: name,
+            correo: email,
+            contrasena: password,
+            telefono: data.phone || "",
+            direccion: data.address || "",
+            barrio: data.neighborhood || ""
+        });
+
+        showNotification("Cuenta creada. Ahora inicia sesión.", "success");
+        return true;
+
+    } catch (error) {
+        showNotification(error.message, "error");
+        return false;
+    }
 }
 
-function logout() {
-    removeStoredValue(CONFIG.storageKeys.session);
-    state.currentUser = null;
-    updateUserInterface();
-    renderRecommendations();
-    closeAllDialogs();
-    showNotification("Sesión cerrada.", "success");
-}
+async function logout() {
+    try {
+        await authRequest("logout");
 
+        state.currentUser = null;
+        updateUserInterface();
+        renderRecommendations();
+        closeAllDialogs();
+
+        showNotification("Sesión cerrada.", "success");
+
+    } catch (error) {
+        showNotification(error.message, "error");
+    }
+}
 
 /* =====================================================
    PERFIL
@@ -1392,28 +1474,36 @@ function handleDocumentChange(event) {
     else if (t.id === "sort-filter") { state.sortBy = t.value; state.isCatalogExpanded = false; renderProducts(); }
 }
 
-function handleDocumentSubmit(event) {
+async function handleDocumentSubmit(event) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
 
-    if (form.id === "auth-form") {
-        event.preventDefault();
-        const fd = new FormData(form);
-        const mode = $(".auth-tab.active")?.dataset.authMode || "login";
-        if (mode === "login") {
-            loginUser(fd.get("email"), fd.get("password"));
-        } else {
-            if (registerUser({
-                name: fd.get("name"), email: fd.get("email"),
-                password: fd.get("password"), phone: fd.get("phone"),
-                address: fd.get("address"), neighborhood: fd.get("neighborhood")
-            })) {
-                switchAuthMode("login");
-                form.reset();
-            }
+if (form.id === "auth-form") {
+    event.preventDefault();
+
+    const fd = new FormData(form);
+    const mode = $(".auth-tab.active")?.dataset.authMode || "login";
+
+    if (mode === "login") {
+        await loginUser(fd.get("email"), fd.get("password"));
+    } else {
+        const registroExitoso = await registerUser({
+            name: fd.get("name"),
+            email: fd.get("email"),
+            password: fd.get("password"),
+            phone: fd.get("phone"),
+            address: fd.get("address"),
+            neighborhood: fd.get("neighborhood")
+        });
+
+        if (registroExitoso) {
+            switchAuthMode("login");
+            form.reset();
         }
-        return;
     }
+
+    return;
+}
 
     if (form.id === "checkout-form") { handleCheckoutSubmit(event); return; }
 
@@ -1464,9 +1554,9 @@ function handleGlobalKeydown(event) {
 
 async function initializeApp() {
     await loadProductsFromAPI();
-    
+
     loadCart();
-    loadCurrentUser();
+    await loadCurrentUser();
 
     document.addEventListener("click", handleDocumentClick);
     document.addEventListener("input", handleDocumentInput);
