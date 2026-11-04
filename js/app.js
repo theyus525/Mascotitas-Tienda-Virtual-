@@ -879,20 +879,64 @@ function renderPets() {
     `).join("");
 }
 
-function renderOrderHistory() {
+
+async function renderOrderHistory() {
     const box = $("#order-history");
     if (!box) return;
-    if (!isLoggedIn()) { box.innerHTML = `<p class="muted-text">Inicia sesión para ver tus pedidos.</p>`; return; }
-    const orders = getSavedOrders().filter(o => o.userId === state.currentUser.id);
-    if (orders.length === 0) { box.innerHTML = `<p class="muted-text">Aún no tienes pedidos registrados.</p>`; return; }
-    box.innerHTML = orders.map(o => `
-        <div class="order-history-card">
-            <h4>Pedido ${escapeHTML(o.id)}</h4>
-            <p><strong>Fecha:</strong> ${new Date(o.createdAt).toLocaleString("es-CO")}</p>
-            <p><strong>Total:</strong> ${formatCurrency(o.total)}</p>
-            <p><strong>Estado:</strong> ${escapeHTML(o.status)}</p>
-        </div>
-    `).join("");
+
+    if (!isLoggedIn()) {
+        box.innerHTML = `<p class="muted-text">Inicia sesión para ver tus pedidos.</p>`;
+        return;
+    }
+
+    // Mostrar un mensaje mientras PHP consulta la base de datos.
+    box.innerHTML = `<p class="muted-text">Cargando tus pedidos...</p>`;
+
+    try {
+        const response = await fetch("api/mis_pedidos.php", {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const resultado = await response.json();
+
+        if (!response.ok || !resultado.ok) {
+            throw new Error(resultado.mensaje || "No se pudieron cargar tus pedidos.");
+        }
+
+        const orders = resultado.pedidos || [];
+
+        if (orders.length === 0) {
+            box.innerHTML = `<p class="muted-text">Aún no tienes pedidos registrados.</p>`;
+            return;
+        }
+
+        box.innerHTML = orders.map(o => `
+            <div class="order-history-card">
+                <h4>Pedido #${escapeHTML(o.id)}</h4>
+                <p><strong>Fecha:</strong> ${new Date(o.createdAt).toLocaleString("es-CO")}</p>
+                <p><strong>Total:</strong> ${formatCurrency(o.total)}</p>
+                <p><strong>Estado:</strong> ${escapeHTML(o.status)}</p>
+                <p><strong>Productos:</strong></p>
+                <ul>
+                    ${o.items.map(item => `
+                        <li>
+                            ${escapeHTML(item.name)} -
+                            ${item.quantity} unidad(es)
+                        </li>
+                    `).join("")}
+                </ul>
+            </div>
+        `).join("");
+
+    } catch (error) {
+        console.error("Error al cargar el historial:", error);
+        box.innerHTML = `<p class="muted-text">No fue posible cargar tus pedidos. Inténtalo nuevamente.</p>`;
+    }
 }
 
 
@@ -1047,43 +1091,86 @@ function renderCheckoutSummary() {
     $("#checkout-total").textContent = formatCurrency(getCartSubtotal());
 }
 
-function handleCheckoutSubmit(event) {
-    event.preventDefault();
-    if (!isLoggedIn()) { showNotification("Inicia sesión.", "warning"); return; }
-    const entries = getCartProductEntries();
-    if (entries.length === 0) { showNotification("Carrito vacío.", "warning"); return; }
 
+async function handleCheckoutSubmit(event) {
+
+    event.preventDefault();
+
+    // 1. Comprobar que el usuario haya iniciado sesión.
+    if (!isLoggedIn()) {
+        showNotification("Inicia sesión.", "warning");
+        return;
+    }
+
+    // 2. Obtener los productos del carrito.
+    const entries = getCartProductEntries();
+
+    if (entries.length === 0) {
+        showNotification("Carrito vacío.", "warning");
+        return;
+    }
+
+    // 3. Obtener los datos del formulario.
     const form = event.target;
     const fd = new FormData(form);
-    const order = {
-        id: createId("order"),
-        userId: state.currentUser.id,
-        customerName: fd.get("name") || state.currentUser.name,
-        customerEmail: fd.get("email") || state.currentUser.email,
-        phone: fd.get("phone") || "",
-        deliveryType: fd.get("deliveryType") || "domicilio",
-        address: fd.get("address") || "",
-        neighborhood: fd.get("neighborhood") || "",
-        distance: fd.get("distance") || "",
-        payment: fd.get("payment") || "contraentrega",
-        notes: fd.get("notes") || "",
+
+    // 4. Preparar los datos que recibirá PHP.
+    const datosPedido = {
+        nombre: fd.get("name") || state.currentUser.name,
+        correo: fd.get("email") || state.currentUser.email,
+        telefono: fd.get("phone") || state.currentUser.phone || "",
+        tipo_entrega: fd.get("deliveryType") || "domicilio",
+        direccion: fd.get("address") || "",
+        barrio: fd.get("neighborhood") || "",
+        distancia_km: fd.get("distance") || "",
+        metodo_pago: fd.get("payment") || "contraentrega",
+        notas: fd.get("notes") || "",
+
         items: entries.map(e => ({
-            productId: e.product.id, name: e.product.name,
-            unitPrice: e.product.price, quantity: e.quantity, subtotal: e.subtotal
-        })),
-        subtotal: getCartSubtotal(), shipping: 0, total: getCartSubtotal(),
-        status: "pendiente", createdAt: new Date().toISOString()
+            producto_id: e.product.id,
+            cantidad: e.quantity
+        }))
     };
 
-    const orders = getSavedOrders();
-    orders.push(order);
-    if (!saveOrders(orders)) { showNotification("No se pudo guardar el pedido.", "error"); return; }
+    // 5. Enviar el pedido al servidor PHP.
+    try {
+        const response = await fetch("api/pedidos.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify(datosPedido)
+        });
 
-    renderReceipt(order);
-    closeDialog($("#checkout-dialog"));
-    clearCart();
-    openDialog($("#receipt-dialog"));
-    showNotification(`Pedido ${order.id} registrado.`, "success");
+        const resultado = await response.json();
+
+        // 6. Comprobar si PHP guardó correctamente la compra.
+        if (!response.ok || !resultado.ok) {
+            throw new Error(
+                resultado.mensaje || "No se pudo registrar el pedido."
+            );
+        }
+
+        // 7. Obtener el pedido confirmado por PHP.
+        const order = resultado.pedido;
+
+        // 8. Mostrar el recibo y limpiar el carrito.
+        renderReceipt(order);
+        closeDialog($("#checkout-dialog"));
+        clearCart();
+        openDialog($("#receipt-dialog"));
+
+        showNotification(
+            `Pedido #${order.id} registrado correctamente.`,
+            "success"
+        );
+
+    } catch (error) {
+        console.error("Error al registrar el pedido:", error);
+        showNotification(error.message, "error");
+    }
 }
 
 function renderReceipt(order) {
@@ -1505,7 +1592,10 @@ if (form.id === "auth-form") {
     return;
 }
 
-    if (form.id === "checkout-form") { handleCheckoutSubmit(event); return; }
+    if (form.id === "checkout-form") {
+    await handleCheckoutSubmit(event);
+    return;
+}
 
     if (form.id === "profile-form") {
         event.preventDefault();
