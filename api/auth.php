@@ -14,6 +14,7 @@ if ($accion === 'registro') {
     $telefono = trim((string)($data['telefono'] ?? ''));
     $direccion = trim((string)($data['direccion'] ?? ''));
     $barrio = trim((string)($data['barrio'] ?? ''));
+    $foto = null;
 
     if ($nombre === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($password) < 6) {
         responder(['ok' => false, 'mensaje' => 'Revisa nombre, correo y contraseña (mínimo 6 caracteres).'], 422);
@@ -31,18 +32,24 @@ if ($accion === 'registro') {
 if ($accion === 'login') {
     $correo = mb_strtolower(trim((string)($data['correo'] ?? '')));
     $password = (string)($data['contrasena'] ?? '');
-    $stmt = $pdo->prepare('SELECT id,nombre,correo,contrasena_hash,telefono,direccion,barrio,rol FROM usuarios WHERE correo = ? AND estado = 1 LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id,nombre,correo,contrasena_hash,telefono,direccion,barrio,rol,foto FROM usuarios WHERE correo = ? AND estado = 1 LIMIT 1');
     $stmt->execute([$correo]);
     $u = $stmt->fetch();
     if (!$u || !password_verify($password, $u['contrasena_hash'])) {
         responder(['ok' => false, 'mensaje' => 'Correo o contraseña incorrectos.'], 401);
     }
+    
     session_regenerate_id(true);
     $_SESSION['usuario'] = [
-        'id' => (int)$u['id'], 'name' => $u['nombre'], 'email' => $u['correo'],
-        'phone' => $u['telefono'] ?? '', 'address' => $u['direccion'] ?? '',
-        'neighborhood' => $u['barrio'] ?? '', 'role' => $u['rol']
-    ];
+    'id' => (int)$u['id'],
+    'name' => $u['nombre'],
+    'email' => $u['correo'],
+    'phone' => $u['telefono'] ?? '',
+    'address' => $u['direccion'] ?? '',
+    'neighborhood' => $u['barrio'] ?? '',
+    'role' => $u['rol'],
+    'photo' => $u['foto'] ?? ''
+];
     responder(['ok' => true, 'usuario' => $_SESSION['usuario']]);
 }
 

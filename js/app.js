@@ -16,6 +16,12 @@ const CONFIG = {
     }
 };
 
+// RUTAS DE IMÁGENES
+const IMAGE_PATHS = {
+    usuarios: "uploads/usuarios/",
+    productos: "uploads/productos/",
+    mascotas: "uploads/mascotas/"
+};
 
 //CATÁLOGO
 
@@ -395,7 +401,7 @@ function setCategory(category) {
 
 function getProductImageMarkup(p) {
     if (p.image) {
-        return `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" class="product-image" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="product-emoji-fallback" hidden>${escapeHTML(p.emoji || "🐾")}</span>`;
+        return `<img src="${escapeHTML(IMAGE_PATHS.productos + p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" class="product-image" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="product-emoji-fallback" hidden>${escapeHTML(p.emoji || "🐾")}</span>`;
     }
     return `<span class="product-emoji" aria-hidden="true">${escapeHTML(p.emoji || "🐾")}</span>`;
 }
@@ -571,7 +577,7 @@ function renderCartItems() {
         el.dataset.productId = String(product.id);
         el.innerHTML = `
             <div class="cart-item-image">
-                ${product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:2.4rem;">${escapeHTML(product.emoji || "🐾")}</span>`}
+                ${product.image ? `<img src="${escapeHTML(IMAGE_PATHS.productos + p.image)}" alt="${escapeHTML(product.name)}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:2.4rem;">${escapeHTML(product.emoji || "🐾")}</span>`}
             </div>
             <div class="cart-item-info">
                 <h3>${escapeHTML(product.name)}</h3>
@@ -665,11 +671,33 @@ function openProductDetails(productId) {
 
 function isLoggedIn() { return Boolean(state.currentUser); }
 
+
 function updateUserInterface() {
     const logged = isLoggedIn();
     const btn = $("#account-button");
-    if (btn) btn.title = logged ? (state.currentUser.name || "Mi cuenta") : "Mi cuenta";
+    const icon = $("#account-icon");
+
+    if (btn) {
+        btn.title = logged
+            ? (state.currentUser.name || "Mi cuenta")
+            : "Mi cuenta";
+    }
+
+    if (icon) {
+        if (logged && state.currentUser.photo) {
+            icon.innerHTML = `
+                <img
+                    src="${escapeHTML(state.currentUser.photo)}"
+                    alt="Foto de perfil"
+                    class="account-profile-photo"
+                >
+            `;
+        } else {
+            icon.textContent = "👤";
+        }
+    }
 }
+
 
 function openAuthDialog(mode = "login") {
     const dlg = $("#auth-dialog");
@@ -822,17 +850,32 @@ async function logout() {
 ===================================================== */
 
 function openProfileDialog() {
-    if (!isLoggedIn()) { openAuthDialog("login"); return; }
+    if (!isLoggedIn()) {
+        openAuthDialog("login");
+        return;
+    }
+
     const dlg = $("#profile-dialog");
     if (!dlg) return;
+
     const u = state.currentUser;
+
+    // Mostrar la fotografía del usuario
+    const avatar = $("#profile-avatar");
+
+    if (avatar) {
+        avatar.src = u.photo || "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+    }
+
     $("#profile-display-name").textContent = u.name || "Mi cuenta";
     $("#profile-display-email").textContent = u.email || "";
+
     $("#profile-name").value = u.name || "";
     $("#profile-email").value = u.email || "";
     $("#profile-phone").value = u.phone || "";
     $("#profile-address").value = u.address || "";
     $("#profile-neighborhood").value = u.neighborhood || "";
+
     openDialog(dlg);
     switchProfileTab("details");
     renderRecommendations();
@@ -1059,13 +1102,28 @@ function renderRecommendations() {
 ===================================================== */
 
 function openCheckoutDialog() {
-    if (state.cart.length === 0) { showNotification("Tu carrito está vacío.", "warning"); return; }
-    if (!isLoggedIn()) { showNotification("Inicia sesión para continuar.", "warning"); openAuthDialog("login"); return; }
-    closeAllDialogs();
+    if (state.cart.length === 0) {
+        showNotification("Tu carrito está vacío.", "warning");
+        return;
+    }
+
+    if (!isLoggedIn()) {
+        showNotification("Inicia sesión para continuar.", "warning");
+        openAuthDialog("login");
+        return;
+    }
+
+   closeAllDialogs();
+
     const dlg = $("#checkout-dialog");
-    if (!dlg) return;
+
+    if (!dlg) {
+        console.error("No se encontró el diálogo de compra: #checkout-dialog");
+        return;
+    }
 
     const u = state.currentUser;
+
     $("#checkout-name").value = u.name || "";
     $("#checkout-email").value = u.email || "";
     $("#checkout-phone").value = u.phone || "";
@@ -1562,6 +1620,7 @@ function handleDocumentChange(event) {
 }
 
 async function handleDocumentSubmit(event) {
+    console.log("MANEJADOR ORIGINAL DETECTADO:", event.target.id);
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
 
@@ -1597,20 +1656,51 @@ if (form.id === "auth-form") {
     return;
 }
 
-    if (form.id === "profile-form") {
-        event.preventDefault();
-        const fd = new FormData(form);
-        const users = getSavedUsers();
-        const idx = users.findIndex(u => u.id === state.currentUser.id);
-        if (idx >= 0) {
-            users[idx] = { ...users[idx], name: fd.get("name"), email: fd.get("email"), phone: fd.get("phone"), address: fd.get("address"), neighborhood: fd.get("neighborhood") };
-            saveUsers(users);
-            state.currentUser = users[idx];
-            showNotification("Datos actualizados.", "success");
-            openProfileDialog();
+if (form.id === "profile-form") {
+    event.preventDefault();
+
+    console.log("Se ejecutó el formulario de perfil");
+
+    const fd = new FormData(form);
+
+    console.log("Fotografía seleccionada:", fd.get("photo"));
+
+    try {
+        const response = await fetch("api/perfil.php", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Accept": "application/json"
+            },
+            body: fd
+        });
+
+        const resultado = await response.json();
+
+        if (!response.ok || !resultado.ok) {
+            throw new Error(
+                resultado.mensaje || "No se pudo actualizar el perfil."
+            );
         }
-        return;
+
+        // Actualizar los datos del usuario en JavaScript.
+        state.currentUser = resultado.usuario;
+
+        updateUserInterface();
+        openProfileDialog();
+
+        showNotification(
+            resultado.mensaje || "Perfil actualizado correctamente.",
+            "success"
+        );
+
+    } catch (error) {
+        console.error("Error al actualizar el perfil:", error);
+        showNotification(error.message, "error");
     }
+
+    return;
+}
 
     if (form.id === "pet-form") {
         event.preventDefault();
