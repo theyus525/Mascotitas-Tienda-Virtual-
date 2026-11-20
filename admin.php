@@ -38,16 +38,20 @@ header('Content-Type: text/html; charset=utf-8');
                 <small>Panel administrativo</small>
             </header>
 
-            <nav class="admin-nav">
-                <button class="admin-nav-link active"
-                        data-section="productos">
-                    📦 Productos
-                </button>
+            <button class="admin-nav-link active"
+                    data-section="productos">
+                📦 Productos
+            </button>
 
-                <button class="admin-nav-link"
-                        data-section="categorias">
-                    🗂️ Categorías
-                </button>
+            <button class="admin-nav-link"
+                    data-section="categorias">
+                🏷️ Categorías
+            </button>
+
+            <button class="admin-nav-link"
+                    data-section="pedidos">
+                 🛒 Pedidos
+            </button>
 
                 <a href="index.html" class="admin-nav-link">
                     🏠 Volver a la tienda
@@ -204,9 +208,17 @@ header('Content-Type: text/html; charset=utf-8');
                      class="admin-section"
                      hidden>
 
-                <header class="admin-section-heading">
-                    <h2>Categorías</h2>
-                    <p>Consulta las categorías de tus productos.</p>
+               <header class="admin-section-heading">
+                   <section>
+                       <h2>Categorías</h2>
+                       <p>Administra las categorías de tus productos.</p>
+                    </section>
+
+                    <button type="button"
+                            id="add-category-button"
+                            class="admin-primary-btn">
+                        Agregar categoría
+                    </button>
                 </header>
 
                 <section id="admin-categories-list"
@@ -216,7 +228,127 @@ header('Content-Type: text/html; charset=utf-8');
 
             </section>
 
-        </main>
+<!-- FORMULARIO PARA AGREGAR Y EDITAR CATEGORÍAS -->
+<dialog id="category-dialog" class="admin-dialog">
+
+    <form id="category-form">
+
+        <input type="hidden" id="category-id" name="id">
+
+        <header class="admin-dialog-header">
+            <h2 id="category-dialog-title">Agregar categoría</h2>
+
+            <button type="button"
+                    id="close-category-dialog"
+                    aria-label="Cerrar formulario">
+                ✕
+            </button>
+        </header>
+
+        <label for="category-name">Nombre de la categoría</label>
+        <input type="text"
+               id="category-name"
+               name="nombre"
+               maxlength="100"
+               required>
+
+        <footer class="admin-dialog-actions">
+
+            <button type="button" id="cancel-category">
+                Cancelar
+            </button>
+
+            <button type="submit" class="admin-primary-btn">
+                Guardar categoría
+            </button>
+
+        </footer>
+
+    </form>
+
+
+</dialog>
+
+<!-- SECCIÓN DE PEDIDOS -->
+<section id="section-pedidos" class="admin-section" hidden>
+
+    <header class="admin-section-heading">
+        <section>
+            <h2>Pedidos</h2>
+            <p>Consulta y administra los pedidos de tus clientes.</p>
+        </section>
+    </header>
+
+    <section class="admin-table-container">
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Entrega</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="admin-orders-list">
+                <tr>
+                    <td colspan="7">Cargando pedidos...</td>
+                </tr>
+            </tbody>
+        </table>
+
+<!-- Ventana para consultar los detalles de un pedido -->
+<dialog id="order-dialog" class="admin-dialog">
+
+    <header class="admin-dialog-header">
+        <h2>Detalles del pedido</h2>
+
+        <button type="button"
+                id="close-order-dialog"
+                aria-label="Cerrar detalles">
+            ✕
+        </button>
+    </header>
+
+    <section id="order-details">
+        Selecciona un pedido para consultar sus detalles.
+    </section>
+
+<div class="order-status-controls">
+    <label for="order-status">Cambiar estado del pedido:</label>
+
+    <select id="order-status">
+        <option value="pendiente">Pendiente</option>
+        <option value="confirmado">Confirmado</option>
+        <option value="preparando">Preparando</option>
+        <option value="enviado">Enviado</option>
+        <option value="entregado">Entregado</option>
+        <option value="cancelado">Cancelado</option>
+    </select>
+
+    <button type="button" id="save-order-status">
+        Guardar estado
+    </button>
+
+</div>
+
+    <footer class="admin-dialog-actions">
+        <button type="button" id="cancel-order-dialog">
+            Cerrar
+        </button>
+    </footer>
+
+</dialog>
+
+    </section>
+
+</section>
+
+</main>
 
     </div>
 

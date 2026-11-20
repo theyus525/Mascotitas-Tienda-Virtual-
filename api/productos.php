@@ -13,6 +13,14 @@ $sql = "SELECT p.id, p.nombre, p.descripcion, p.detalles, p.precio, p.stock,
         ORDER BY p.id ASC";
 
 $rows = $pdo->query($sql)->fetchAll();
+
+// Obtener las categorías activas para el filtro de la tienda.
+$sqlCategorias = "SELECT id, nombre, slug
+                  FROM categorias
+                  WHERE estado = 1
+                  ORDER BY nombre ASC";
+
+$categorias = $pdo->query($sqlCategorias)->fetchAll();
 $products = array_map(static function (array $p): array {
     return [
         'id' => (int)$p['id'],
@@ -29,4 +37,8 @@ $products = array_map(static function (array $p): array {
     ];
 }, $rows);
 
-responder(['ok' => true, 'productos' => $products]);
+responder([
+    'ok' => true,
+    'productos' => $products,
+    'categorias' => $categorias
+]);

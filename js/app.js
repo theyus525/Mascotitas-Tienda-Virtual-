@@ -179,7 +179,21 @@ const HTML_CATEGORY_MAP = {
     "otras mascotas": "otras-mascotas", "otros": "otros"
 };
 
-function getCategoryLabel(c) { return CATEGORY_LABELS[c] || "Productos"; }
+function getCategoryLabel(c) {
+    // Buscar primero el nombre de la categoría que viene de MySQL.
+    const category = state.categories.find(
+        item => item.slug === c
+    );
+
+    // Si existe en MySQL, utilizar su nombre.
+    if (category) {
+        return category.nombre;
+    }
+
+    // Si no, conservar las etiquetas anteriores.
+    return CATEGORY_LABELS[c] || "Productos";
+}
+
 function getCategoryEmoji(c) { return CATEGORY_EMOJIS[c] || "🐾"; }
 
 function getProductPet(category, index) {
@@ -256,6 +270,7 @@ function debounce(cb, d = 250) { let t; return function (...a) { clearTimeout(t)
 
 const state = {
     products: [...PRODUCT_CATALOG],
+    categories: [],
     cart: [],
     currentCategory: "todos",
     currentPet: "todos",
@@ -336,6 +351,41 @@ function showNotification(message, type = "info", duration = 3200) {
 /* =====================================================
    FILTROS
 ===================================================== */
+
+function renderCategoryFilter() {
+    const select = $("#category-filter");
+
+    if (!select) return;
+
+    // Conservar la categoría seleccionada.
+    const selectedCategory = state.currentCategory;
+
+    // Limpiar las opciones anteriores.
+    select.innerHTML = `
+        <option value="todos">Todas las categorías</option>
+    `;
+
+    // Agregar las categorías activas recibidas desde PHP.
+    state.categories.forEach(category => {
+        const option = document.createElement("option");
+
+        option.value = category.slug;
+        option.textContent = category.nombre;
+
+        select.appendChild(option);
+    });
+
+    // Restaurar la selección si todavía existe.
+    const categoryExists = [...select.options].some(
+        option => option.value === selectedCategory
+    );
+
+    select.value = categoryExists ? selectedCategory : "todos";
+
+    if (!categoryExists) {
+        state.currentCategory = "todos";
+    }
+}
 
 function getFilteredProducts() {
     let result = [...state.products];
@@ -1783,7 +1833,12 @@ async function loadProductsFromAPI() {
         // Comprobar que la API devolvió la lista esperada
         if (data.ok && Array.isArray(data.productos)) {
             state.products = data.productos;
+            state.categories = data.categorias || [];
+
+            renderCategoryFilter();
+
             console.log("Productos cargados desde PHP:", state.products);
+            console.log("Categorías cargadas desde PHP:", state.categories);
         } else {
             throw new Error("La respuesta no contiene una lista válida de productos");
         }

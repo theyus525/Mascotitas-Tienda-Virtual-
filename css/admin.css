@@ -314,3 +314,23 @@ body {
 .admin-toggle-btn:hover {
     background: #ca8535;
 }
+.admin-delete-btn {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 6px;
+    background: #c94c4c;
+    color: white;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.admin-delete-btn:hover {
+    background: #a83232;
+}
+
+.admin-category-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
