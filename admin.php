@@ -32,55 +32,77 @@ header('Content-Type: text/html; charset=utf-8');
         <!-- Menú lateral -->
         <aside class="admin-sidebar">
 
-            <header class="admin-brand">
-                <span class="admin-brand-icon">🐾</span>
-                <h2>Mascotitas</h2>
-                <small>Panel administrativo</small>
-            </header>
+            
+<header class="admin-brand">
+    <span class="admin-brand-icon">🐾</span>
 
-            <button class="admin-nav-link active"
-                    data-section="productos">
-                📦 Productos
-            </button>
+    <section>
+        <h2>Mascotitas</h2>
+        <small>Panel administrativo</small>
+    </section>
+</header>
 
-            <button class="admin-nav-link"
-                    data-section="categorias">
-                🏷️ Categorías
-            </button>
+<nav class="admin-nav">
 
-            <button class="admin-nav-link"
-                    data-section="pedidos">
-                 🛒 Pedidos
-            </button>
+    <button class="admin-nav-link active"
+            data-section="productos">
+        📦 Productos
+    </button>
 
-                <a href="index.html" class="admin-nav-link">
-                    🏠 Volver a la tienda
-                </a>
-            </nav>
+    <button class="admin-nav-link"
+            data-section="categorias">
+        🏷️ Categorías
+    </button>
 
-            <footer class="admin-sidebar-footer">
-                <span>Administrador</span>
-                <button type="button" id="admin-logout">
-                    Cerrar sesión
-                </button>
-            </footer>
+    <button class="admin-nav-link"
+            data-section="pedidos">
+        🛒 Pedidos
+    </button>
 
-        </aside>
+    <a href="index.html" class="admin-nav-link">
+        🏠 Volver a la tienda
+    </a>
 
+</nav>
+
+<footer class="admin-sidebar-footer">
+    <span>Administrador</span>
+
+    <button type="button" id="admin-logout">
+        Cerrar sesión
+    </button>
+</footer>
+
+</aside>
+
+<main class="admin-main">
+
+    <header class="admin-header">
+        <section>
+            <h1>Panel de administración</h1>
+            <p>Gestiona tu tienda Mascotitas Pet Shop.</p>
+        </section>
+
+        <span class="admin-status">● Panel activo</span>
+    </header>
     
 <!-- Sección de productos -->
 <section id="section-productos" class="admin-section">
 
-    <header class="admin-section-heading">
+<header class="admin-section-heading">
+
+    <section>
         <h2>Productos</h2>
         <p>Administra el catálogo de Mascotitas.</p>
+    </section>
 
-        <button type="button"
-                id="btn-new-product"
-                class="admin-primary-btn">
-            + Agregar producto
-        </button>
-    </header>
+    <button type="button"
+            id="btn-new-product"
+            class="admin-primary-btn">
+        + Agregar producto
+    </button>
+
+</header>
 
     <section class="admin-stats">
 
