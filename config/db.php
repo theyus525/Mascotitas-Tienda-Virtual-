@@ -8,22 +8,46 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-$host = 'localhost';
-$db   = 'mascotitas pet shop';
-$user = 'root';
-$pass = ''; // En XAMPP local suele estar vacío. Si configuraste contraseña, cámbiala.
+// Detectar si estamos trabajando en XAMPP local.
+$esLocal = in_array($_SERVER['HTTP_HOST'] ?? '', [
+    'localhost',
+    '127.0.0.1'
+], true);
+
+if ($esLocal) {
+    // Base de datos local para pruebas.
+    $host = 'localhost';
+    $db   = 'mascotitas pet shop';
+    $user = 'root';
+    $pass = '';
+    $puerto = 3306;
+    $sslCa = null;
+} else {
+    // Base de datos remota TiDB Cloud.
+    $host = 'gateway01.sa-east-1.prod.aws.tidbcloud.com';
+    $db   = 'mascotitas';
+    $user = '2UPcZxa5ifn6J3a.root';
+    $pass = getenv('TIDB_PASSWORD') ?: '';
+    $puerto = 4000;
+    $sslCa = __DIR__ . '/../certs/isrgrootx1.pem';
+}
 
 try {
-    $pdo = new PDO(
-        "mysql:host={$host};dbname={$db};charset=utf8mb4",
-        $user,
-        $pass,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
+    $dsn = "mysql:host={$host};port={$puerto};dbname={$db};charset=utf8mb4";
+
+    $opcionesPDO = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+];
+
+     // Activar SSL solamente para TiDB Cloud.
+    if (!$esLocal) {
+        $opcionesPDO[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+        $opcionesPDO[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+
+    $pdo = new PDO($dsn, $user, $pass, $opcionesPDO);
 
 } catch (PDOException $e) {
     http_response_code(500);
