@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
+// La sesión se iniciará después de establecer la conexión PDO.
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -48,6 +46,18 @@ try {
     }
 
     $pdo = new PDO($dsn, $user, $pass, $opcionesPDO);
+
+    // Configurar sesiones según el entorno.
+if (!$esLocal) {
+    require_once __DIR__ . '/sesiones.php';
+
+    $sesionHandler = new SesionesTiDB($pdo);
+    session_set_save_handler($sesionHandler, true);
+}
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 } catch (PDOException $e) {
     http_response_code(500);
