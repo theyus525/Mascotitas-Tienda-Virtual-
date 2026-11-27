@@ -1,7 +1,11 @@
+
 <?php
+
+use Cloudinary\Cloudinary;
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/admin_guard.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     responder([
@@ -59,6 +63,12 @@ if (!in_array($mascota, $mascotasPermitidas, true)) {
     ], 422);
 }
 
+// Variables para controlar la nueva imagen.
+$nuevaUrlImagen = null;
+$nuevoPublicId = null;
+$cloudinary = null;
+$nuevaImagenLocal = null;
+
 try {
     // Buscar el producto actual.
     $consulta = $pdo->prepare(
@@ -89,7 +99,6 @@ try {
 
     // Conservar la imagen actual si no se selecciona otra.
     $nombreImagen = $productoActual['imagen'];
-    $nuevaRutaImagen = null;
 
     if (
         isset($_FILES['imagen']) &&
@@ -115,42 +124,58 @@ try {
         $tipo = $finfo->file($archivo['tmp_name']);
 
         $formatos = [
-            'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/webp' => 'webp'
+            'image/jpeg',
+            'image/png',
+            'image/webp'
         ];
 
-        if (!isset($formatos[$tipo])) {
+        if (!in_array($tipo, $formatos, true)) {
             responder([
                 'ok' => false,
                 'mensaje' => 'Solo se permiten imágenes JPG, PNG o WEBP.'
             ], 422);
         }
 
-        $directorio = __DIR__ . '/../uploads/productos/';
+        // Obtener las credenciales de Cloudinary.
+        $cloudName = getenv('CLOUDINARY_CLOUD_NAME');
+        $apiKey = getenv('CLOUDINARY_API_KEY');
+        $apiSecret = getenv('CLOUDINARY_API_SECRET');
 
-        if (!is_dir($directorio)) {
-            mkdir($directorio, 0755, true);
-        }
-
-        if (!is_writable($directorio)) {
+        if (!$cloudName || !$apiKey || !$apiSecret) {
             responder([
                 'ok' => false,
-                'mensaje' => 'No se puede guardar la imagen.'
+                'mensaje' => 'La configuración de almacenamiento de imágenes no está disponible.'
             ], 500);
         }
 
-        $nombreImagen = bin2hex(random_bytes(16))
-            . '.' . $formatos[$tipo];
+        // Subir la nueva imagen a Cloudinary.
+        $cloudinaryUrl = 'cloudinary://'
+            . rawurlencode($apiKey) . ':'
+            . rawurlencode($apiSecret) . '@'
+            . $cloudName;
 
-        $nuevaRutaImagen = $directorio . $nombreImagen;
+        $cloudinary = new Cloudinary($cloudinaryUrl);
 
-        if (!move_uploaded_file($archivo['tmp_name'], $nuevaRutaImagen)) {
+        $resultado = $cloudinary->uploadApi()->upload(
+            $archivo['tmp_name'],
+            [
+                'folder' => 'mascotitas/productos',
+                'resource_type' => 'image'
+            ]
+        );
+
+        $nuevaUrlImagen = $resultado['secure_url'] ?? null;
+        $nuevoPublicId = $resultado['public_id'] ?? null;
+
+        if (!$nuevaUrlImagen || !$nuevoPublicId) {
             responder([
                 'ok' => false,
-                'mensaje' => 'No fue posible guardar la nueva imagen.'
+                'mensaje' => 'Cloudinary no devolvió los datos de la imagen.'
             ], 500);
         }
+
+        // Guardar la URL en lugar del nombre local.
+        $nombreImagen = $nuevaUrlImagen;
     }
 
     // Actualizar el producto.
@@ -183,18 +208,55 @@ try {
         $id
     ]);
 
-    // Si se reemplazó la imagen, borrar la anterior.
+    // Si la actualización funcionó, intentar retirar la imagen anterior.
     $imagenAnterior = $productoActual['imagen'];
 
-    if (
-        $nuevaRutaImagen &&
-        $imagenAnterior &&
-        basename($imagenAnterior) === $imagenAnterior
-    ) {
-        $rutaAnterior = __DIR__ . '/../uploads/productos/' . $imagenAnterior;
+    if ($nuevoPublicId && $imagenAnterior) {
 
-        if (is_file($rutaAnterior)) {
-            unlink($rutaAnterior);
+        // Si la imagen anterior era de Cloudinary.
+        if (
+            str_contains($imagenAnterior, 'res.cloudinary.com/')
+        ) {
+            try {
+                $ruta = parse_url($imagenAnterior, PHP_URL_PATH);
+                $partes = explode('/upload/', $ruta, 2);
+
+                if (count($partes) === 2) {
+                    $parteArchivo = preg_replace(
+                        '/^v[0-9]+\//',
+                        '',
+                        $partes[1]
+                    );
+
+                    $publicIdAnterior = preg_replace(
+                        '/\.[^.\/]+$/',
+                        '',
+                        $parteArchivo
+                    );
+
+                    if ($publicIdAnterior !== '') {
+                        $cloudinary->uploadApi()->destroy(
+                            $publicIdAnterior
+                        );
+                    }
+                }
+            } catch (Throwable $errorImagen) {
+                error_log(
+                    'No se pudo eliminar la imagen anterior: '
+                    . $errorImagen->getMessage()
+                );
+            }
+        } else {
+            // Si era una imagen antigua guardada localmente.
+            if (basename($imagenAnterior) === $imagenAnterior) {
+                $rutaAnterior = __DIR__
+                    . '/../uploads/productos/'
+                    . $imagenAnterior;
+
+                if (is_file($rutaAnterior)) {
+                    unlink($rutaAnterior);
+                }
+            }
         }
     }
 
@@ -203,10 +265,22 @@ try {
         'mensaje' => 'Producto actualizado correctamente.'
     ]);
 
-} catch (PDOException $e) {
+} catch (Throwable $e) {
 
-    if (!empty($nuevaRutaImagen) && is_file($nuevaRutaImagen)) {
-        unlink($nuevaRutaImagen);
+    error_log(
+        'Error al actualizar producto: ' . $e->getMessage()
+    );
+
+    // Si falla la actualización, intentar eliminar la imagen nueva.
+    if ($nuevoPublicId && $cloudinary) {
+        try {
+            $cloudinary->uploadApi()->destroy($nuevoPublicId);
+        } catch (Throwable $errorImagen) {
+            error_log(
+                'No se pudo eliminar la nueva imagen: '
+                . $errorImagen->getMessage()
+            );
+        }
     }
 
     responder([

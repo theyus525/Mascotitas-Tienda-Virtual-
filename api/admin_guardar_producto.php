@@ -1,7 +1,10 @@
 <?php
 
+use Cloudinary\Cloudinary;
+
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/admin_guard.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 // Solo se permite recibir información mediante POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -21,6 +24,7 @@ $categoriaId = filter_var(
 $descripcion = trim($_POST['descripcion'] ?? '');
 $detalles = trim($_POST['detalles'] ?? '');
 $precio = $_POST['precio'] ?? '';
+
 $stock = filter_var(
     $_POST['stock'] ?? null,
     FILTER_VALIDATE_INT
@@ -86,8 +90,8 @@ if (!in_array($mascota, $mascotasPermitidas, true)) {
 }
 
 // Preparar la imagen. Es opcional.
-$nombreImagen = null;
-$rutaImagen = null;
+$urlImagen = null;
+$publicIdImagen = null;
 
 if (
     isset($_FILES['imagen']) &&
@@ -115,45 +119,68 @@ if (
     $tipoArchivo = $finfo->file($archivo['tmp_name']);
 
     $tiposPermitidos = [
-        'image/jpeg' => 'jpg',
-        'image/png' => 'png',
-        'image/webp' => 'webp'
+        'image/jpeg',
+        'image/png',
+        'image/webp'
     ];
 
-    if (!isset($tiposPermitidos[$tipoArchivo])) {
+    if (!in_array($tipoArchivo, $tiposPermitidos, true)) {
         responder([
             'ok' => false,
             'mensaje' => 'Solo se permiten imágenes JPG, PNG o WEBP.'
         ], 422);
     }
 
-    $directorio = __DIR__ . '/../uploads/productos/';
+    // Obtener las credenciales de Cloudinary.
+    $cloudName = getenv('CLOUDINARY_CLOUD_NAME');
+    $apiKey = getenv('CLOUDINARY_API_KEY');
+    $apiSecret = getenv('CLOUDINARY_API_SECRET');
 
-    if (!is_dir($directorio)) {
-        mkdir($directorio, 0755, true);
-    }
-
-    if (!is_writable($directorio)) {
+    if (!$cloudName || !$apiKey || !$apiSecret) {
         responder([
             'ok' => false,
-            'mensaje' => 'No se puede guardar la imagen.'
+            'mensaje' => 'La configuración de almacenamiento de imágenes no está disponible.'
         ], 500);
     }
 
-    $nombreImagen = bin2hex(random_bytes(16))
-        . '.' . $tiposPermitidos[$tipoArchivo];
+    // Subir la imagen a Cloudinary.
+    try {
+        $cloudinaryUrl = 'cloudinary://'
+            . rawurlencode($apiKey) . ':'
+            . rawurlencode($apiSecret) . '@'
+            . $cloudName;
 
-    $rutaImagen = $directorio . $nombreImagen;
+        $cloudinary = new Cloudinary($cloudinaryUrl);
 
-    if (!move_uploaded_file($archivo['tmp_name'], $rutaImagen)) {
+        $resultado = $cloudinary->uploadApi()->upload(
+            $archivo['tmp_name'],
+            [
+                'folder' => 'mascotitas/productos',
+                'resource_type' => 'image'
+            ]
+        );
+
+        $urlImagen = $resultado['secure_url'] ?? null;
+        $publicIdImagen = $resultado['public_id'] ?? null;
+
+        if (!$urlImagen || !$publicIdImagen) {
+            responder([
+                'ok' => false,
+                'mensaje' => 'Cloudinary no devolvió los datos de la imagen.'
+            ], 500);
+        }
+
+    } catch (Throwable $e) {
+        error_log('Error Cloudinary: ' . $e->getMessage());
+
         responder([
             'ok' => false,
-            'mensaje' => 'No fue posible guardar la imagen.'
+            'mensaje' => 'No fue posible subir la imagen al almacenamiento.'
         ], 500);
     }
 }
 
-// Guardar el producto en MySQL.
+// Guardar el producto en TiDB.
 try {
 
     $sql = "INSERT INTO productos (
@@ -180,7 +207,7 @@ try {
         $precio,
         $stock,
         $mascota,
-        $nombreImagen,
+        $urlImagen,
         $emoji,
         $etiqueta
     ]);
@@ -193,9 +220,15 @@ try {
 
 } catch (PDOException $e) {
 
-    // Si falla el registro, eliminar la imagen que se había subido.
-    if ($rutaImagen && file_exists($rutaImagen)) {
-        unlink($rutaImagen);
+    error_log('Error al registrar producto: ' . $e->getMessage());
+
+    // Si falla el registro, eliminar la imagen de Cloudinary.
+    if ($publicIdImagen && isset($cloudinary)) {
+        try {
+            $cloudinary->uploadApi()->destroy($publicIdImagen);
+        } catch (Throwable $errorImagen) {
+            error_log('No se pudo eliminar la imagen de Cloudinary: ' . $errorImagen->getMessage());
+        }
     }
 
     responder([

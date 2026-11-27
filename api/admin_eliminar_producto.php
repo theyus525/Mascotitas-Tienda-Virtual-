@@ -1,7 +1,10 @@
 <?php
 
+use Cloudinary\Cloudinary;
+
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/admin_guard.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     responder([
@@ -61,13 +64,72 @@ try {
 
     $pdo->commit();
 
-    // Eliminar su imagen del servidor, si tenía una.
+    // Eliminar su imagen, si tenía una.
     if (!empty($producto['imagen'])) {
-        $nombreImagen = basename($producto['imagen']);
-        $rutaImagen = __DIR__ . '/../uploads/productos/' . $nombreImagen;
 
-        if (is_file($rutaImagen)) {
-            unlink($rutaImagen);
+        $imagen = $producto['imagen'];
+
+        // Si la imagen está alojada en Cloudinary.
+        if (strpos($imagen, 'res.cloudinary.com/') !== false) {
+
+            try {
+                $cloudName = getenv('CLOUDINARY_CLOUD_NAME');
+                $apiKey = getenv('CLOUDINARY_API_KEY');
+                $apiSecret = getenv('CLOUDINARY_API_SECRET');
+
+                if ($cloudName && $apiKey && $apiSecret) {
+
+                    $cloudinaryUrl = 'cloudinary://'
+                        . rawurlencode($apiKey) . ':'
+                        . rawurlencode($apiSecret) . '@'
+                        . $cloudName;
+
+                    $cloudinary = new Cloudinary($cloudinaryUrl);
+
+                    // Obtener el identificador de la imagen desde su URL.
+                    $ruta = parse_url($imagen, PHP_URL_PATH);
+                    $partes = explode('/upload/', $ruta, 2);
+
+                    if (count($partes) === 2) {
+
+                        $parteArchivo = preg_replace(
+                            '/^v[0-9]+\//',
+                            '',
+                            $partes[1]
+                        );
+
+                        $publicId = preg_replace(
+                            '/\.[^.\/]+$/',
+                            '',
+                            $parteArchivo
+                        );
+
+                        if ($publicId !== '') {
+                            $cloudinary->uploadApi()->destroy($publicId);
+                        }
+                    }
+                }
+
+            } catch (Throwable $errorImagen) {
+                error_log(
+                    'No se pudo eliminar la imagen de Cloudinary: '
+                    . $errorImagen->getMessage()
+                );
+            }
+
+        } else {
+
+            // Si es una imagen antigua guardada localmente.
+            if (basename($imagen) === $imagen) {
+
+                $rutaImagen = __DIR__
+                    . '/../uploads/productos/'
+                    . $imagen;
+
+                if (is_file($rutaImagen)) {
+                    unlink($rutaImagen);
+                }
+            }
         }
     }
 
@@ -77,9 +139,12 @@ try {
     ]);
 
 } catch (PDOException $e) {
+
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
+
+    error_log('Error al eliminar producto: ' . $e->getMessage());
 
     responder([
         'ok' => false,

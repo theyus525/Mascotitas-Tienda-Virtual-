@@ -23,6 +23,21 @@ const IMAGE_PATHS = {
     mascotas: "uploads/mascotas/"
 };
 
+// Obtener la ruta correcta de una imagen.
+function obtenerRutaImagenProducto(imagen) {
+    if (!imagen) {
+        return "";
+    }
+
+    // Si ya es una URL completa, utilizarla directamente.
+    if (/^https?:\/\//i.test(imagen)) {
+        return imagen;
+    }
+
+    // Si es un nombre de archivo antiguo, utilizar la ruta local.
+    return IMAGE_PATHS.productos + imagen;
+}
+
 //CATÁLOGO
 
 const BASE_PRODUCTS = [
@@ -444,15 +459,15 @@ function setCategory(category) {
     renderProducts();
 }
 
-
 /* =====================================================
    RENDER DE PRODUCTOS
 ===================================================== */
 
 function getProductImageMarkup(p) {
     if (p.image) {
-        return `<img src="${escapeHTML(IMAGE_PATHS.productos + p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" class="product-image" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="product-emoji-fallback" hidden>${escapeHTML(p.emoji || "🐾")}</span>`;
+        return `<img src="${escapeHTML(obtenerRutaImagenProducto(p.image))}" alt="${escapeHTML(p.name)}" loading="lazy" class="product-image" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="product-emoji-fallback" hidden>${escapeHTML(p.emoji || "🐾")}</span>`;
     }
+
     return `<span class="product-emoji" aria-hidden="true">${escapeHTML(p.emoji || "🐾")}</span>`;
 }
 
@@ -606,6 +621,7 @@ function renderCart() {
 function renderCartItems() {
     const container = $("#cart-items");
     if (!container) return;
+
     const entries = getCartProductEntries();
     container.replaceChildren();
 
@@ -617,17 +633,23 @@ function renderCartItems() {
         if (summary) summary.classList.add("hidden");
         return;
     }
+
     if (emptyEl) emptyEl.classList.add("hidden");
     if (summary) summary.classList.remove("hidden");
 
     const fragment = document.createDocumentFragment();
+
     entries.forEach(({ product, quantity, subtotal }) => {
         const el = document.createElement("article");
         el.className = "cart-item";
         el.dataset.productId = String(product.id);
+
         el.innerHTML = `
             <div class="cart-item-image">
-                ${product.image ? `<img src="${escapeHTML(IMAGE_PATHS.productos + p.image)}" alt="${escapeHTML(product.name)}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:2.4rem;">${escapeHTML(product.emoji || "🐾")}</span>`}
+                ${product.image
+                    ? `<img src="${escapeHTML(obtenerRutaImagenProducto(product.image))}" alt="${escapeHTML(product.name)}" style="width:100%;height:100%;object-fit:cover;">`
+                    : `<span style="font-size:2.4rem;">${escapeHTML(product.emoji || "🐾")}</span>`
+                }
             </div>
             <div class="cart-item-info">
                 <h3>${escapeHTML(product.name)}</h3>
@@ -643,8 +665,10 @@ function renderCartItems() {
                 </div>
             </div>
         `;
+
         fragment.appendChild(el);
     });
+
     container.appendChild(fragment);
 }
 

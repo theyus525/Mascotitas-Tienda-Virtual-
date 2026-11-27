@@ -1,0 +1,9 @@
+# Dependencias instaladas por Composer
+/vendor/
+
+# Archivos con credenciales
+.env
+.env.*
+
+# Archivos temporales
+*.log
