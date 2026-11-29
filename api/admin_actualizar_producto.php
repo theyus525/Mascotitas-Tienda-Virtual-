@@ -1,5 +1,7 @@
 <?php
 
+//funcionamiento de cludinary
+
 use Cloudinary\Cloudinary;
 
 require_once __DIR__ . '/../config/db.php';

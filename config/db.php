@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// La sesión se iniciará después de establecer la conexión PDO.
+// La sesión se iniciará después de establecer la conexión PDO. PDO extencion orientada a objetos de php
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
