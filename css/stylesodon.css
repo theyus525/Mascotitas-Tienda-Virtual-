@@ -232,3 +232,65 @@
         padding: 18px;
     }
 }
+
+/* VIDEOS EDUCATIVOS */
+.vet-video {
+    width: min(1000px, 90%);
+    margin: 65px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: #F6F0E7;
+    border-radius: 20px;
+}
+
+.vet-video-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.vet-video h2 {
+    margin: 15px 0;
+}
+
+.vet-video p {
+    line-height: 1.7;
+}
+
+.vet-video-author {
+    font-size: 0.9rem;
+    margin: 20px 0;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .vet-video {
+        padding: 30px 20px;
+        margin: 45px auto;
+    }
+}
+
+/* REPRODUCTOR DE YOUTUBE */
+.vet-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 30px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.vet-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    .vet-video-frame {
+        border-radius: 12px;
+    }
+}
